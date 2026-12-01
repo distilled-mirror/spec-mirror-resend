@@ -42,6 +42,8 @@ Removing MFA only removes the authenticator factor. The domains and API keys on 
 
 Enable MFA on again from your [Profile](https://resend.com/profile) with your new device. Resend shows you a new recovery code when you do. Save it before you close the dialog. See [how to add MFA](https://resend.com/docs/knowledge-base/how-can-i-add-mfa.md) for more details.
 
+If a team you belong to requires MFA, Resend prompts you to turn it back on after recovery. Requiring MFA for a team does not let an admin reset or remove your authenticator for you.
+
 If you receive that email and did not use your recovery code, reset your password and [contact support](https://resend.com/help) immediately.
 
 ## MFC recovery code security
@@ -51,7 +53,7 @@ Resend shows the recovery code once, when you turn on MFA, and does not show it 
 ## What does not remove MFA
 
 * **A password reset.** After the reset, sign in still asks for the authenticator code.
-* **Another team member.** MFA belongs to each login, not to the team. Another member, including an admin, cannot reset or disable it for you.
+* **Another team member.** MFA belongs to each login, not to the team. Requiring MFA for a team required each member to enroll, it does not allow an admin to reset or disable MFA for someone else.
 
 ## If you do not have a recovery code
 

@@ -35,6 +35,8 @@ To disable MFA on your Resend account:
 
 After revoking access, you can sign in with your email and password without an authenticator code.
 
+If any team you belong to requires MFA, Resend blocks disabling it on your account until an admin turns the requirement off or you leave that team.
+
 ## If you change or lose your device
 
 * **Changing phones:** while you can still sign in, click **Revoke Access** on your [**Profile**](https://resend.com/profile) page, then click **Enable MFA**, scan the new QR code with the authenticator app on your new device, and save the new recovery code.
@@ -43,6 +45,20 @@ After revoking access, you can sign in with your email and password without an a
 
 ## MFA for your team
 
-MFA is enabled per account, not per team. There is no setting to require or enforce MFA for everyone on your team. Each member enables it individually on their own [**Profile**](https://resend.com/profile) page.
+Admins can require MFA for everyone on a team from [**Team Settings**](https://resend.com/settings/team). Each member still enables MFA on their own [**Profile page**](https://resend.com/profile).
 
-Every member of the team can check who has enabled MFA from the [**Team Settings**](https://resend.com/settings/team) page. The **Enabled MFA** column is not admin-only. See [Managing Teams](https://resend.com/docs/dashboard/settings/team.md) for details.
+### Require MFA for your team
+
+1. Enable MFA on your own [**Profile**](https://resend.com/profile) page first. Only admins with MFA can enforce MFA for their team.
+2. Navigate to [**Team Settings**](https://resend.com/settings/team).
+3. Under **Multi-factor authentication (MFA)**, click **Enable MFA**.
+
+When enforcement is turned on, members without MFA get an email and a shared **7-day** deadline from that moment. Anyone who joins during those 7 days shares the same deadline (they don't get the original enable email). After the deadline, members without MFA can't access the team in the Dashboard until they enable it.
+
+### Turn off the requirement
+
+Admins can **Disable MFA** in Team Settings. Members no longer need MFA to access the team. Anyone who already uses MFA keeps it on their account.
+
+### Check who has MFA
+
+Every member can see the **Enabled MFA** column on the [**Team Settings**](https://resend.com/settings/team) page. See [Managing Teams](https://resend.com/docs/dashboard/settings/team.md) for details.

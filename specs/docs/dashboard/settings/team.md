@@ -48,7 +48,20 @@ Upon confirmation, your team member will be given the new role.
 
 ## Check team members' MFA status
 
-The **Enabled MFA** column on your [**Team Settings**](https://resend.com/settings/team) page shows a checkmark next to each member who has multi-factor authentication (MFA) enabled. Every member of the team can see this column, not just admins. There is no setting to require MFA for the whole team. See [how to add MFA](https://resend.com/docs/knowledge-base/how-can-i-add-mfa.md) for how each member enables it on their own account.
+Any team member can view the MFA enabled state for everyone in [**Team Settings**](https://resend.com/settings/team).
+
+In the **Enabled MFA** column, a checkmark identifies each member with multi-factor authentication (MFA) enabled.
+
+## Require MFA for your team
+
+Admins can require MFA for the whole team from [**Team Settings**](https://resend.com/settings/team):
+
+1. Enable MFA on your own [**Profile**](https://resend.com/profile) page first.
+2. Under **Multi-factor authentication (MFA)**, click **Enable MFA**.
+
+When enforcement is turned on, members without MFA get an email and a shared 7-day deadline from that moment. After the deadline, members without MFA can't access the team until they enable MFA. For more information, see [how to add MFA](https://resend.com/docs/knowledge-base/how-can-i-add-mfa.md).
+
+Admins can click **Disable MFA** to turn the requirement off. Members no longer need MFA to access the team. Anyone who already uses MFA keeps it on their account.
 
 ## Leave your Resend team
 
