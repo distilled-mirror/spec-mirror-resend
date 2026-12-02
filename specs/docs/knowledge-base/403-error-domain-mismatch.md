@@ -190,6 +190,12 @@ Resend uses standard HTTP response codes for success and failure notifications, 
 * **Message:** You have exceeded your daily email sending quota.
 * **Suggested action:** [Upgrade your plan](https://resend.com/settings/billing) to remove the daily quota limit or wait for the quota to reset at midnight UTC. Both sent and received emails count towards this quota.
 
+### `daily_search_quota_exceeded`
+
+* **Status:** 429
+* **Message:** You have reached your daily quota of search requests.
+* **Suggested action:** Wait for the quota to reset at midnight UTC. To get every email as it changes, use [webhooks](https://resend.com/docs/webhooks/introduction.md) instead of searching.
+
 ### `monthly_quota_exceeded`
 
 * **Status:** 429
