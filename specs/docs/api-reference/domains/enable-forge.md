@@ -17,16 +17,18 @@ Calling this endpoint again returns the current state.
   too. The `Receiving` record of type `MX` gets a new value and the `status`
   `pending`. Replace your current `MX` record with it.
 
-> [!NOTE]
->
-> The domain keeps sending through its current records while the Forge record
-> verifies, so there is no interruption.
+A receive-only domain has no sending to move, so Forge moves only its
+receiving and ignores `custom_return_path`.
+
+Sending and receiving continue without interruption when activating Forge. A
+domain keeps sending through its current records while the Forge record
+verifies, and keeps receiving through its current `MX` record until you replace
+it.
 
 > [!NOTE]
 >
-> The domain must be a sending domain. Receive-only domains, domains on a
-> dedicated IP, and domains with legacy DomainKeys Identified Mail (DKIM) get a
-> `forge_unavailable` error.
+> Sending domains on a dedicated IP and sending domains with legacy DomainKeys
+> Identified Mail (DKIM) get a `forge_unavailable` error.
 
 ## Path Parameters
 

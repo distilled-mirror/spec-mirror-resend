@@ -314,6 +314,10 @@
 >
 > Send emails using Appwrite Messaging
 
+> [card] [e2e](https://e2e.com/docs/integrations/resend)
+>
+> Test the emails your app sends and receives
+
 ## Build your own integration
 
 Here's how to build your own integration with Resend:
