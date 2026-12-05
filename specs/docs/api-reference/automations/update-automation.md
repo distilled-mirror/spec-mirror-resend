@@ -25,12 +25,15 @@ The name of the Automation.
 **status** `string`
 
 The status of the Automation. Possible values are `enabled` or `disabled`.
+Setting `disabled` also cancels the Automation's runs in progress. Each run
+stops when it reaches its next step.
 
 **steps** `Step[]`
 
 The steps that compose the Automation graph. Must be provided together with
-`connections`. The graph of an `enabled` Automation can't be updated: disable
-the Automation first, or duplicate it and edit the copy. See [Step
+`connections`. The graph of an `enabled` Automation can't be updated:
+duplicate it and edit the copy, or disable the Automation first, which cancels
+its runs in progress. See [Step
 Properties](https://resend.com/docs/dashboard/automations/steps.md#step-properties) for full object
 definition.
 

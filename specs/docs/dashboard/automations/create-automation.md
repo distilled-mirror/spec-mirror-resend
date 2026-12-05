@@ -76,8 +76,11 @@ Once you're done with the email, you can click on **Start** to enable the Automa
 >
 > While an Automation is enabled, its steps cannot be edited. To make changes,
 > [duplicate the Automation](https://resend.com/docs/api-reference/automations/duplicate-automation.md),
-> edit the copy, and switch over by stopping new runs on the original. In-flight
-> runs will carry out the existing Automation in place when they started.
+> edit the copy, and switch over by choosing **Stop new runs** on the original
+> in the dashboard. Runs already in progress finish with the original
+> Automation's steps. **Stop new runs** is only available in the dashboard.
+> The [Stop Automation API](https://resend.com/docs/api-reference/automations/stop-automation.md)
+> cancels runs in progress instead.
 
 **5. Send an Event**
 

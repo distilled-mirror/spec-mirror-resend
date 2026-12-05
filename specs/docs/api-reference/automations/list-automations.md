@@ -34,7 +34,10 @@ Cannot be used with the `after` parameter.
 > [pagination guide](https://resend.com/docs/api-reference/pagination.md) for more
 > information.
 
-Filter Automations by status. Possible values: `enabled`, `disabled`.
+Filter Automations by status. Possible values: `enabled`, `disabled`,
+`draining`. A `draining` Automation was stopped with **Stop new runs** in the
+dashboard: it starts no new runs, and its runs in progress continue until they
+finish.
 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';

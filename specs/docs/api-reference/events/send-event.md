@@ -31,6 +31,28 @@ can be used in template variables and conditions. If the event has a schema
 defined, the payload values will be validated and coerced to match the schema
 types.
 
+## Headers
+
+**Idempotency-Key** `string`
+
+Add an idempotency key to prevent duplicate Automation runs.
+
+* Use a key that identifies the event in your system, like `order/123`
+* Idempotency keys expire after **24 hours**
+* Have a maximum length of **256 characters**
+* Keys are scoped to the event name and the contact (`contact_id` or `email`),
+  so the same key with another event or contact is a separate request
+* The `email` and `contact_id` are compared case-insensitively
+* The same contact sent once by `contact_id` and once by `email` counts as two
+  requests
+* A retry with the same key returns the first successful response, with the
+  `Idempotent-Replayed: true` header, and starts no runs, even if the
+  `payload` changed
+* A failed request isn't stored, so you can retry it with the same key
+* Reusing the key while the first request is still running returns a `409`
+
+[Learn more](https://resend.com/docs/dashboard/automations/trigger.md#avoid-duplicate-runs)
+
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
@@ -269,7 +291,10 @@ resend events send \
 
 > [!NOTE]
 >
-> Successful requests return **202 Accepted** with the JSON body below.
+> Successful requests return **202 Accepted** with the JSON body below. If the
+> request includes an `Idempotency-Key`, the response also includes an
+> `Idempotent-Replayed` header. It's `true` when Resend returns the stored
+> response of an earlier request, and `false` when it processes the request.
 
 ```json Response theme={"theme":{"light":"github-light","dark":"vesper"}}
 {

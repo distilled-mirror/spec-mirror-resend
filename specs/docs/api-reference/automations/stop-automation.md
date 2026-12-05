@@ -4,7 +4,9 @@
 
 # Stop Automation
 
-> Stop a running automation.
+> Stop an automation and cancel its runs in progress.
+
+Stopping an Automation disables it, so no new runs start. It also immediately cancels its runs in progress and its [`quota_exceeded`](https://resend.com/docs/dashboard/automations/runs#how-it-works) runs. Emails those runs already sent stay sent. To let runs in progress finish, choose **Stop new runs** from the [**Stop** button in the dashboard](https://resend.com/docs/dashboard/automations/runs.md#stopping-an-automation) instead.
 
 ## Path Parameters
 

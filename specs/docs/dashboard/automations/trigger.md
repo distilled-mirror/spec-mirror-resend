@@ -724,13 +724,60 @@ In this example, you can use `event.amount`, `event.currency`, and `event.retryD
 
 View the [Send Event API reference](https://resend.com/docs/api-reference/events/send-event.md) for the full endpoint specification.
 
+## Avoid duplicate runs
+
+If your application sends the same event twice, each request starts a new run, and the contact can get the same email twice. A duplicate can come from a job that retries after a timeout, a queue that redelivers a message, or a webhook that arrives twice.
+
+To prevent duplicate runs, send an `Idempotency-Key` header with the event. If Resend accepted a request with the same key, event name, and contact in the last 24 hours, it returns that response and starts no runs. A failed request isn't stored, so you can retry it with the same key.
+
+```ts Node.js {12,16} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import { Resend } from 'resend';
+
+const resend = new Resend('re_xxxxxxxxx');
+
+const { data, error, headers } = await resend.events.send(
+  {
+    event: 'order.created',
+    email: 'user@example.com',
+    payload: { orderId: '123' },
+  },
+  {
+    idempotencyKey: 'order/123',
+  },
+);
+
+const replayed = headers?.['idempotent-replayed'] === 'true';
+```
+
+```bash cURL {4} theme={"theme":{"light":"github-light","dark":"vesper"}}
+curl -X POST 'https://api.resend.com/events/send' \
+     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H 'Content-Type: application/json' \
+     -H 'Idempotency-Key: order/123' \
+     -d '{
+  "event": "order.created",
+  "email": "user@example.com",
+  "payload": {
+    "orderId": "123"
+  }
+}'
+```
+
+Build the key from the record behind the event, like an order ID. A random key per request catches only network retries of that request. If your application builds the request again, for example in a retried job, it creates a new key and the duplicate starts new runs.
+
+Keys are scoped to the event name and the contact (`contact_id` or `email`). You can reuse `order/123` for `order.shipped`, or for another contact on the same order. Resend doesn't compare the `payload`, so a retry with a changed `payload` still returns the first response.
+
+Resend compares the `email` and `contact_id` case-insensitively, so `User@example.com` and `user@example.com` are the same contact. The same contact sent once by `contact_id` and once by `email` counts as two requests, so identify the contact the same way when you retry.
+
+The response includes an `Idempotent-Replayed` header. It's `true` when Resend returns the stored response of an earlier request, and `false` when it processes the request. Header names are case-insensitive, and the Node.js SDK returns them in lowercase.
+
 ## Configuration
 
 **config.event\_name** `string` *required*
 
 The name of the event that triggers the automation.
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "start",
   "type": "trigger",

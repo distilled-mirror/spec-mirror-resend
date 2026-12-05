@@ -314,7 +314,7 @@
 - [Retrieve Automation](https://resend.com/docs/api-reference/automations/get-automation.md): Retrieve a single automation.
 - [List Automations](https://resend.com/docs/api-reference/automations/list-automations.md): Retrieve a list of automations.
 - [Duplicate Automation](https://resend.com/docs/api-reference/automations/duplicate-automation.md): Duplicate an existing automation.
-- [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md): Stop a running automation.
+- [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md): Stop an automation and cancel its runs in progress.
 - [Delete Automation](https://resend.com/docs/api-reference/automations/delete-automation.md): Remove an existing automation.
 - [List Automation Runs](https://resend.com/docs/api-reference/automations/list-automation-runs.md): Retrieve a list of automation runs.
 - [Retrieve Automation Run](https://resend.com/docs/api-reference/automations/get-automation-run.md): Retrieve a single automation run.
