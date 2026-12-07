@@ -46,14 +46,14 @@ If a team you belong to requires MFA, Resend prompts you to turn it back on afte
 
 If you receive that email and did not use your recovery code, reset your password and [contact support](https://resend.com/help) immediately.
 
-## MFC recovery code security
+## MFA recovery code security
 
 Resend shows the recovery code once, when you turn on MFA, and does not show it again. Copy it and store it somewhere other than the device that holds your authenticator app, such as a password manager.
 
 ## What does not remove MFA
 
 * **A password reset.** After the reset, sign in still asks for the authenticator code.
-* **Another team member.** MFA belongs to each login, not to the team. Requiring MFA for a team required each member to enroll, it does not allow an admin to reset or disable MFA for someone else.
+* **Another team member.** MFA belongs to each login, not to the team. Requiring MFA for a team requires each member to enroll. It does not allow an admin to reset or disable MFA for someone else.
 
 ## If you do not have a recovery code
 

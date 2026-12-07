@@ -59,7 +59,7 @@ Click `Test email` and add one or more email addresses to receive your test emai
 
 **11. Review your Broadcast.**
 
-Click **Review** to prompt Resend's review feature, which checks for for any errors or concerns with your Broadcast and helps you catch common mistakes before sending.
+Click **Review** to prompt Resend's review feature, which checks for any errors or concerns with your Broadcast and helps you catch common mistakes before sending.
 
 You may be forced to address some issues before you are allowed to send your email.
 

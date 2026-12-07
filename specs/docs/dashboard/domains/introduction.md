@@ -23,7 +23,7 @@ When you add a domain, you can choose to:
 
 After your domain is verified, you can:
 
-* Send and receive emails [using any email address at your domain](https://resend.com/docs/knowledge-base/how-do-I-create-an-email-address-or-sender-in-resend.md#sender-email-addresses-in-resend) without any extra configuration.
+* Send and receive emails [using any email address at your domain](https://resend.com/docs/knowledge-base/how-do-I-create-an-email-address-or-sender-in-resend.md) without any extra configuration.
 * Implement [DMARC](https://resend.com/docs/dashboard/domains/dmarc.md) and [BIMI](https://resend.com/docs/dashboard/domains/bimi.md) to build trust and improve inbox placement.
 
 ## Subdomains

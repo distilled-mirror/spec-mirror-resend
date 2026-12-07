@@ -41,7 +41,7 @@ For each Contact, you can:
 
 In the [Dashboard](https://resend.com/audience), add Contacts manually by providing one or more email addresses, or [upload your existing Contacts](https://resend.com/docs/dashboard/contacts/add-contacts.md#add-contacts-by-uploading-a-csv) stored in a `.csv` file.
 
-Add Contacts programmatically with the [Contacts API](https://resend.com/docs/dashboard/contacts/manage-contacts.md#add-contacts-programmatically-via-api) or [CLI commands](https://resend.com/docs/cli.md#contacts).
+Add Contacts programmatically with the [Contacts API](https://resend.com/docs/dashboard/contacts/add-contacts.md#add-contacts-programmatically-via-api) or [CLI commands](https://resend.com/docs/cli.md#contacts).
 
 To add a single Contact manually in the Dashboard:
 
@@ -181,7 +181,7 @@ Admins can download your data in CSV format for the following resources:
 
 To start, apply filters to your data and click on the "Export" button. Confirm your filters before exporting your data.
 
-<video autoPlay muted loop playsinline src="https://mintcdn.com/resend/OWNnQaVDyqcGyhhN/images/exports.mp4?fit=max&auto=format&n=OWNnQaVDyqcGyhhN&q=85&s=1149ee4e83b4414e75a0ecaa92774c38" />
+<video autoPlay muted loop playsinline src="https://mintlify.s3.us-west-1.amazonaws.com/resend/images/exports.mp4" />
 
 If your exported data includes 1,000 items or less, the export will download immediately. For larger exports, you'll receive an email with a link to download your data.
 
