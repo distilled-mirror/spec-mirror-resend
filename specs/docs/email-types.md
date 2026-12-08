@@ -55,7 +55,7 @@ It is common to need to send both transactional and marketing emails to your use
 
 Some emails do not fit neatly into one category:
 
-* Marketing emails can be **1-to-1**, based on personalized user activity (e.g., abandoned cart reminders, drip marketing campaigns). You can use Resend's transactional APIs and automations to send these individual marketing emails, as long as proper consent and compliance regulations are followed.
+* Marketing emails can be **1-to-1**, based on personalized user activity (e.g., abandoned cart reminders, drip marketing campaigns). You can use Resend's transactional APIs and automations to send these individual marketing emails, as long as [proper consent](https://resend.com/docs/knowledge-base/what-counts-as-email-consent.md) and compliance regulations are followed.
 * Resend's [batch sending API feature](https://resend.com/docs/dashboard/emails/batch-sending.md) can send multiple transactional emails at once (up to 100), even to different recipients with unique content, instead of making individual API requests for each email.
 
 You can either go with Resend's opinionated, full-featured solutions or design your own architecture from the ground up. You can use all of Resend's features for any type of email sending that you can build. This includes APIs, CLI commands, webhooks, and automations, plus AI tools and Dashboard controls.

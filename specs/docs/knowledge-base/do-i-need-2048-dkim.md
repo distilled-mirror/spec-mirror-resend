@@ -4,13 +4,20 @@
 
 # Do You Need 2048-bit DKIM?
 
-> Learn why 1024-bit DKIM is enough for transactional and marketing mail, and how it compares to 2048-bit keys.
+> Learn how 1024-bit and 2048-bit DKIM keys compare, why 1024-bit meets current requirements, and how Resend is moving to 2048-bit keys.
 
-**For almost every sender, you do not need 2048-bit DKIM.** This additional level of security can result in performance and compatibility issues with some systems.
+> [!NOTE]
+>
+> We're moving to 2048-bit DKIM keys and preparing for post-quantum signatures.
+> Read [Resend and Post-Quantum Cryptography for
+> Email](https://resend.com/blog/resend-and-post-quantum-cryptography-for-email)
+> for what's changing and what it means for your domains.
 
-To balance these concerns, Resend signs outbound mail with 1024-bit DKIM keys, which are RFC-compliant, accepted by every major mailbox provider, and satisfy the bulk sender requirements that inbox service providers enforce. Resend does not support 2048-bit DKIM keys.
+**1024-bit DKIM meets every current requirement, so you don't need to take action today.**
 
-You can't change the key length, and Resend doesn't rotate or regenerate keys on request. The key Resend creates when you add a domain stays with that domain, even if you delete the domain and add it again to that team.
+Resend currently signs outbound mail with 1024-bit DKIM keys, which are RFC-compliant, accepted by every major mailbox provider, and satisfy the bulk sender requirements that inbox service providers enforce.
+
+Today, you can't change the key length, and Resend doesn't rotate or regenerate keys on request. The key Resend creates when you add a domain stays with that domain, even if you delete the domain and add it again to that team. We're building an upgrade path to 2048-bit keys for existing domains.
 
 ## 1024-bit is RFC-compliant
 
@@ -29,17 +36,21 @@ The 2024 bulk sender requirements from Google, Yahoo, and Microsoft (which apply
 | **DNS compatibility** | Fits comfortably in a single TXT record | Longer public key. Some DNS providers require splitting the record or hit character limits |
 | **Setup** | Straightforward, works with every DNS provider you'll encounter | Requires careful setup. Misconfigured records can fail verification |
 
-## Trade-offs of 2048-bit
+## What changes with 2048-bit
 
-* **Delivery latency.** Larger keys take longer to sign and verify on every message, which can add delay at scale.
-* **DNS friction.** Most DNS providers now support the longer TXT record length needed for 2048-bit public keys, but some still impose character limits or require the value to be split into multiple strings. That's a common source of broken DKIM records and failed verifications.
-* **No deliverability upside.** Inbox providers do not reward 2048-bit signatures with better placement.
+* **DNS record length.** Most DNS providers now support the longer TXT record length needed for 2048-bit public keys, but some still impose character limits or require the value to be split into multiple strings. That's a common source of broken DKIM records and failed verifications.
+* **No deliverability change.** Inbox providers do not reward 2048-bit signatures with better placement. The benefit is a stronger security margin, not better inbox placement.
 
 ## Our stance
 
-For transactional and marketing mail, **1024-bit DKIM is the right choice.** It meets the RFC, satisfies bulk sender requirements from every major inbox provider, and keeps DNS setup simple and reliable.
+**1024-bit DKIM remains secure today, but we understand that won't always be the case.** It meets the RFC and satisfies bulk sender requirements from every major inbox provider. Still, the industry is moving to 2048-bit keys, and we want to get there ahead of time.
 
-> [!NOTE]
->
-> If your security or compliance team has a specific requirement for 2048-bit
-> DKIM, [let us know](https://resend.com/help).
+When we make the transition, new domains will default to 2048-bit keys. Existing domains will get an upgrade path that requires a one-time DNS change on your side, and your current key keeps signing until the new records verify.
+
+## What about post-quantum?
+
+Quantum computing is a separate concern. A large enough quantum computer would break RSA keys of any length, including 2048-bit.
+
+Recent NSA guidance calls for accelerating the move to post-quantum cryptography, but mailbox providers don't verify any post-quantum DKIM algorithm yet. We'll add post-quantum signatures once they do.
+
+For the full plan, read [Resend and Post-Quantum Cryptography for Email](https://resend.com/blog/resend-and-post-quantum-cryptography-for-email).

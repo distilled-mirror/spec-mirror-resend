@@ -217,7 +217,7 @@
 - [Audience Hygiene: How to keep your Audiences in good shape?](https://resend.com/docs/knowledge-base/audience-hygiene.md): Learn strategies for maintaining good audience hygiene and maximizing email deliverability.
 - [Domain and/or IP Warm-up Guide](https://resend.com/docs/knowledge-base/warming-up.md): Learn how to warm up a domain or IP to avoid deliverability issues.
 - [What counts as email consent?](https://resend.com/docs/knowledge-base/what-counts-as-email-consent.md): Learn what valid email permission looks like and why it matters.
-- [Do You Need 2048-bit DKIM?](https://resend.com/docs/knowledge-base/do-i-need-2048-dkim.md): Learn why 1024-bit DKIM is enough for transactional and marketing mail, and how it compares to 2048-bit keys.
+- [Do You Need 2048-bit DKIM?](https://resend.com/docs/knowledge-base/do-i-need-2048-dkim.md): Learn how 1024-bit and 2048-bit DKIM keys compare, why 1024-bit meets current requirements, and how Resend is moving to 2048-bit keys.
 - [How to set up E2E testing with Playwright](https://resend.com/docs/knowledge-base/end-to-end-testing-with-playwright.md): End to end testing ensures your entire app flow is fully functioning.
 - [What email addresses to use for testing?](https://resend.com/docs/knowledge-base/what-email-addresses-to-use-for-testing.md): Learn what email addresses are safe to use for testing with Resend
 - [Get Started with Resend and Supabase](https://resend.com/docs/knowledge-base/getting-started-with-resend-and-supabase.md): A quick jumpstart to using Resend with Supabase.
@@ -259,6 +259,7 @@
 - [How to add multi-factor authentication to your Resend account](https://resend.com/docs/knowledge-base/how-can-i-add-mfa.md): How to enable and disable multi-factor authentication (MFA) or two-factor authentication (2FA) on your Resend account, save your recovery code, and what to do if you lose your device.
 - [Locked out by MFA](https://resend.com/docs/guides/account/locked-out-by-mfa.md): How to use your MFA recovery code when you lose your authenticator app, and how Resend support verifies ownership when you have no recovery code.
 - [Does Resend require production approval?](https://resend.com/docs/knowledge-base/does-resend-require-production-approval.md): Learn about production access and account limitations on Resend.
+- [Does Resend approve use cases or make exceptions to the Acceptable Use Policy?](https://resend.com/docs/knowledge-base/does-resend-approve-use-cases.md): How Resend handles requests to approve a use case or make an exception to the Acceptable Use Policy.
 - [What's the difference between Opportunistic TLS vs Enforced TLS?](https://resend.com/docs/knowledge-base/whats-the-difference-between-opportunistic-tls-vs-enforced-tls.md): Understand the different TLS configurations available.
 - [Managing Billing](https://resend.com/docs/dashboard/settings/billing.md): Manage your account subscription and billing information
 - [What is Resend Pricing](https://resend.com/docs/knowledge-base/what-is-resend-pricing.md): Learn more about Resend's pricing plans.

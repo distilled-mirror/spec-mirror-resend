@@ -23,8 +23,10 @@ These common methods are not considered valid:
 * Including a clause in your Terms of Service that says users “agree to receive emails”
 * Using a **pre-checked** box on your signup form for marketing messages
 * Assuming someone is opted in unless they unsubscribe
+* Cold or B2B outreach to people who never signed up, even where local laws, regulations, or customs allow it without prior recorded explicit consent
+* Purchased, rented, or scraped contact lists
 
-These approaches violate email best practices and don’t meet legal standards [like GDPR](https://gdpr-info.eu/art-7-gdpr/).
+These approaches violate email best practices and Resend's Acceptable Use Policy, and most don’t meet legal standards [like GDPR](https://gdpr-info.eu/art-7-gdpr/).
 
 ## What *does* count as permission
 
@@ -68,4 +70,4 @@ The easiest way to get consent is to **ask for it clearly and separately**. Add 
 
 Following best practices helps everyone: your recipients, your deliverability, and the health of the email ecosystem. When you start with clear consent, your messages are the ones people are *glad* to receive.
 
-If you’re new to permission-based sending, Resend [Support](https://resend.com/help) can help you get started.
+Resend's [Acceptable Use Policy](https://resend.com/legal/acceptable-use) requires explicit opt-in for all mail. Resend does not pre-approve use cases or grant exceptions; see [Does Resend approve use cases or make exceptions?](https://resend.com/docs/knowledge-base/does-resend-approve-use-cases.md).

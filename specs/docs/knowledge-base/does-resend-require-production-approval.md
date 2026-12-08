@@ -8,6 +8,8 @@
 
 No, Resend does not require production approval. All accounts, including free accounts, have immediate production access from the moment you sign up.
 
+This page is about account access. For questions about whether a specific use case is allowed, see [Does Resend approve use cases or make exceptions?](https://resend.com/docs/knowledge-base/does-resend-approve-use-cases.md).
+
 ## Free accounts have production access
 
 Free accounts on Resend have full production access immediately. There is no sandbox mode, no approval process, and no waiting period. You can start sending transactional emails to your customers right away.
