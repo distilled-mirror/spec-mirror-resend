@@ -12,6 +12,37 @@
 
 The ID or alias of the template to delete.
 
+## Errors
+
+You can't delete a template that a published Automation still sends. The Automation blocks the delete when it's `enabled` or `draining` and its published version sends the template. The API returns `409` with the name `resource_in_use`, and nothing is deleted.
+
+Drafts, disabled Automations, and older versions don't block the delete.
+
+```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+{
+  "statusCode": 409,
+  "name": "resource_in_use",
+  "message": "This template can't be deleted because published automations still send it. Enabled: c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd. Remove the template from its send steps or stop it.",
+  "used_by": [
+    {
+      "object": "automation",
+      "id": "c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd",
+      "name": "Welcome series",
+      "status": "enabled"
+    }
+  ]
+}
+```
+
+`used_by` lists every resource that blocks the delete. Each entry has an `object` type, which is `automation` for an Automation. What to do depends on its `status`:
+
+| Status | What to do |
+| - | - |
+| `enabled` | Remove the template from the Automation's send steps, or [stop the Automation](https://resend.com/docs/api-reference/automations/stop-automation.md). |
+| `draining` | The Automation is finishing its runs in progress. Wait for them to finish. |
+
+Then delete the template again.
+
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 

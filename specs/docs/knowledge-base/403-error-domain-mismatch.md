@@ -142,6 +142,12 @@ Resend uses standard HTTP response codes for success and failure notifications, 
 * **Message:** This idempotency key has been used with this HTTP method and endpoint within the last 24 hours, but the request body was modified and doesn't match the original request.
 * **Suggested action:** Change your idempotency key or payload.
 
+### `resource_in_use`
+
+* **Status:** 409
+* **Message:** This resource is used by other resources and can't be deleted.
+* **Suggested action:** Remove it from the resources that use it, then try again. The message names them.
+
 ### `resource_locked`
 
 * **Status:** 409

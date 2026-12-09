@@ -18,6 +18,12 @@ A thread is a conversation within an inbox. Emails sent and received in reply to
 
 In the Dashboard, the folder switcher also shows a **Drafts** folder that lists your unsent [drafts](https://resend.com/docs/guides/inboxes/drafts.md). The **Inbox** folder shows a count of unread threads.
 
+## Retention
+
+Threads, with their messages and attachments, are kept until you delete them. Your plan's [data retention](https://resend.com/docs/knowledge-base/account-quotas-and-limits.md#data-retention) window does not apply to inboxes, so threads don't expire as they get older and stay available in the Dashboard and through the API.
+
+Only the trash expires: a deleted thread is permanently removed 30 days after it moves to the trash.
+
 ## View threads
 
 Select an inbox from the [Inboxes dashboard](https://resend.com/inboxes) to see its threads, most recently active first. Use the folder switcher to change folders, or select a label in the left rail to see only the threads with that [label](https://resend.com/docs/guides/inboxes/labels.md).

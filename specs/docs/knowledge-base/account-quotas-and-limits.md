@@ -130,6 +130,8 @@ Resend retains email data for **30 days** across all plans (Free, Pro, and Scale
 * Delivery status and events
 * Logs and metrics
 
+This window does not apply to [Inboxes](https://resend.com/docs/guides/inboxes/threads.md#retention). Inbox threads, with their messages and attachments, are kept until you delete them.
+
 Enterprise plans have access to **flexible data retention** options. [Contact support](https://resend.com/help) to discuss custom retention requirements.
 
 > [!TIP]
