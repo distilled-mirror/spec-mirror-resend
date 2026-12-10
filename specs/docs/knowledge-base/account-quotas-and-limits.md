@@ -106,7 +106,7 @@ Maintaining a bounce rate above 4% may result in a temporary pause in sending un
 Tips to keep a bounce rate low:
 
 * Remove inactive user email addresses from email lists.
-* Only send to recipients who have given consent to receive email.
+* Only send to recipients who have [explicitly opted in](https://resend.com/docs/knowledge-base/what-counts-as-email-consent.md).
 * When testing, avoid sending to fake email addresses. Use Resend's [test email addresses](https://resend.com/docs/dashboard/emails/send-test-emails.md) instead.
 * If you are using open/click tracking, periodically remove recipients who are not engaging with your emails from your email lists.
 
@@ -120,7 +120,7 @@ Tips to keep a spam rate low:
 
 * Give recipients a clear way to opt out of emails.
 * Send relevant and timely emails.
-* Only send to recipients who have given consent to receive email.
+* Only send to recipients who have [explicitly opted in](https://resend.com/docs/knowledge-base/what-counts-as-email-consent.md).
 
 ## Data Retention
 

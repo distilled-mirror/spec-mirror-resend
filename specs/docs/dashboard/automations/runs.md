@@ -70,7 +70,14 @@ When the contact is deleted:
 
 Each step in a run also has its own status, separate from the run's status. A step can be `skipped` while the run keeps going.
 
-A step is skipped when the contact unsubscribed, isn't subscribed to the step's Topic, or followed a different branch path. When a contact unsubscribes, any remaining **Send Email** steps in the Automation are skipped. A **Send Email** step with a [Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-topic) is also skipped when the contact isn't subscribed to that Topic. Other step types, such as **Delay**, **Condition**, or **Update Contact**, still run as usual.
+A step is skipped when:
+
+* It's on a branch path the contact didn't follow.
+* It's a **Send Email** step and the contact unsubscribed.
+* It's a **Send Email** step with a [Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-topic) and the contact isn't subscribed to that Topic.
+* It's a **Send Email** step and the contact's address is on your [suppression list](https://resend.com/docs/dashboard/emails/email-suppressions.md).
+
+In the **Send Email** cases, other step types, such as **Delay**, **Condition**, or **Update Contact**, still run as usual.
 
 ## Listing runs
 

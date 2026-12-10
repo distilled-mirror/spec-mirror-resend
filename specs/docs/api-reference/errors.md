@@ -112,6 +112,12 @@ Resend uses standard HTTP response codes for success and failure notifications, 
 * **Message:** You have reached the inboxes included in your plan. Manage pay-as-you-go for inboxes at [https://resend.com/settings/usage](https://resend.com/settings/usage) to add more.
 * **Suggested action:** Every plan includes 3 inboxes. Open your [usage settings](https://resend.com/settings/usage) to enable pay-as-you-go for inboxes, which needs a paid Transactional plan.
 
+### `validation_error`
+
+* **Status:** 403
+* **Message:** Your team has 52,310 contacts, above your plan's limit of 50,000. Broadcasts can't be sent until you're back under the limit. Upgrade your plan at [https://resend.com/settings/billing](https://resend.com/settings/billing), or contact support at [https://resend.com/help](https://resend.com/help) to request a higher limit.
+* **Suggested action:** Above 150,000 contacts, plans can no longer be upgraded, so [contact support](https://resend.com/help) to request a higher limit. Below that, [upgrade your plan](https://resend.com/settings/billing) or contact support to request a higher limit.
+
 ### `not_found`
 
 * **Status:** 404

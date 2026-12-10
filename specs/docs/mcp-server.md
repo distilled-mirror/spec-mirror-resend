@@ -576,7 +576,7 @@ Resend's MCP server gives your AI agent native access to the full Resend platfor
 
 * **Emails**: Send, list, get, cancel, update, and batch send emails. Supports HTML, plain text, attachments (local file, URL, or base64), CC/BCC, reply-to, scheduling, tags, and topic-based sending.
 * **Received Emails**: List and read inbound emails. List and download received email attachments.
-* **Inboxes**: Create, list, get, update, and remove inboxes. Search their threads, and manage threads, thread emails (get, reply, forward), labels, and drafts (create, update, send). Inboxes is only available on the [remote MCP server](#remote-mcp-server), not the local `resend-mcp` package.
+* **Inboxes**: Create, list, get, update, and remove inboxes. Search their threads, and manage threads, thread emails (get, reply, forward), labels, and drafts (create, update, send).
 * **Templates**: Create, list, get, update, publish, duplicate, and remove email templates. Supports composing template content and `{{{VARIABLE}}}` placeholders.
 * **Contacts**: Create, list, get, update, and remove contacts. Manage segment memberships, topic subscriptions, and CSV contact imports. Supports custom contact properties.
 * **Broadcasts**: Create, send, list, get, update, and remove broadcast campaigns. Supports scheduling, personalization placeholders, and preview text.

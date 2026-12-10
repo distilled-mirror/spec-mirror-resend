@@ -4,11 +4,19 @@
 
 # Do you need to add an unsubscribe link to all of your emails sent with Resend?
 
-> Learn best practices about using unsubscribe links.
+> When an unsubscribe link is required, and how to add one.
 
 Transactional emails are generally exempt from including an unsubscribe link. Unlike marketing emails, transactional emails serve a functional purpose, such as account confirmation, password resets, and order confirmations.
 
-As a best practice, tell recipients how to opt out of receiving future email from you if the content is more related to nurturing relationships with your customers, rather than pragmatic, action-oriented emails.
+If an email is more about nurturing your relationship with customers than a specific action they took, treat it as marketing and include the link. See [what counts as transactional or marketing email](https://resend.com/docs/email-types.md) for examples.
+
+Marketing and other bulk email must include an unsubscribe link. Resend's [Acceptable Use Policy](https://resend.com/legal/acceptable-use#appropriate-mailing-lists) requires every bulk send to:
+
+* Include a valid address and company name
+* Explicitly disclose why you are contacting the recipient
+* Provide a frictionless way to opt out (unsubscribe), and honor the request within 7 days
+
+You may send an email that is marketing in nature through Resend's Transactional API. Sending through the Transactional API still requires compliance with email marketing regulations.
 
 Laws enforced by the FTC and GDPR prioritize giving recipients a clear way to give and withdraw their consent to receiving email marketing content. Additionally, not having an option for opting out of emails risks recipients complaining or marking the email as spam, which can hurt your reputation as a sender.
 

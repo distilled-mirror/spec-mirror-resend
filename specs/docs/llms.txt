@@ -197,7 +197,7 @@
 - [Vercel](https://resend.com/docs/guides/dns/vercel.md): Verify your domain on Vercel with Resend.
 - [Which sending feature do you need?](https://resend.com/docs/knowledge-base/what-sending-feature-to-use.md): How to pick between our different sending features depending on your number of recipients and the nature of the message.
 - [Why and when to use Topics?](https://resend.com/docs/knowledge-base/why-use-topics.md): Learn when to use Topics to improve deliverability and give recipients control over their email preferences.
-- [Do you need to add an unsubscribe link to all of your emails sent with Resend?](https://resend.com/docs/knowledge-base/should-i-add-an-unsubscribe-link.md): Learn best practices about using unsubscribe links.
+- [Do you need to add an unsubscribe link to all of your emails sent with Resend?](https://resend.com/docs/knowledge-base/should-i-add-an-unsubscribe-link.md): When an unsubscribe link is required, and how to add one.
 - [How do Dedicated IPs work?](https://resend.com/docs/knowledge-base/how-do-dedicated-ips-work.md): When are Dedicated IPs helpful, and how can they be requested.
 - [Sender email addresses in Resend](https://resend.com/docs/knowledge-base/how-do-I-create-an-email-address-or-sender-in-resend.md): Learn how sending from an email address works on Resend.
 - [What attachment types are not supported?](https://resend.com/docs/knowledge-base/what-attachment-types-are-not-supported.md): Learn which file attachment extensions you can't send.

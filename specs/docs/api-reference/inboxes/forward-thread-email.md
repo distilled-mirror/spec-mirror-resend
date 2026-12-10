@@ -8,6 +8,12 @@
 
 Forwards a message from the inbox address.
 
+> [!NOTE]
+>
+> This endpoint needs an API key with `full_access`, or an OAuth grant with the
+> `full_access` scope. A `sending_access` key can't forward, because a forward
+> sends a stored email and its attachments to new recipients.
+
 The attachments of the original message are sent with the forward, together
 with any `attachments` you add. The request fails when they exceed 25 MB of
 `content` in total. Files you add with `path` don't count toward it. An original

@@ -20,6 +20,8 @@ An address is added to Suppressions for one of three origins:
 
 Suppressions apply to your entire team. Any address added to the suppression list will be skipped across all your domains and subdomains when sending transactional or [Broadcast](https://resend.com/docs/dashboard/broadcasts/introduction.md) emails.
 
+In an [Automation](https://resend.com/docs/dashboard/automations/introduction.md), a **Send Email** step to a suppressed address shows as [`skipped`](https://resend.com/docs/dashboard/automations/runs#skipped-steps). The email still shows in your logs with the `suppressed` status.
+
 > [!TIP]
 >
 > Not all Inbox Service Providers return a `complained` event, most notably,
