@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -537,7 +545,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 
 ## Event payload
 
-You can include a `payload` object with your event to pass data into the Automation. This data becomes available as variables in subsequent steps in the Automation using the `event.*` namespace.
+Include a `payload` object with your event to pass data into the Automation. Later steps read each field as `event.<field>`, with no `payload.` prefix. For example, `amount` below is `{ "var": "event.amount" }`.
 
 ```ts Node.js {8-12} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
@@ -777,7 +785,7 @@ The response includes an `Idempotent-Replayed` header. It's `true` when Resend r
 
 The name of the event that triggers the automation.
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "start",
   "type": "trigger",

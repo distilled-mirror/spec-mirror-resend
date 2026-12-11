@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -295,7 +303,7 @@ The ID or alias of the template to send.
 
 **config.template.variables** `object`
 
-A key-value map of template variables. Each value can be a static string or a variable reference object (`{ "var": "event.fieldName" }`) that resolves dynamically from the `event.*`, `contact.*`, or `wait_events.*` namespaces.
+A map of template variables. Each key is a variable name in the template. Each value is a fixed value, or a reference such as `{ "var": "event.firstName" }` that reads from `event.*`, `contact.*`, or `wait_events.*`. See [Template variables](https://resend.com/docs/dashboard/automations/send-email.md#template-variables).
 
 **config.from** `string`
 
@@ -329,7 +337,7 @@ Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-t
     "template": {
       "id": "062f8ef4-fbfa-44f1-b5e0-ff8e1e8ffa96",
       "variables": {
-        "name": { "var": "event.firstName" }
+        "CUSTOMER_NAME": { "var": "event.firstName" }
       }
     },
     "from": "hello@example.com",

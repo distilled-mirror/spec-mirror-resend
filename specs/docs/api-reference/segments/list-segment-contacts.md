@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -12,12 +20,14 @@ The Segment ID.
 
 ## Query Parameters
 
-If `limit` is not provided, all contacts will be returned
-in a single response. Pass `limit` to paginate.
-`after` and `before` only take effect together
-with `limit`.
+> [!WARNING]
+>
+> Starting **March 9, 2027**, this endpoint will return
+> 100 contacts by default. Always pass `limit` and
+> [paginate through the results](https://resend.com/docs/api-reference/pagination.md#paginate-through-all-items)
+> .
 
-**limit** `number`
+**limit** `number` *required*
 
 Number of contacts to retrieve.
 <ul><li>Maximum value: `100`</li>
@@ -49,6 +59,7 @@ const resend = new Resend('re_xxxxxxxxx');
 
 const { data, error } = await resend.contacts.list({
   segmentId: '78261eea-8f8b-4381-83c6-79fa7120f1cf',
+  limit: 20,
 });
 ```
 
@@ -57,6 +68,7 @@ $resend = Resend::client('re_xxxxxxxxx');
 
 $resend->contacts->list([
   'segment_id' => '78261eea-8f8b-4381-83c6-79fa7120f1cf',
+  'limit' => 20,
 ]);
 ```
 
@@ -65,7 +77,10 @@ import resend
 
 resend.api_key = 're_xxxxxxxxx'
 
-contacts = resend.Contacts.list(segment_id='78261eea-8f8b-4381-83c6-79fa7120f1cf')
+contacts = resend.Contacts.list(
+    segment_id='78261eea-8f8b-4381-83c6-79fa7120f1cf',
+    params={'limit': 20},
+)
 ```
 
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -73,7 +88,7 @@ require 'resend'
 
 Resend.api_key = 're_xxxxxxxxx'
 
-contacts = Resend::Contacts.list(segment_id: '78261eea-8f8b-4381-83c6-79fa7120f1cf')
+contacts = Resend::Contacts.list(segment_id: '78261eea-8f8b-4381-83c6-79fa7120f1cf', limit: 20)
 ```
 
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -90,8 +105,10 @@ func main() {
 	ctx := context.TODO()
 	client := resend.NewClient("re_xxxxxxxxx")
 
+	limit := 20
 	contacts, err := client.Contacts.ListWithContext(ctx, &resend.ListContactsOptions{
 		SegmentId: "78261eea-8f8b-4381-83c6-79fa7120f1cf",
+		Limit:     &limit,
 	})
 	if err != nil {
 		panic(err)
@@ -111,7 +128,7 @@ async fn main() -> Result<()> {
     .segments
     .list_contacts(
       "78261eea-8f8b-4381-83c6-79fa7120f1cf",
-      ListOptions::default(),
+      ListOptions::default().with_limit(20),
     )
     .await?;
 
@@ -121,6 +138,7 @@ async fn main() -> Result<()> {
 
 ```java Java theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.Resend;
+import com.resend.core.net.ListParams;
 import com.resend.core.exception.ResendException;
 import com.resend.services.contacts.model.ListContactsResponseSuccess;
 
@@ -128,7 +146,10 @@ public class Main {
     public static void main(String[] args) throws ResendException {
         Resend resend = new Resend("re_xxxxxxxxx");
 
-        ListContactsResponseSuccess response = resend.contacts().list("78261eea-8f8b-4381-83c6-79fa7120f1cf");
+        ListContactsResponseSuccess response = resend.contacts().list(
+            "78261eea-8f8b-4381-83c6-79fa7120f1cf",
+            ListParams.builder().limit(20).build()
+        );
     }
 }
 ```
@@ -138,17 +159,19 @@ using Resend;
 
 IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
 
-var resp = await resend.SegmentListContactsAsync( new Guid( "78261eea-8f8b-4381-83c6-79fa7120f1cf" ) );
+var resp = await resend.SegmentListContactsAsync(
+    new Guid( "78261eea-8f8b-4381-83c6-79fa7120f1cf" ),
+    new PaginatedQuery() { Limit = 20 } );
 Console.WriteLine( "Nr Contacts={0}", resp.Content.Data.Count );
 ```
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
-curl -X GET 'https://api.resend.com/segments/78261eea-8f8b-4381-83c6-79fa7120f1cf/contacts' \
+curl -X GET 'https://api.resend.com/segments/78261eea-8f8b-4381-83c6-79fa7120f1cf/contacts?limit=20' \
      -H 'Authorization: Bearer re_xxxxxxxxx'
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
-resend segments contacts 78261eea-8f8b-4381-83c6-79fa7120f1cf
+resend segments contacts 78261eea-8f8b-4381-83c6-79fa7120f1cf --limit 20
 ```
 
 ```json Response theme={"theme":{"light":"github-light","dark":"vesper"}}

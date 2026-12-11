@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -234,7 +242,7 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 >                         .build(),
 >                     AutomationStep.sendEmail("welcome")
 >                         .template("044db673-fff6-420f-a566-f6aba05d60e7")
->                         .templateVariable("name", Map.of("var", "event.firstName"))
+>                         .templateVariable("CUSTOMER_NAME", Map.of("var", "event.firstName"))
 >                         .build()
 >                 )
 >                 .connections(
@@ -262,7 +270,7 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 >     template = new
 >     {
 >         id = "044db673-fff6-420f-a566-f6aba05d60e7",
->         variables = new { name = new { @var = "event.firstName" } },
+>         variables = new { CUSTOMER_NAME = new { @var = "event.firstName" } },
 >     },
 >     subject = "Welcome to Acme!",
 >     from = "Acme <hello@example.com>",
@@ -316,14 +324,20 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 > [!NOTE]
 >
 > Only `published` templates are available to be used in an Automation.
+> Publishing a new version of a template is checked against every live
+> (`enabled`, or `draining` with runs in progress) Automation that sends it, and
+> fails if the new version would break one. See [Publish Template
+> errors](https://resend.com/docs/api-reference/templates/publish-template.md#errors).
 
 ## Template variables
 
-Use the `variables` field to pass data into your template. Each value is a static string, passed as-is, or a reference with `{ "var": "<path>" }`:
+Use the `variables` field to fill your Template's variables. Each key is a variable name in your Template and must match it exactly. Each value is either a fixed value, passed as-is, or `{ "var": "<path>" }`, which says where the value comes from:
 
-* `event.*` is a field from the event that triggered the Automation, such as `event.firstName`.
-* `contact.*` is a field from the contact, such as `contact.properties.company`.
-* `wait_events.<event_name>.*` is a field from an event a previous [wait for event](https://resend.com/docs/dashboard/automations/wait-for-event.md#use-the-received-event-in-later-steps) step received, such as `wait_events.feedback.received.response`. If the Automation waited for that event more than once, this is the most recent one before this step.
+* `event.<field>`: a field from the `payload` of the event that triggered the Automation, such as `event.firstName`.
+* `contact.<field>`: a field from the contact, such as `contact.first_name`. See [Use contact properties in a Template](#use-contact-properties-in-a-template).
+* `wait_events.<event_name>.<field>`: a field from an event a previous [wait for event](https://resend.com/docs/dashboard/automations/wait-for-event.md#use-the-received-event-in-later-steps) step received, such as `wait_events.feedback.received.response`. If the Automation waited for that event more than once, this is the most recent one before this step.
+
+In this example, the Template variable `CUSTOMER_NAME` gets the `firstName` field of the event payload:
 
 ```json {7-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
@@ -333,19 +347,27 @@ Use the `variables` field to pass data into your template. Each value is a stati
     "template": {
       "id": "044db673-fff6-420f-a566-f6aba05d60e7",
       "variables": {
-        "firstName": { "var": "event.firstName" },
-        "orderNumber": { "var": "event.orderId" },
-        "total": { "var": "event.amount" },
-        "company": { "var": "contact.properties.company" },
-        "feedback": { "var": "wait_events.feedback.received.response" },
-        "supportEmail": "help@example.com"
+        "CUSTOMER_NAME": { "var": "event.firstName" },
+        "ORDER_NUMBER": { "var": "event.orderId" },
+        "TOTAL": { "var": "event.amount" },
+        "COMPANY": { "var": "contact.properties.company" },
+        "FEEDBACK": { "var": "wait_events.feedback.received.response" },
+        "SUPPORT_EMAIL": "help@example.com"
       }
     }
   }
 }
 ```
 
-Template variables must be present in your referenced template and the key names must match exactly with the template variable names.
+### Invalid variable references
+
+When you create or update an Automation, a `var` path that doesn't start with `event.`, `contact.`, or `wait_events.` returns a `422` error. For a path like `firstName` or `payload.firstName`, the error suggests the `event.` path:
+
+```text theme={"theme":{"light":"github-light","dark":"vesper"}}
+Step "welcome": the variable `CUSTOMER_NAME` uses { "var": "firstName" }. `var` is a path to data and starts with `event.`, `contact.` or `wait_events.`, for example { "var": "event.firstName" }. To send a fixed value, pass it directly: "CUSTOMER_NAME": "Ana".
+```
+
+A reference only takes `var`, so `{ "var": "event.firstName", "fallback": "there" }` also returns a `422` error. Set the fallback on the Template variable instead, as shown in the next section.
 
 ### Use contact properties in a Template
 
@@ -438,7 +460,7 @@ The ID or alias of the template to send.
 
 **config.template.variables** `object`
 
-A key-value map of template variables. Each value can be a static string or a variable reference object (`{ "var": "event.fieldName" }`) that resolves dynamically from the `event.*`, `contact.*`, or `wait_events.*` namespaces.
+A map of template variables. Each key is a variable name in the template. Each value is a fixed value, or a reference such as `{ "var": "event.firstName" }` that reads from `event.*`, `contact.*`, or `wait_events.*`. See [Template variables](https://resend.com/docs/dashboard/automations/send-email.md#template-variables).
 
 **config.from** `string`
 
@@ -464,7 +486,7 @@ The ID of the [Topic](https://resend.com/docs/dashboard/contacts/manage-topics.m
 to. Contacts not subscribed to the Topic skip this step. See [Send with a
 Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-topic).
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "welcome",
   "type": "send_email",
@@ -472,7 +494,7 @@ Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-t
     "template": {
       "id": "062f8ef4-fbfa-44f1-b5e0-ff8e1e8ffa96",
       "variables": {
-        "name": { "var": "event.firstName" }
+        "CUSTOMER_NAME": { "var": "event.firstName" }
       }
     },
     "from": "hello@example.com",

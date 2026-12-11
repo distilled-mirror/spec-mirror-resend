@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -62,6 +70,12 @@ Most paginated endpoints return 20 items by default when `limit` is not provided
 ### Endpoints that return all items by default
 
 The following endpoints return all items in a single response when `limit` is not provided. Pass `limit` to paginate and set the page size. The `after` and `before` parameters only take effect together with `limit`.
+
+> [!WARNING]
+>
+> Starting **March 9, 2027**, these endpoints will return 100 items by default.
+> Always pass `limit` and [paginate through the
+> results](#paginate-through-all-items).
 
 * [List API Keys](https://resend.com/docs/api-reference/api-keys/list-api-keys.md)
 * [List Audiences](https://resend.com/docs/api-reference/audiences/list-audiences) (deprecated, alias for Segments)
@@ -447,6 +461,197 @@ if (page.Content.HasMore)
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/contacts?limit=50&before=some-contact-id' \
+     -H 'Authorization: Bearer re_xxxxxxxxx'
+```
+
+### Paginate through all items
+
+List endpoints return one page at a time. To fetch every item, pass the ID of the last item as `after` and repeat until `has_more` is `false`. `limit` sets the page size (up to `100`):
+
+```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
+import { Resend } from 'resend';
+
+const resend = new Resend('re_xxxxxxxxx');
+
+const domains = [];
+let after: string | undefined;
+
+while (true) {
+  const { data, error } = await resend.domains.list({ limit: 100, after });
+  if (error) throw error;
+
+  domains.push(...data.data);
+  if (!data.has_more) break;
+  after = data.data[data.data.length - 1].id;
+}
+```
+
+```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
+$resend = Resend::client('re_xxxxxxxxx');
+
+$domains = [];
+$params = ['limit' => 100];
+
+do {
+    $page = $resend->domains->list($params);
+    $domains = array_merge($domains, $page['data']);
+    $params['after'] = end($page['data'])['id'] ?? null;
+} while ($page['has_more']);
+```
+
+```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import resend
+
+resend.api_key = "re_xxxxxxxxx"
+
+domains = []
+params = {"limit": 100}
+
+while True:
+    page = resend.Domains.list(params)
+    domains.extend(page["data"])
+    if not page["has_more"]:
+        break
+    params["after"] = page["data"][-1]["id"]
+```
+
+```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
+require "resend"
+
+Resend.api_key = "re_xxxxxxxxx"
+
+domains = []
+params = { limit: 100 }
+
+loop do
+  page = Resend::Domains.list(params)
+  domains.concat(page['data'])
+  break unless page['has_more']
+
+  params[:after] = page['data'].last['id']
+end
+```
+
+```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
+package main
+
+import (
+	"context"
+
+	"github.com/resend/resend-go/v4"
+)
+
+func main() {
+	client := resend.NewClient("re_xxxxxxxxx")
+	ctx := context.TODO()
+
+	var domains []resend.Domain
+	limit := 100
+	opts := &resend.ListOptions{Limit: &limit}
+
+	for {
+		page, err := client.Domains.ListWithOptions(ctx, opts)
+		if err != nil {
+			panic(err)
+		}
+		domains = append(domains, page.Data...)
+		if !page.HasMore {
+			break
+		}
+		after := page.Data[len(page.Data)-1].Id
+		opts.After = &after
+	}
+}
+```
+
+```rust Rust theme={"theme":{"light":"github-light","dark":"vesper"}}
+use resend_rs::{Resend, Result, list_opts::ListOptions};
+
+#[tokio::main]
+async fn main() -> Result<()> {
+  let resend = Resend::new("re_xxxxxxxxx");
+
+  let mut domains = Vec::new();
+  let mut after: Option<String> = None;
+
+  loop {
+    let opts = ListOptions::default().with_limit(100);
+    let page = match &after {
+      Some(id) => resend.domains.list(opts.list_after(id)).await?,
+      None => resend.domains.list(opts).await?,
+    };
+
+    let has_more = page.has_more;
+    after = page.data.last().map(|domain| domain.id.to_string());
+    domains.extend(page.data);
+
+    if !has_more {
+      break;
+    }
+  }
+
+  Ok(())
+}
+```
+
+```java Java theme={"theme":{"light":"github-light","dark":"vesper"}}
+import com.resend.Resend;
+import com.resend.core.exception.ResendException;
+import com.resend.core.net.ListParams;
+import com.resend.services.domains.dto.DomainDTO;
+import com.resend.services.domains.model.ListDomainsResponse;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Main {
+    public static void main(String[] args) throws ResendException {
+        Resend resend = new Resend("re_xxxxxxxxx");
+
+        List<DomainDTO> domains = new ArrayList<>();
+        String after = null;
+
+        while (true) {
+            ListParams params = ListParams.builder().limit(100).after(after).build();
+            ListDomainsResponse page = resend.domains().list(params);
+            domains.addAll(page.getData());
+
+            if (!page.hasMore()) {
+                break;
+            }
+            after = page.getData().get(page.getData().size() - 1).getId();
+        }
+    }
+}
+```
+
+```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
+using Resend;
+using System.Linq;
+
+IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+
+var segments = new List<Segment>();
+var query = new PaginatedQuery() { Limit = 100 };
+
+while ( true )
+{
+    var resp = await resend.SegmentListAsync( query );
+    segments.AddRange( resp.Content.Data );
+
+    if ( !resp.Content.HasMore )
+        break;
+
+    query.After = resp.Content.Data.Last().Id.ToString();
+}
+```
+
+```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
+# First page
+curl -X GET 'https://api.resend.com/domains?limit=100' \
+     -H 'Authorization: Bearer re_xxxxxxxxx'
+
+# Repeat with the last ID while has_more is true
+curl -X GET 'https://api.resend.com/domains?limit=100&after=LAST_ID_FROM_PREVIOUS_PAGE' \
      -H 'Authorization: Bearer re_xxxxxxxxx'
 ```
 

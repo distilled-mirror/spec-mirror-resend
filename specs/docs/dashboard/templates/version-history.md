@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -19,6 +27,14 @@ This separation allows you to:
 * Maintain version control over your email content
 
 Once you [publish a Template](https://resend.com/docs/dashboard/templates/create-template.md#publish-a-template), this published version will be used to send emails until you publish again. You can continue to work on a production Template in draft state without affecting the published version, and the editor will automatically save your progress.
+
+> [!NOTE]
+>
+> Publishing fails if the new version adds a problem for a live (`enabled`, or
+> `draining` with runs in progress) Automation that sends the Template, such as
+> a variable with no fallback value that the Automation doesn't set. The current
+> published version keeps sending. See [Publish Template
+> errors](https://resend.com/docs/api-reference/templates/publish-template.md#errors).
 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 // Create template
@@ -333,6 +349,8 @@ You can work on a new draft version of your published Template, update the desig
 Your email sending will continue to use the current published version until you're ready to make the switch, without the need to create a new separate Template or risk leaking information like your new logo.
 
 This behavior is also useful to avoid breaking changes when you need to edit a Template that's in production. Add or remove variables, update the design, and more without affecting your existing emails or raising validation errors.
+
+Publishing is where the checks happen: a new version that would break a live Automation is [rejected](https://resend.com/docs/api-reference/templates/publish-template.md#errors) until you fix the Template.
 
 ## API reference
 

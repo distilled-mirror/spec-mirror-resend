@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -8,12 +16,14 @@
 
 ## Query Parameters
 
-If `limit` is not provided, all segments will be returned
-in a single response. Pass `limit` to paginate.
-`after` and `before` only take effect together
-with `limit`.
+> [!WARNING]
+>
+> Starting **March 9, 2027**, this endpoint will return
+> 100 segments by default. Always pass `limit` and
+> [paginate through the results](https://resend.com/docs/api-reference/pagination.md#paginate-through-all-items)
+> .
 
-**limit** `number`
+**limit** `number` *required*
 
 Number of segments to retrieve.
 <ul><li>Maximum value: `100`</li>
@@ -43,13 +53,13 @@ import { Resend } from 'resend';
 
 const resend = new Resend('re_xxxxxxxxx');
 
-const { data, error } = await resend.segments.list();
+const { data, error } = await resend.segments.list({ limit: 20 });
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
 $resend = Resend::client('re_xxxxxxxxx');
 
-$resend->segments->list();
+$resend->segments->list(['limit' => 20]);
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -57,7 +67,7 @@ import resend
 
 resend.api_key = 're_xxxxxxxxx'
 
-segments = resend.Segments.list()
+segments = resend.Segments.list({"limit": 20})
 ```
 
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -65,7 +75,7 @@ require "resend"
 
 Resend.api_key = "re_xxxxxxxxx"
 
-segments = Resend::Segments.list
+segments = Resend::Segments.list(limit: 20)
 ```
 
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -82,7 +92,8 @@ func main() {
 	ctx := context.TODO()
 	client := resend.NewClient("re_xxxxxxxxx")
 
-	segments, err := client.Segments.ListWithContext(ctx)
+	limit := 20
+	segments, err := client.Segments.ListWithOptions(ctx, &resend.ListOptions{Limit: &limit})
 	if err != nil {
 		panic(err)
 	}
@@ -97,7 +108,7 @@ use resend_rs::{list_opts::ListOptions, Resend, Result};
 async fn main() -> Result<()> {
   let resend = Resend::new("re_xxxxxxxxx");
 
-  let _segments = resend.segments.list(ListOptions::default()).await?;
+  let _segments = resend.segments.list(ListOptions::default().with_limit(20)).await?;
 
   Ok(())
 }
@@ -105,6 +116,7 @@ async fn main() -> Result<()> {
 
 ```java Java theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.Resend;
+import com.resend.core.net.ListParams;
 import com.resend.core.exception.ResendException;
 import com.resend.services.segments.model.ListSegmentsResponseSuccess;
 
@@ -112,7 +124,7 @@ public class Main {
     public static void main(String[] args) throws ResendException {
         Resend resend = new Resend("re_xxxxxxxxx");
 
-        ListSegmentsResponseSuccess response = resend.segments().list();
+        ListSegmentsResponseSuccess response = resend.segments().list(ListParams.builder().limit(20).build());
     }
 }
 ```
@@ -122,17 +134,17 @@ using Resend;
 
 IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
 
-var resp = await resend.SegmentListAsync();
+var resp = await resend.SegmentListAsync( new PaginatedQuery() { Limit = 20 } );
 Console.WriteLine( "Nr Segments={0}", resp.Content.Data.Count );
 ```
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
-curl -X GET 'https://api.resend.com/segments' \
+curl -X GET 'https://api.resend.com/segments?limit=20' \
      -H 'Authorization: Bearer re_xxxxxxxxx'
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
-resend segments list
+resend segments list --limit 20
 ```
 
 ```json Response theme={"theme":{"light":"github-light","dark":"vesper"}}

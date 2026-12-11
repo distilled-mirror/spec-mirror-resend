@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -11,6 +19,24 @@
 **id | alias** `string`
 
 The ID or alias of the template to publish.
+
+## Errors
+
+You can't publish a version that would break a live Automation: one that's `enabled` or `draining` and whose published version has a send email step that uses the template, by ID or alias. The API returns `422` with the name `validation_error`. Nothing is published, and the current published version keeps sending.
+
+Only problems the new version adds block the publish. A problem the published version already has doesn't.
+
+```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+{
+  "name": "validation_error",
+  "statusCode": 422,
+  "message": "This template version would break 1 live automation. \"Welcome series\" (c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd), step \"send_welcome\": The template variable \"MANAGE_EMAIL_URL\" has no fallback value and is not set in the step."
+}
+```
+
+The `message` gives the number of Automations the version would break and describes up to five, each with its name, ID, and the first step that breaks and why. Past five, it ends with `Plus <n> more.`
+
+Fix the template and publish again, for example by adding a fallback value to the new variable or putting back the `from` or `subject`. To change the Automation's send email step instead, first [stop the Automation](https://resend.com/docs/api-reference/automations/stop-automation.md), which cancels its runs in progress. A `draining` Automation stops blocking once its runs in progress finish.
 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';

@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -8,12 +16,14 @@
 
 ## Query Parameters
 
-If `limit` is not provided, all API keys will be returned
-in a single response. Pass `limit` to paginate.
-`after` and `before` only take effect together
-with `limit`.
+> [!WARNING]
+>
+> Starting **March 9, 2027**, this endpoint will return
+> 100 API keys by default. Always pass `limit` and
+> [paginate through the results](https://resend.com/docs/api-reference/pagination.md#paginate-through-all-items)
+> .
 
-**limit** `number`
+**limit** `number` *required*
 
 Number of API keys to retrieve.
 <ul><li>Maximum value: `100`</li>
@@ -43,20 +53,20 @@ import { Resend } from 'resend';
 
 const resend = new Resend('re_xxxxxxxxx');
 
-const { data, error } = await resend.apiKeys.list();
+const { data, error } = await resend.apiKeys.list({ limit: 20 });
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
 $resend = Resend::client('re_xxxxxxxxx');
 
-$resend->apiKeys->list();
+$resend->apiKeys->list(['limit' => 20]);
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
 import resend
 
 resend.api_key = "re_xxxxxxxxx"
-resend.ApiKeys.list()
+resend.ApiKeys.list({"limit": 20})
 ```
 
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -64,17 +74,23 @@ require "resend"
 
 Resend.api_key = "re_xxxxxxxxx"
 
-Resend::ApiKeys.list
+Resend::ApiKeys.list(limit: 20)
 ```
 
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"context"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
 	client := resend.NewClient("re_xxxxxxxxx")
-	client.ApiKeys.List()
+
+	limit := 20
+	client.ApiKeys.ListWithOptions(context.TODO(), &resend.ListOptions{Limit: &limit})
 }
 ```
 
@@ -85,7 +101,7 @@ use resend_rs::{Resend, Result, list_opts::ListOptions};
 async fn main() -> Result<()> {
   let resend = Resend::new("re_xxxxxxxxx");
 
-  let _api_keys = resend.api_keys.list(ListOptions::default()).await?;
+  let _api_keys = resend.api_keys.list(ListOptions::default().with_limit(20)).await?;
 
   Ok(())
 }
@@ -93,13 +109,14 @@ async fn main() -> Result<()> {
 
 ```java Java theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.Resend;
+import com.resend.core.net.ListParams;
 import com.resend.core.exception.ResendException;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
         Resend resend = new Resend("re_xxxxxxxxx");
 
-        resend.apiKeys().list();
+        resend.apiKeys().list(ListParams.builder().limit(20).build());
     }
 }
 ```
@@ -114,12 +131,12 @@ Console.WriteLine( "Nr keys={0}", resp.Content.Count );
 ```
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
-curl -X GET 'https://api.resend.com/api-keys' \
+curl -X GET 'https://api.resend.com/api-keys?limit=20' \
      -H 'Authorization: Bearer re_xxxxxxxxx'
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
-resend api-keys list
+resend api-keys list --limit 20
 ```
 
 ```json Response theme={"theme":{"light":"github-light","dark":"vesper"}}

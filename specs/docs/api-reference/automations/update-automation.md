@@ -1,3 +1,11 @@
+---
+agent:
+  instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+  endpoint: https://resend.com/docs/.well-known/search?q={query}
+  method: GET
+  documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+
 > ## Documentation Index
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
@@ -27,6 +35,13 @@ The name of the Automation.
 The status of the Automation. Possible values are `enabled` or `disabled`.
 Setting `disabled` also cancels the Automation's runs in progress. Each run
 stops when it reaches its next step.
+
+Setting `enabled` on a `disabled` or `draining` Automation checks each send
+email step against its template's current published version, including problems
+that existed before the Automation was turned off. If a step fails the check,
+the API returns `422` with the name `validation_error` and the Automation keeps
+its status. The `message` names the first failing step, as
+`Step "<key>": <message>`.
 
 **steps** `Step[]`
 
