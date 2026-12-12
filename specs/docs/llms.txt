@@ -227,6 +227,7 @@
 - [Forward emails with Resend Inbound](https://resend.com/docs/knowledge-base/forward-emails-with-resend-inbound.md): Learn how to forward receiving emails to another email address with Resend Inbound.
 - [Template emails with React Email](https://resend.com/docs/knowledge-base/template-emails-with-react-email.md): Author email templates as React components and upload them to Resend with the CLI.
 - [Embed the React Email editor in your app](https://resend.com/docs/knowledge-base/embed-react-email-editor.md): Add the open-source React Email editor to your application: base component, styling, Inspector sidebar, and custom extensions.
+- [Build job alerts with Resend and Firecrawl Alexandria](https://resend.com/docs/guides/build-with-resend-and-firecrawl-alexandria.md): Build a weekly email digest of new roles at the companies you follow, using Firecrawl Alexandria to read job boards and Resend to send the email.
 - [Building an OAuth client for Resend](https://resend.com/docs/guides/building-a-resend-oauth-client.md): Implement an OAuth 2.1 + PKCE client against the Resend API, from scratch or with a library.
 - [Vercel Marketplace Integration](https://resend.com/docs/guides/vercel-marketplace-integration.md): Create and connect a Resend account directly from Vercel using the dashboard, the CLI, or v0.
 - [Stripe Projects Integration](https://resend.com/docs/guides/stripe-projects-integration.md): Provision Resend for a project directly from Stripe and start sending email.

@@ -245,6 +245,7 @@
     "guides/account/how-to-recover-access-to-a-team.md",
     "guides/account/locked-out-by-mfa.md",
     "guides/attio-integration.md",
+    "guides/build-with-resend-and-firecrawl-alexandria.md",
     "guides/building-a-resend-oauth-client.md",
     "guides/devin.md",
     "guides/dns/cloudflare.md",
