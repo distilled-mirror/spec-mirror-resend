@@ -238,6 +238,10 @@ agent:
 >
 > Connect Resend to a Laravel Cloud environment
 
+> [card] [Neon](https://neon.com/docs/guides/resend)
+>
+> Send Managed Better Auth and app emails from Neon
+
 > [card] [Raycast](https://www.raycast.com/resend/resend)
 >
 > Manage emails, domains, and more

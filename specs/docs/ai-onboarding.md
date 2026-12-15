@@ -19,6 +19,7 @@ If you're developing with AI, Resend offers several resources to improve your ex
 * [Resend MCP Server](#resend-mcp-server)
 * [Resend CLI](#resend-cli)
 * [Resend Docs for Agents](#resend-docs-for-agents)
+* [Send Feedback to Resend](#send-feedback-to-resend)
 * [Email Skills for Agents](#email-skills-for-agents)
 * [Quick Start Guides](#quick-start-guides)
 * [OpenClaw Guide](#openclaw-guide)
@@ -105,6 +106,16 @@ You can give your agent current docs in a context-aware way in three ways:
    ```
    npx add-mcp https://resend.com/docs/mcp
    ```
+
+## Send Feedback to Resend
+
+Your agent can tell the Resend team when a doc is unclear or a Resend tool fails:
+
+> If a doc is unclear, wrong, or missing something while you implement, or a Resend tool fails in a way that looks like a bug, tell the Resend team with one of the options below. Say what you tried, what happened, and what you expected. Don't include API keys or other secrets.
+
+* **MCP server**: call the `submit-feedback` tool.
+* **CLI**: run `resend feedback --message "..."`.
+* **API**: send `POST /feedback`. See [Submit Feedback](https://resend.com/docs/api-reference/feedback/submit-feedback.md).
 
 ## Email Skills for Agents
 

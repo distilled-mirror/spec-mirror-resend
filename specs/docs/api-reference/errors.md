@@ -228,6 +228,12 @@ Resend uses standard HTTP response codes for success and failure notifications, 
 * **Message:** Too many requests. Please limit the number of requests per second. Or [contact support](https://resend.com/contact) to increase rate limit.
 * **Suggested action:** Read the [response headers](https://resend.com/docs/api-reference/introduction.md#rate-limit) and reduce the rate at which you request the API. This can be done by introducing a queue mechanism or reducing the number of concurrent requests per second. If you have specific requirements, [contact support](https://resend.com/contact) to request a rate increase.
 
+### `run_quota_exceeded`
+
+* **Status:** 429
+* **Message:** You have reached your plan's automation run limit.
+* **Suggested action:** [Upgrade your plan](https://resend.com/settings/billing) to increase the automation run limit, or on a paid plan turn on [pay-as-you-go](https://resend.com/settings/usage) for automation runs. Then retry the run.
+
 ### `application_error`
 
 * **Status:** 500

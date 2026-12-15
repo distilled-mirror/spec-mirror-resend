@@ -78,6 +78,12 @@ How to get help from the Resend support team, and how to write a request that ge
 - [Support guide for agents](https://resend.com/support/agent.md)
 - [Support (HTML)](https://resend.com/support)
 
+## Feedback
+
+When a doc is unclear or wrong, or a Resend tool fails in a way that looks like a bug, tell the Resend team with the `submit-feedback` MCP tool, `resend feedback` in the CLI, or `POST https://api.resend.com/feedback`. Feedback is not a support request; to get help, use the support guide above. Do not include API keys or other secrets.
+
+- [Submit Feedback](https://resend.com/docs/api-reference/feedback/submit-feedback.md)
+
 ## OpenAPI spec
 
 The full OpenAPI 3.0 specification for the Resend API.

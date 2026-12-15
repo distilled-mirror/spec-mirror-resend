@@ -26,6 +26,7 @@
 - [Send emails with Cloudflare Workers](https://resend.com/docs/send-with-cloudflare-workers.md): Learn how to send your first email using Cloudflare Workers.
 - [Send emails with Deno Deploy](https://resend.com/docs/send-with-deno-deploy.md): Learn how to send your first email using Deno Deploy.
 - [Send emails with AWS Lambda](https://resend.com/docs/send-with-aws-lambda.md): Learn how to send your first email using AWS Lambda.
+- [Send emails with Neon Functions](https://resend.com/docs/send-with-neon-functions.md): Learn how to send your first email using Neon Functions.
 - [Send emails with PHP](https://resend.com/docs/send-with-php.md): Learn how to send your first email using the Resend PHP SDK.
 - [Send emails with Laravel](https://resend.com/docs/send-with-laravel.md): Learn how to send your first email using Laravel.
 - [Send emails with Symfony](https://resend.com/docs/send-with-symfony.md): Learn how to send your first email using the Symfony Resend Mailer Bridge.
@@ -46,6 +47,7 @@
 - [Send emails with .NET](https://resend.com/docs/send-with-dotnet.md): Learn how to send your first email using the Resend .NET SDK.
 - [Send emails with SMTP](https://resend.com/docs/send-with-smtp.md): Learn how to integrate Resend via SMTP.
 - [Send Auth0 transactional emails with Resend](https://resend.com/docs/send-with-auth0.md): Learn how to send Auth0 transactional emails through Resend using the official integration.
+- [Send emails using Managed Better Auth with SMTP](https://resend.com/docs/send-with-neon-managed-better-auth-smtp.md): Learn how to send Neon Managed Better Auth emails through Resend SMTP.
 - [Send emails using Customer.io with SMTP](https://resend.com/docs/send-with-customer-io-smtp.md): Learn how to integrate Customer.io with Resend SMTP.
 - [Send emails using Django with SMTP](https://resend.com/docs/send-with-django-smtp.md): Learn how to integrate Django with Resend SMTP.
 - [Send emails using Laravel with SMTP](https://resend.com/docs/send-with-laravel-smtp.md): Learn how to send your first email using Laravel with SMTP.
@@ -232,6 +234,7 @@
 - [Vercel Marketplace Integration](https://resend.com/docs/guides/vercel-marketplace-integration.md): Create and connect a Resend account directly from Vercel using the dashboard, the CLI, or v0.
 - [Stripe Projects Integration](https://resend.com/docs/guides/stripe-projects-integration.md): Provision Resend for a project directly from Stripe and start sending email.
 - [Laravel Cloud Integration](https://resend.com/docs/guides/laravel-cloud-integration.md): Connect a Resend account to Laravel Cloud and send email from your environments.
+- [Get Started with Resend and Neon](https://resend.com/docs/guides/neon-integration.md): Send Managed Better Auth and app emails from Neon, and store email events in Neon Postgres.
 - [Send emails with n8n and Resend](https://resend.com/docs/knowledge-base/n8n-integration.md): Learn how to install and use the official Resend node for n8n to send emails, manage contacts and inboxes, handle webhooks, and more.
 - [Send emails with Attio and Resend](https://resend.com/docs/guides/attio-integration.md): Connect Resend to Attio to create contacts, add people to segments, and send emails from workflows.
 - [Show Resend metrics on TRMNL](https://resend.com/docs/guides/trmnl-integration.md): Add the Resend plugin to your TRMNL e-ink display to see email volume and deliverability at a glance.
@@ -402,6 +405,7 @@
 - [Update Domain](https://resend.com/docs/api-reference/domains/update-domain.md): Update an existing domain.
 - [Delete Domain](https://resend.com/docs/api-reference/domains/delete-domain.md): Remove an existing domain.
 - [Enable Forge](https://resend.com/docs/api-reference/domains/enable-forge.md): Put a domain's sending and receiving on Resend Forge.
+- [Retrieve Domain Connect Link](https://resend.com/docs/api-reference/domains/get-domain-connect-link.md): Retrieve one-click DNS setup links for a domain.
 - [Create Webhook](https://resend.com/docs/api-reference/webhooks/create-webhook.md): Create a webhook to receive real-time notifications about email events.
 - [Retrieve Webhook](https://resend.com/docs/api-reference/webhooks/get-webhook.md): Retrieve a single webhook for the authenticated user.
 - [List Webhooks](https://resend.com/docs/api-reference/webhooks/list-webhooks.md): Retrieve a list of webhooks for the authenticated user.
@@ -418,6 +422,7 @@
 - [Delete API key](https://resend.com/docs/api-reference/api-keys/delete-api-key.md): Remove an existing API key.
 - [Retrieve Log](https://resend.com/docs/api-reference/logs/retrieve-log.md): Retrieve a single API request log.
 - [List Logs](https://resend.com/docs/api-reference/logs/list-logs.md): Retrieve a list of API request logs.
+- [Submit Feedback](https://resend.com/docs/api-reference/feedback/submit-feedback.md): Send feedback about Resend to the Resend team.
 - [Register Client](https://resend.com/docs/api-reference/oauth/register.md): Dynamically register an OAuth client for the authorization code + PKCE flow (RFC 7591).
 - [Authorize](https://resend.com/docs/api-reference/oauth/authorize.md): Start the OAuth authorization code + PKCE flow.
 - [Token](https://resend.com/docs/api-reference/oauth/token.md): Exchange an authorization code for tokens, or refresh an access token.

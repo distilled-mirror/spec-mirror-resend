@@ -791,6 +791,7 @@ Exits `0` when all checks pass or warn. Exits `1` if any check fails.
 | `resend whoami` | Show current authentication status |
 | `resend open` | Open the Resend dashboard in your browser |
 | `resend update` | Check for available CLI updates |
+| `resend feedback` | [Send feedback](https://resend.com/docs/api-reference/feedback/submit-feedback.md) to the Resend team |
 | `resend completion [shell]` | Generate shell completion scripts (bash, zsh, fish, powershell) |
 | `resend completion --install` | Auto-install completions into your shell profile |
 

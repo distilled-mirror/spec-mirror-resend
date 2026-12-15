@@ -486,7 +486,7 @@ The ID of the [Topic](https://resend.com/docs/dashboard/contacts/manage-topics.m
 to. Contacts not subscribed to the Topic skip this step. See [Send with a
 Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-topic).
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "welcome",
   "type": "send_email",

@@ -645,7 +645,11 @@ You can check out the full script in [this GitHub repository](https://github.com
 
 > [card] [Job alerts with Firecrawl Alexandria and Resend](https://github.com/JuampiHernandez/resend-job-alerts)
 >
-> See the full source code.
+> See the full source code on GitHub.
+
+> [card] [Hiring signals with Firecrawl Alexandria and Resend](https://www.firecrawl.dev/blog/hiring-signals-resend-firecrawl)
+>
+> The sales team version of this example, built by Firecrawl.
 
 ## Next steps
 
