@@ -48,10 +48,9 @@ keys](https://resend.com/api-keys) and update your applications.
 
 **5. Retire the old teams**
 
-Cancel any plan on the teams you no longer need. Then delete each team from
-[the team settings](https://resend.com/settings/team). Deleting the team
-removes all its data and isn't reversible. For more help, see [How to delete
-your Resend team](https://resend.com/docs/knowledge-base/how-can-i-delete-my-team).
+Cancel any plan on the teams you no longer need. Then [delete each
+team](https://resend.com/docs/dashboard/settings/team.md#delete-a-team) from the team settings.
+Deleting the team removes all its data and isn't reversible.
 
 ## If you can no longer reach the other team
 

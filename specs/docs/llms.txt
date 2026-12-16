@@ -432,7 +432,6 @@
 - [Resend API vs SDK](https://resend.com/docs/api-vs-sdk.md): For most use cases, the Resend SDK offers a better developer experience.
 - [403 Error Using Verified Domain](https://resend.com/docs/knowledge-base/403-error-domain-mismatch.md): Learn how to resolve a 403 error caused by using a domain in your API request that doesn't match your verified domain.
 - [Domain Already Registered by Another Account](https://resend.com/docs/knowledge-base/domain-already-registered.md): Resolve the 403 domain already registered error by verifying domain ownership or starting a self-serve claim.
-- [How to delete your Resend team](https://resend.com/docs/knowledge-base/how-can-i-delete-my-team.md): How to request your Resend team and team data to be deleted.
 - [How to collect a HAR log](https://resend.com/docs/knowledge-base/how-to-collect-a-har-log.md): Capture a HAR file in Chrome or Firefox so Resend support can see what your browser sent when something failed.
 - [Partner Program Code Redemption](https://resend.com/docs/partner-program-redemption.md): Issue unique redemption codes for approved partner programs.
 - [The Secret Endpoint](https://resend.com/docs/secret.md): Get a special gift from Resend.
