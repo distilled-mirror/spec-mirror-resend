@@ -129,6 +129,7 @@ Reason the code was denied. See the table below.
 | - | - | - |
 | `paying_customer` | 200 | The email belongs to an existing paid Resend account |
 | `other_program` | 200 | The email already has a code from another program |
+| `already_redeemed` | 200 | The email already has a grant from this program with no code to reissue (for example a legacy promo redemption) |
 | `lifetime_cap` | 200 | Your program reached its maximum number of codes |
 | `annual_plan` | 200 | The email is on an annual plan and needs manual review |
 | `inactive` | 200 | Your partner account is not active |
