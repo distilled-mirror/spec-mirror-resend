@@ -28,6 +28,7 @@ Learn more about each available step in its dedicated guide:
 * [Add to Segment](https://resend.com/docs/dashboard/automations/add-to-segment.md)
 * [Contact Update](https://resend.com/docs/dashboard/automations/contact-update.md)
 * [Contact Delete](https://resend.com/docs/dashboard/automations/contact-delete.md)
+* [Skip Repeats](https://resend.com/docs/dashboard/automations/skip-repeats.md)
 
 ## Step properties
 
@@ -54,6 +55,7 @@ The type of step. Possible values:
 * `add_to_segment`
 * `contact_update`
 * `contact_delete`
+* `skip_repeats`
 
 ### `config`
 
@@ -71,6 +73,7 @@ See the configuration for each step `type`:
 * [`add_to_segment`](#add_to_segment)
 * [`contact_update`](#contact_update)
 * [`contact_delete`](#contact_delete)
+* [`skip_repeats`](#skip_repeats)
 
 ## Step configuration
 
@@ -415,5 +418,35 @@ Deletes the contact from the audience. This step does not require any configurat
   "key": "remove_contact",
   "type": "contact_delete",
   "config": {}
+}
+```
+
+### `skip_repeats`
+
+Stops the run when the contact already went through this step. See [Skip Repeats](https://resend.com/docs/dashboard/automations/skip-repeats.md).
+
+**config.skip** `string` *required*
+
+How long a contact who went through this step is kept from going through it
+again. Possible values:
+
+* `for`: until `duration` has passed since their last run went through.
+* `always`: until they haven't reached the step for 180 days.
+
+**config.duration** `string`
+
+Required when `skip` is `for`, and not allowed otherwise. The window in
+natural language (e.g. `"12 hours"`, `"7 days"`, `"4 weeks"`). Minimum: 1
+hour. Maximum: 90 days. A month counts as about 30 days, so `"3 months"` is
+over the maximum.
+
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+{
+  "key": "skip_repeats",
+  "type": "skip_repeats",
+  "config": {
+    "skip": "for",
+    "duration": "7 days"
+  }
 }
 ```

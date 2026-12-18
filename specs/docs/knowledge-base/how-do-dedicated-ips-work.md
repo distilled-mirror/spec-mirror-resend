@@ -62,6 +62,8 @@ With Resend's Managed Dedicated IP Pools, the warmup process is handled automati
 
 Often IP warmup is a highly manual process and requires great care if you don't want a deliverability degradation in the process. With this automatic warmup process, that's handled for you so you can focus on sending.
 
+You don't need to warm up a Dedicated IP yourself. For a Dedicated IP to be beneficial, you first need to establish a consistent sending volume and sending patterns. Once you meet the [requirements](#requirements-for-a-dedicated-ip), [request a Dedicated IP](#how-to-request-a-dedicated-ip) and Resend sets it up and warms it up for you. To warm up a new domain, follow the [warm-up guide](https://resend.com/guides/email/deliverability/warm-up).
+
 > [!NOTE]
 >
 > Because Managed Dedicated IP Pools are dynamically scaled, **we do not expose

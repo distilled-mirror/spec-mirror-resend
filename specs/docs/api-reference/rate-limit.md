@@ -48,7 +48,7 @@ In addition to rate limits, the API returns headers that track your email sendin
 
 These headers help you monitor your usage and avoid hitting quota limits.
 
-The daily quota applies only to the Free plan. It is a UTC calendar day (00:00–24:00 UTC) and resets at midnight UTC — not a rolling 24-hour window. Paid sending plans have no daily quota, only the monthly limit.
+The daily quota applies only to the Free plan. It's a UTC calendar day (00:00–24:00 UTC) and resets at midnight UTC, not on a rolling 24-hour window. Paid sending plans have no daily quota, only the monthly limit.
 
 When you exceed your quota limits, you'll receive a `429` response error code with one of the following error types:
 
@@ -59,8 +59,8 @@ Both sent and received emails count towards these quotas. See the full list of [
 
 ## Contact Quotas
 
-Contact quotas restrict the number of contacts you can store for marketing emails and broadcasts. You can add more contacts beyond your plan's limit, but you won't be able to send broadcasts until you upgrade your plan or remove contacts to get back within the limit.
+Contact quotas restrict the number of contacts you can store for marketing emails and Broadcasts. You can add more contacts beyond your plan's limit, but you won't be able to send Broadcasts until you upgrade your plan or remove contacts to get back within the limit.
 
-When you attempt to send a broadcast after reaching your contact limit, you'll receive a `403` response error code with a `validation_error` type and the message: "You have reached your contacts quota. Please upgrade your plan to send more emails."
+When you attempt to send a Broadcast after reaching your contact limit, you'll receive a `403` response error code with a `validation_error` type and the message: "You have reached your contacts quota. Please upgrade your plan to send more emails."
 
 To increase your contact limit, [upgrade your Marketing plan](https://resend.com/settings/billing).

@@ -20,7 +20,7 @@ Event triggered whenever Resend **successfully delivered the email** to the reci
 >
 > Learn more about what to do [when an email is delivered, but the recipient
 > does not receive
-> it](https://resend.com/docs/knowledge-base/what-if-an-email-says-delivered-but-the-recipient-has-not-received-it.md).
+> it](https://resend.com/guides/email/deliverability/delivered-but-not-received).
 
 ## Response Body Parameters
 

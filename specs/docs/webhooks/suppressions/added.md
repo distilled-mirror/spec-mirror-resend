@@ -16,7 +16,7 @@ agent:
 
 Event triggered whenever an **email address is added to your suppression
 list**. Addresses are added automatically after a hard bounce or spam
-complaint, or manually through the dashboard or API.
+complaint, or manually through the Dashboard or API.
 
 ## Response Body Parameters
 

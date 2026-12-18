@@ -108,7 +108,7 @@ no code is returned yet:
 
 ### Denied Response
 
-When a code cannot be issued:
+When a code can't be issued:
 
 ```json theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
@@ -119,7 +119,7 @@ When a code cannot be issued:
 
 **status** `string`
 
-Returns `denied` when the code cannot be issued.
+Returns `denied` when the code can't be issued.
 
 **reason** `string`
 
@@ -132,10 +132,10 @@ Reason the code was denied. See the table below.
 | `already_redeemed` | 200 | The email already has a grant from this program with no code to reissue (for example a legacy promo redemption) |
 | `lifetime_cap` | 200 | Your program reached its maximum number of codes |
 | `annual_plan` | 200 | The email is on an annual plan and needs manual review |
-| `inactive` | 200 | Your partner account is not active |
+| `inactive` | 200 | Your partner account isn't active |
 | `resend_review` | 200 | Resend denied the request during review |
 | `invalid_body` | 400 | The request body is malformed or missing required fields |
-| `unknown_program` | 404 | The `program_id` does not exist |
+| `unknown_program` | 404 | The `program_id` doesn't exist |
 | `unauthorized` | 401 | The API key is invalid or the `Idempotency-Key` is missing |
 
 ## Error Response

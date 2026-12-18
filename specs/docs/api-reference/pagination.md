@@ -38,7 +38,7 @@ The following list endpoints support cursor-based pagination.
 
 ### Endpoints that default to 20 items
 
-Most paginated endpoints return 20 items by default when `limit` is not provided:
+Most paginated endpoints return 20 items by default when `limit` isn't provided:
 
 * [List Automations](https://resend.com/docs/api-reference/automations/list-automations.md)
 * [List Automation Runs](https://resend.com/docs/api-reference/automations/list-automation-runs.md)
@@ -69,7 +69,7 @@ Most paginated endpoints return 20 items by default when `limit` is not provided
 
 ### Endpoints that return all items by default
 
-The following endpoints return all items in a single response when `limit` is not provided. Pass `limit` to paginate and set the page size. The `after` and `before` parameters only take effect together with `limit`.
+The following endpoints return all items in a single response when `limit` isn't provided. Pass `limit` to paginate and set the page size. The `after` and `before` parameters only take effect together with `limit`.
 
 > [!WARNING]
 >
@@ -86,7 +86,7 @@ The following endpoints return all items in a single response when `limit` is no
 
 ### Other endpoints
 
-* [List Contact Imports](https://resend.com/docs/api-reference/contacts/list-contact-imports.md) defaults to **10 items** when `limit` is not provided
+* [List Contact Imports](https://resend.com/docs/api-reference/contacts/list-contact-imports.md) defaults to **10 items** when `limit` isn't provided
 
 ## Parameters
 

@@ -39,11 +39,11 @@ Here are all the events that can be associated with an email:
 * `delivered` - Resend successfully delivered the email to the recipient's mail server.
 * `delivery_delayed` - The email couldn't be delivered to the recipient's mail server because a temporary issue occurred. Delivery delays can occur, for example, when the recipient's inbox is full, or when the receiving email server experiences a transient issue. Resend keeps retrying automatically for up to 14 hours. If the recipient's mail server still hasn't accepted the email by then, it's marked as `bounced`.
 * `failed` - The email failed to be sent.
-* `opened` - The recipient opened the email. ([Open rates are not always accurate](https://resend.com/docs/knowledge-base/why-are-my-open-rates-not-accurate.md))
+* `opened` - The recipient opened the email. ([Open rates aren't always accurate](https://resend.com/docs/knowledge-base/why-are-my-open-rates-not-accurate.md))
 * `queued` - The email created from Broadcasts or Batches is queued for delivery.
 * `scheduled` - The email is scheduled for delivery.
 * `sent` - The email was sent successfully.
-* `suppressed` - The email was not sent because the recipient is on the suppression list. ([Learn more about the suppression list](https://resend.com/docs/knowledge-base/why-are-my-emails-landing-on-the-suppression-list.md))
+* `suppressed` - The email wasn't sent because the recipient is on the suppression list. ([Learn more about the suppression list](https://resend.com/docs/knowledge-base/why-are-my-emails-landing-on-the-suppression-list.md))
 
 ## Share email link
 

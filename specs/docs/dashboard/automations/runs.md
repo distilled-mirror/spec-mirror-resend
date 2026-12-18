@@ -30,7 +30,7 @@ Each run has one of the following statuses:
 | `completed` | Every step on the run's path finished |
 | `failed` | A step hit an error it couldn't recover from. Something needs fixing |
 | `cancelled` | The run was stopped on purpose before it finished. See [Cancelled runs](#cancelled-runs) |
-| `quota_exceeded` | The team went over its Automation run quota, so the run is waiting to start |
+| `quota_exceeded` | The team went over its Automation run quota, so the run is waiting to start. See [Retrying a run](#retrying-a-run) |
 | `skipped` | The run ended on its own because it could no longer continue. See [Skipped runs](#skipped-runs) |
 
 In the API, `failed` and `skipped` runs include a `status_reason`, so you can see why a run ended without retrieving it:
@@ -67,6 +67,7 @@ A run is skipped for one of these reasons:
 | Reason | Description |
 | - | - |
 | `contact_deleted` | The contact the run was for was deleted while the run was in progress |
+| `skip_repeats` | The contact already went through a [Skip repeats](https://resend.com/docs/dashboard/automations/skip-repeats.md) step |
 
 When the contact is deleted:
 
@@ -673,6 +674,8 @@ Common failure scenarios:
 * **Wait for event timeout:** The expected event was not received within the timeout window.
 * **Send email failed:** The template may not be published, or the sender address may not be verified.
 
+If the step failed with an `internal_error`, you can [retry the run](#retrying-a-run). Otherwise, fix the Automation and send the event again.
+
 ## Cancelling a run
 
 Cancel a single run to skip its remaining steps, for example when the same event triggered a duplicate run. Emails the run already sent are not affected, and the Automation stays enabled. Only a `running` or `quota_exceeded` run can be cancelled, and the dashboard cancels `running` runs only. A run that's `completed`, `failed`, or `skipped` can't be cancelled.
@@ -702,6 +705,36 @@ Cancel a single run to skip its remaining steps, for example when the same event
 > ```
 
 View the [Cancel Automation Run API reference](https://resend.com/docs/api-reference/automations/cancel-automation-run.md) for more details.
+
+## Retrying a run
+
+Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in the last 30 days, without sending the event again. A `quota_exceeded` run resumes and keeps its ID. A `failed` run is retried as a new run with a new ID, and the failed run stays `failed`. See the [Retry Automation Run API reference](https://resend.com/docs/api-reference/automations/retry-automation-run.md) for every limit.
+
+> [tab] Using the dashboard
+>
+> In the runs list, click the **Run actions** button on a `failed` or `quota_exceeded` run and select **Retry run**. The option only shows when the run can be retried. A retried `failed` run links to its new run, which has a **Retry** tag.
+
+> [tab] Using the API
+>
+> Retry a run programmatically:
+>
+> ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
+> import { Resend } from 'resend';
+>
+> const resend = new Resend('re_xxxxxxxxx');
+>
+> const { data, error } = await resend.automations.runs.retry({
+>   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
+>   runId: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
+> });
+> ```
+>
+> ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
+> curl -X POST 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs/a1b2c3d4-e5f6-7890-abcd-ef1234567890/retry' \
+>      -H 'Authorization: Bearer re_xxxxxxxxx'
+> ```
+>
+> For a `failed` run, `id` is the new run's ID. For a `quota_exceeded` run, it's the same ID.
 
 ## Stopping an Automation
 

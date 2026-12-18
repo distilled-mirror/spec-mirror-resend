@@ -20,7 +20,7 @@ Here are some examples of when you might want to schedule an email:
 
 * Send welcome email **5 minutes after** signup
 * Trigger a reminder email **24 hours before** an event
-* Schedule a weekly digest email for the **next day at 9am PST**
+* Schedule a weekly digest email for the **next day at 9am Pacific Standard Time**
 
 Before, you had to use external services to handle the scheduling logic, but now you can use the new Resend API to schedule emails.
 
@@ -674,7 +674,7 @@ resend emails batch --file ./emails.json
 
 ## View a scheduled email
 
-Once you schedule an email, you can see the scheduled time in the Resend dashboard.
+Once you schedule an email, you can see the scheduled time in the Resend Dashboard.
 
 <video autoPlay muted loop playsInline src="https://mintcdn.com/resend/OWNnQaVDyqcGyhhN/images/schedule-email-api-1.mp4?fit=max&auto=format&n=OWNnQaVDyqcGyhhN&q=85&s=d1d16450cb0c95524d5096c79b8eb9bb" />
 
@@ -921,7 +921,7 @@ curl -X POST 'https://api.resend.com/emails/49a3999c-0ce1-4ea6-ab68-afcd6dc2e794
 resend emails cancel 49a3999c-0ce1-4ea6-ab68-afcd6dc2e794
 ```
 
-You can also cancel a scheduled email in the Resend dashboard.
+You can also cancel a scheduled email in the Resend Dashboard.
 
 <video autoPlay muted loop playsInline src="https://mintcdn.com/resend/OWNnQaVDyqcGyhhN/images/schedule-email-api-3.mp4?fit=max&auto=format&n=OWNnQaVDyqcGyhhN&q=85&s=aecf439970de96a8c7e15489ef81a67b" />
 
@@ -931,14 +931,14 @@ Scheduled emails may fail to send for several reasons. When this happens, you'll
 
 Common failure reasons include:
 
-* **API key is no longer active** - The API key used to schedule the email has been deleted, expired, or suspended. The email cannot be sent.
+* **API key is no longer active** - The API key used to schedule the email has been deleted, expired, or suspended. The email can't be sent.
 * **Account under review** - Your account has been flagged for review and sending has been temporarily suspended. Contact [support@resend.com](mailto:support@resend.com) if you believe this is an error.
 
-You can view the failure reason and details in the Resend dashboard by clicking on the failed email.
+You can view the failure reason and details in the Resend Dashboard by clicking on the failed email.
 
 ## Limitations
 
-* Emails sent via SMTP cannot be scheduled
+* Emails sent via SMTP can't be scheduled
 
 ## Try it yourself
 

@@ -33,11 +33,11 @@ For example, an attempt that fails three times before eventually succeeding will
 
 If an endpoint is removed or disabled, delivery attempts to the endpoint will be disabled as well.
 
-To see when a message will be retried next, check the webhook message details in the dashboard.
+To see when a message will be retried next, check the webhook message details in the Dashboard.
 
 ## Failure notifications
 
-If a webhook endpoint keeps failing to receive events, Resend disables it automatically and sends an email notification to your team. The email includes the endpoint URL and, when known, how long the endpoint had been failing. Once your endpoint is back up, you can re-enable it from the [Webhooks](https://resend.com/webhooks) page in the dashboard.
+If a webhook endpoint keeps failing to receive events, Resend disables it automatically and sends an email notification to your team. The email includes the endpoint URL and, when known, how long the endpoint had been failing. Once your endpoint is back up, you can re-enable it from the [Webhooks](https://resend.com/webhooks) page in the Dashboard.
 
 ## Manual Replays
 

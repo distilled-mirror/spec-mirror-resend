@@ -27,7 +27,9 @@ To get the most out of this guide, you'll need to:
 
 You'll also need an [Appwrite project](https://cloud.appwrite.io) with at least one user.
 
-## 1. Add Resend as an email provider
+## Guide
+
+**1. Add Resend as an email provider**
 
 In the Appwrite Console, navigate to **Messaging** > **Providers** > **Add provider** > **Email**. Give your provider a name, choose **Resend**, and click **Save and continue**.
 
@@ -36,7 +38,7 @@ In the Appwrite Console, navigate to **Messaging** > **Providers** > **Add provi
 > The provider will be saved to your project, but not enabled until you complete
 > its configuration.
 
-In the **Configure** step, you will need to provide details from your Resend dashboard to connect your Appwrite project:
+In the **Configure** step, you will need to provide details from your Resend Dashboard to connect your Appwrite project:
 
 | Field | Description |
 | - | - |
@@ -48,21 +50,21 @@ In the **Configure** step, you will need to provide details from your Resend das
 
 After adding these details, click **Save and continue** to enable the provider.
 
-## 2. Add recipients
+**2. Add recipients**
 
 Appwrite Messaging delivers messages to **targets**, the different ways a user can be reached: their email addresses, phone numbers, and devices with your app installed. Targets can subscribe to **topics**, so when a message is published to a topic, all subscribed targets receive it.
 
-Users with verified emails who signed up with [email password](https://appwrite.io/docs/products/auth/email-password), [magic URL](https://appwrite.io/docs/products/auth/magic-url), [email OTP](https://appwrite.io/docs/products/auth/email-otp), or [OAuth2](https://appwrite.io/docs/products/auth/oauth2) login already have an email target. You can also add targets to existing users by navigating to **Authentication** > **Users** > select a user > **Targets**.
+Users with verified emails who signed up with [email password](https://appwrite.io/docs/products/auth/email-password), [magic URL](https://appwrite.io/docs/products/auth/magic-url), [email one-time password (OTP)](https://appwrite.io/docs/products/auth/email-otp), or [OAuth2](https://appwrite.io/docs/products/auth/oauth2) login already have an email target. You can also add targets to existing users by navigating to **Authentication** > **Users** > select a user > **Targets**.
 
 To message groups of users, navigate to **Messaging** > **Topics** > **Create topic** and subscribe their targets to the topic.
 
 Learn more about [topics](https://appwrite.io/docs/products/messaging/topics) and [targets](https://appwrite.io/docs/products/messaging/targets) in the Appwrite documentation.
 
-## 3. Send your first email
+**3. Send your first email**
 
 To send a test email from the Appwrite Console, navigate to **Messaging** > **Messages** > **Create message** > **Email**. Add your message and in the targets step, select one of your test targets. Set the schedule to **Now** and click **Send**.
 
-Verify that you can receive the message in your inbox. If not, check for logs in the Appwrite Console or in your [Resend dashboard](https://resend.com/emails).
+Verify that you can receive the message in your inbox. If not, check for logs in the Appwrite Console or in your [Resend Dashboard](https://resend.com/emails).
 
 To send emails programmatically, use an [Appwrite Server SDK](https://appwrite.io/docs/sdks#server):
 

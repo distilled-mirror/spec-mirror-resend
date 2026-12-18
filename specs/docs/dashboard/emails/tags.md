@@ -14,7 +14,7 @@ agent:
 
 > Add unique identifiers to emails sent.
 
-Tags are unique identifiers you can add to your emails. They help associate emails with your application. They are passed in key/value pairs. After the email is sent, the tag is included in the webhook event. Tags can include ASCII letters, numbers, underscores, or dashes. You can add up to 75 tags per email.
+Tags are unique identifiers you can add to your emails. They help associate emails with your application. They're passed in key/value pairs. After the email is sent, the tag is included in the webhook event. Tags can include ASCII letters, numbers, underscores, or dashes. You can add up to 75 tags per email.
 
 Some examples of when to use a tag:
 

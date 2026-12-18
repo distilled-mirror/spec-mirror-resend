@@ -90,16 +90,18 @@ The **Enabled MFA** column on your [**Team Settings**](https://resend.com/settin
 
 Admins can [require MFA for every member of the team](https://resend.com/docs/knowledge-base/how-can-i-add-mfa.md#mfa-for-your-team), or allow individual members to choose to [enable MFA for their own account](https://resend.com/docs/knowledge-base/how-can-i-add-mfa.md).
 
+Admins can use the [**Member MFA**](https://resend.com/docs/dashboard/settings/security.md#member-mfa) check to see who still needs MFA in Resend. If your team enforces MFA, the check includes everyone, even members who [must use single sign-on (SSO)](https://resend.com/docs/dashboard/settings/sso.md#enforce-sso).
+
 ## Require MFA for your team
 
 Admins can require MFA for the whole team from [**Team Settings**](https://resend.com/settings/team):
 
 1. Enable MFA on your own [**Profile**](https://resend.com/profile) page first.
-2. Under **Multi-factor authentication (MFA)**, click **Enable MFA**.
+2. Under **Multi-factor authentication (MFA)**, click **Enforce MFA**.
 
 When enforcement is turned on, members without MFA get an email and a shared 7-day deadline from that moment. After the deadline, members without MFA can't access the team until they enable MFA. For more information, see [how to add MFA](https://resend.com/docs/knowledge-base/how-can-i-add-mfa.md).
 
-Admins can click **Disable MFA** to turn the requirement off. Members no longer need MFA to access the team. Anyone who already uses MFA keeps it on their account.
+Admins can click **Stop enforcing MFA**, type `STOP ENFORCING MFA`, and confirm to turn the requirement off. Members no longer need MFA to access the team. Anyone who already uses MFA keeps it on their account.
 
 ## Create a new team
 

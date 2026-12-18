@@ -21,13 +21,13 @@ Resend users have the option to send transactional and marketing emails from fou
 * São Paulo (sa-east-1)
 * Tokyo (ap-northeast-1)
 
-No matter where your users are, you can ensure that they receive your emails in a timely and efficient manner. You can visualize the different regions in the Resend dashboard:
+No matter where your users are, you can ensure that they receive your emails in a timely and efficient manner. You can visualize the different regions in the Resend Dashboard:
 
 ![Multi Region Domains](https://mintcdn.com/resend/OWNnQaVDyqcGyhhN/images/multi-region-1.png?fit=max\&auto=format\&n=OWNnQaVDyqcGyhhN\&q=85\&s=0572cd0780bdcfc50ad558666dd8d7a5)
 
 ## Data Residency
 
-Region selection controls where your emails are **routed and sent from**. It does not control where customer data is stored.
+Region selection controls where your emails are **routed and sent from**. It doesn't control where customer data is stored.
 
 All account data, including email metadata, logs, and API records, is stored in the United States regardless of the sending region you select. Choosing `eu-west-1` means your emails are dispatched from Ireland, but your Resend account data still resides in the US.
 
@@ -51,7 +51,7 @@ Finally, select the region you want to send your emails.
 
 ## How to set up multi-region for the same domain
 
-For advanced needs, you can set up multiple regions for the same domain. We recommend setting a unique subdomain for each region (e.g., us.example.com, eu.example.com). When sending transactional emails or marketing emails, choose the right domain for your users.
+For advanced needs, you can set up multiple regions for the same domain. Set a unique subdomain for each region (e.g., us.example.com, eu.example.com). When sending transactional emails or marketing emails, choose the right domain for your users.
 
 ## Changing Domain Region
 

@@ -54,6 +54,6 @@ To rotate an API key:
 > [list](https://resend.com/docs/api-reference/api-keys/list-api-keys.md), and
 > [delete](https://resend.com/docs/api-reference/api-keys/delete-api-key.md) API keys to rotate keys.
 
-Rotate keys at least every 90 days, or immediately if you suspect a key has been compromised. Resend flags keys unused for 30 or more days in the Dashboard to help you identify keys to review or delete.
+Rotate keys at least every 90 days, or immediately if you suspect a key has been compromised. The [**API key usage**](https://resend.com/docs/dashboard/settings/security.md#api-key-usage) security check helps you find keys nobody has used in the last 30 days.
 
 If you already know a key has leaked, delete it now rather than rotating it on a schedule. The steps to contain the incident are in [how to handle a leaked API key](https://resend.com/docs/knowledge-base/how-to-handle-a-leaked-api-key.md).

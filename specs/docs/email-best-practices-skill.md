@@ -26,7 +26,7 @@ npx skills add resend/email-best-practices
 
 ## Advantages
 
-* **DNS authentication guidance**: Step-by-step instructions for setting up SPF, DKIM, and DMARC records.
+* **DNS authentication guidance**: Step-by-step instructions for setting up [Sender Policy Framework (SPF)](https://resend.com/docs/dashboard/domains/manage-domains.md#what-are-spf-records), [DomainKeys Identified Mail (DKIM)](https://resend.com/docs/dashboard/domains/manage-domains.md#what-are-dkim-records), and [Domain-based Message Authentication, Reporting, and Conformance (DMARC)](https://resend.com/docs/dashboard/domains/dmarc.md) records.
 * **Transactional and marketing email design**: Best practices for designing effective transactional and marketing emails.
 * **Regional compliance**: Guidelines for CAN-SPAM, GDPR, CASL, and other regional email regulations.
 * **Webhook event processing**: Patterns for handling delivery notifications, bounces, and complaints.

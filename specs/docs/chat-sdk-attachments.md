@@ -14,10 +14,10 @@ agent:
 
 > Handle inbound email attachments with the Chat SDK adapter.
 
-When someone sends an email with file attachments, the adapter makes them available on `message.raw.attachments`. The adapter does not download the attachment content.
+When someone sends an email with file attachments, the adapter makes them available on `message.raw.attachments`. The adapter doesn't download the attachment content.
 
 * An attachment of an `email.received` email has `filename` and `contentType`.
-* An attachment of an inbox email has `id`, `filename`, `size` and `contentType`. The inbox API does not return the MIME type, so `contentType` is always `application/octet-stream`.
+* An attachment of an inbox email has `id`, `filename`, `size` and `contentType`. The inbox API doesn't return the Multipurpose Internet Mail Extensions (MIME) type, so `contentType` is always `application/octet-stream`.
 
 ## Attachment shape
 
@@ -34,12 +34,12 @@ interface ResendAttachment {
 
 | Field | Type | Description |
 | - | - | - |
-| `content` | `string` | Base64-encoded content. The adapter does not set it |
+| `content` | `string` | Base64-encoded content. The adapter doesn't set it |
 | `contentType` | `string` | MIME type (e.g., `application/pdf`). Always `application/octet-stream` for an inbox email |
 | `filename` | `string` | Original filename (e.g., `invoice.pdf`) |
 | `id` | `string` | Attachment ID. Set on inbox emails only |
 | `size` | `number` | Size in bytes. Set on inbox emails only |
-| `url` | `string` | Download URL. The adapter does not set it |
+| `url` | `string` | Download URL. The adapter doesn't set it |
 
 ## Detecting and processing attachments
 

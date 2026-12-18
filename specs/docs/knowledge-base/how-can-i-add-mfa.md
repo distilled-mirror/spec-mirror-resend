@@ -59,13 +59,13 @@ Admins can require MFA for everyone on a team from [**Team Settings**](https://r
 
 1. Enable MFA on your own [**Profile**](https://resend.com/profile) page first. Only admins with MFA can enforce MFA for their team.
 2. Navigate to [**Team Settings**](https://resend.com/settings/team).
-3. Under **Multi-factor authentication (MFA)**, click **Enable MFA**.
+3. Under **Multi-factor authentication (MFA)**, click **Enforce MFA**.
 
 When enforcement is turned on, members without MFA get an email and a shared **7-day** deadline from that moment. Anyone who joins during those 7 days shares the same deadline (they don't get the original enable email). After the deadline, members without MFA can't access the team in the Dashboard until they enable it.
 
 ### Turn off the requirement
 
-Admins can **Disable MFA** in Team Settings. Members no longer need MFA to access the team. Anyone who already uses MFA keeps it on their account.
+Admins can click **Stop enforcing MFA** in Team Settings, type `STOP ENFORCING MFA`, and confirm. Members no longer need MFA to access the team. Anyone who already uses MFA keeps it on their account.
 
 ### Check who has MFA
 

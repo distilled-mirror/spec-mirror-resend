@@ -18,7 +18,7 @@ Event triggered whenever an **outbound email is accepted for delivery** and adde
 
 *Note: `source` is always `system`, because the email pipeline sends this event, even when the API or an agent sent the email.*
 
-*Note: When the email comes from a draft, `inbox.draft.sent` is also sent, from the send call. The two events come from separate paths, so their delivery order is not fixed.*
+*Note: When the email comes from a draft, `inbox.draft.sent` is also sent, from the send call. The two events come from separate paths, so their delivery order isn't fixed.*
 
 ## Response Body Parameters
 

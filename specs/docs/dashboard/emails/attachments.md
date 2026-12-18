@@ -488,9 +488,9 @@ resend emails send \
   --attachment ./static/invoice.pdf
 ```
 
-## Embed Images using CID
+## Embed Images using Content IDs
 
-You can optionally embed an image in the HTML body of the email. Both remote and local attachments are supported. All attachment requirements, options, and limitations apply to embedded inline images as well.
+You can optionally embed an image in the HTML body of the email by referencing its content identifier (CID). Both remote and local attachments are supported. All attachment requirements, options, and limitations apply to embedded inline images as well.
 
 Embedding images requires two steps:
 
@@ -733,7 +733,7 @@ Learn more about [embedding images](https://resend.com/docs/dashboard/emails/emb
 
 ## View and Download Attachments
 
-You can view and download attachments from sent emails from the dashboard or programmatically through the [Attachments API](https://resend.com/docs/api-reference/emails/list-email-attachments.md).
+You can view and download attachments from sent emails from the Dashboard or programmatically through the [Attachments API](https://resend.com/docs/api-reference/emails/list-email-attachments.md).
 
 ### From the dashboard
 
@@ -756,7 +756,7 @@ Use [List Attachments](https://resend.com/docs/api-reference/emails/list-email-a
 
 * Emails can be no larger than 40MB (including attachments after Base64 encoding).
 * Not all file types are supported. See the list of [unsupported file types](https://resend.com/docs/knowledge-base/what-attachment-types-are-not-supported.md).
-* Emails with attachments cannot be sent using our [batching endpoint](https://resend.com/docs/api-reference/emails/send-batch-emails.md).
+* Emails with attachments can't be sent using our [batching endpoint](https://resend.com/docs/api-reference/emails/send-batch-emails.md).
 
 ## Examples
 

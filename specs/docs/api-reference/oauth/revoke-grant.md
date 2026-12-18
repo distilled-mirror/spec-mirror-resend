@@ -16,7 +16,7 @@ agent:
 
 Revoking a grant invalidates every access and refresh token issued under it. Any
 team API key can revoke any of the team's grants. Returns `404` if the grant
-does not exist or was already revoked.
+doesn't exist or was already revoked.
 
 ## Path Parameters
 

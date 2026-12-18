@@ -16,7 +16,7 @@ agent:
 
 Sends the draft from the inbox address.
 
-The draft needs a `to` recipient and `html` or `text`. A draft that is not a
+The draft needs a `to` recipient and `html` or `text`. A draft that isn't a
 reply also needs a `subject`. Otherwise, the request returns a `422`. A reply
 draft without a subject uses the thread subject with a `Re:` prefix. The whole
 email can be at most 40 MB. A draft that was already sent returns a `409`.

@@ -25,7 +25,7 @@ No. Resend doesn't review use cases or content before you send, and doesn't make
 | Can I send cold or B2B outreach where local law allows it? | No. Every recipient must have opted in, even where the law is less strict. |
 | Can I send to a purchased, rented, or scraped list? | No. |
 | Is my industry allowed? | Not if it's listed under Prohibited Sending Content in the policy, such as gambling. |
-| Can I send abandoned cart or checkout reminders? | Yes, to people who opted in to marketing emails. See [What counts as email consent?](https://resend.com/docs/knowledge-base/what-counts-as-email-consent.md). |
+| Can I send abandoned cart or checkout reminders? | Yes, to people who opted in to marketing emails. See [What counts as email consent?](https://resend.com/guides/email/email-consent). |
 | Can I send sign-in links or verification codes? | Yes. These are [transactional emails](https://resend.com/docs/knowledge-base/what-sending-feature-to-use.md). |
 
 ## Legal questions
@@ -34,5 +34,5 @@ Whether a law permits a type of email, and what consent records you need to keep
 
 ## Related
 
-* [What counts as email consent?](https://resend.com/docs/knowledge-base/what-counts-as-email-consent.md)
+* [What counts as email consent?](https://resend.com/guides/email/email-consent)
 * [Does Resend require production approval?](https://resend.com/docs/knowledge-base/does-resend-require-production-approval.md)

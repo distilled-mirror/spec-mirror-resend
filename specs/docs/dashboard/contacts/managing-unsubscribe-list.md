@@ -20,7 +20,7 @@ A Contact's [**Subscribed** status](#subscription-statuses) is a global setting 
 
 When you include [Resend's unsubscribe link placeholder](https://resend.com/docs/dashboard/broadcasts/editor.md#broadcast-unsubscribe-link) in your Broadcasts or Automations, Resend will automatically handle your Contact's unsubscribe flow for you and ensure that your Contact subscription statuses are up to date.
 
-However, unsubscribed Contacts will not be removed from your account. Manually or programmatically deleting Contacts who no longer want to receive your emails is a key part of [maintaining audience hygiene](https://resend.com/docs/knowledge-base/audience-hygiene.md) and keeping your Contact list clean, valid, and engaged.
+However, unsubscribed Contacts won't be removed from your account. Manually or programmatically deleting Contacts who no longer want to receive your emails is a key part of [maintaining audience hygiene](https://resend.com/guides/email/deliverability/list-hygiene) and keeping your Contact list clean, valid, and engaged.
 
 It's essential to update your Contact list when someone unsubscribes to maintain a good sender reputation.
 
@@ -36,7 +36,7 @@ Benefits of managing your unsubscribe list:
 > to unsubscribe from only specific types of emails (instead of unsubscribing
 > from all Broadcasts and Automation emails from your team).
 
-You can also [include an unsubscribe link in transactional emails](https://resend.com/docs/dashboard/emails/add-unsubscribe-to-transactional-emails.md) where Resend does not manage your Contacts.
+You can also [include an unsubscribe link in transactional emails](https://resend.com/docs/dashboard/emails/add-unsubscribe-to-transactional-emails.md) where Resend doesn't manage your Contacts.
 
 ## Subscription Statuses
 
@@ -44,8 +44,8 @@ The [**Contacts** Dashboard view](https://resend.com/audience) shows the global 
 
 ![Unsubscribe Statuses](https://mintcdn.com/resend/2SHIfycCcJlAJEpt/images/audiences-contacts-intro.png?fit=max\&auto=format\&n=2SHIfycCcJlAJEpt\&q=85\&s=82101b2b495815ad50f8b7eb823876bd)
 
-* **Subscribed**: The Contact will receive Broadcasts sent to any Segment they belong to, and to any Topics they are subscribed to.
-* **Unsubscribed**: The Contact will not receive Broadcasts or Automation emails, even if they are subscribed to individual Topics. Transactional emails sent through the API or SMTP are still delivered, unless the request includes a `topic_id` the Contact has opted out of.
+* **Subscribed**: The Contact will receive Broadcasts sent to any Segment they belong to, and to any Topics they're subscribed to.
+* **Unsubscribed**: The Contact won't receive Broadcasts or Automation emails, even if they're subscribed to individual Topics. Transactional emails sent through the API or SMTP are still delivered, unless the request includes a `topic_id` the Contact has opted out of.
 
 ## Delete unsubscribed Contacts
 

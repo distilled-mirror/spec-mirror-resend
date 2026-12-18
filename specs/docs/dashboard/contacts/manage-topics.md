@@ -109,7 +109,7 @@ You can also send with a Topic via the [Broadcast API](https://resend.com/docs/a
 
 ## Topic Subscription Statuses
 
-When you [view a Contact's details](https://resend.com/docs/dashboard/contacts/manage-contacts.md#view-contacts), you can see the list of Topics that they are subscribed to.
+When you [view a Contact's details](https://resend.com/docs/dashboard/contacts/manage-contacts.md#view-contacts), you can see the list of Topics that they're subscribed to.
 
 ![Topic Subscription Statuses](https://mintcdn.com/resend/m2xttJpF68pi6Mw0/images/audiences-contacts-topics.png?fit=max\&auto=format\&n=m2xttJpF68pi6Mw0\&q=85\&s=56b25853b46fec447005f7aab32796fa)
 

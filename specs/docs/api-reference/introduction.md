@@ -23,7 +23,7 @@ agent:
 
 ## Base URL
 
-The Resend API is built on **REST** principles. **HTTPS** is enforced in every request to improve data security, integrity, and privacy. The API does not support **HTTP**.
+The Resend API is built on **REST** principles. **HTTPS** is enforced in every request to improve data security, integrity, and privacy. The API doesn't support **HTTP**.
 
 All requests contain the following base URL:
 
@@ -65,7 +65,7 @@ In general, `2xx` HTTP codes correspond to success, `4xx` codes are for user-rel
 | `400` | Check that the parameters were correct. |
 | `401` | The API key used was missing. |
 | `403` | The API key used was invalid. |
-| `404` | The resource was not found. |
+| `404` | The resource wasn't found. |
 | `429` | The rate limit was exceeded. |
 | `5xx` | Indicates an error with Resend servers. |
 

@@ -16,7 +16,7 @@ agent:
 
 Open and click tracking is disabled by default for all domains. These settings apply to all emails sent from that domain.
 
-We suggest only tracking open rates for the domain (or subdomain) used to send your [Broadcasts](https://resend.com/docs/dashboard/broadcasts/introduction.md) to ensure that inbox providers do not mistakenly identify your [transactional emails](https://resend.com/docs/dashboard/emails/introduction.md) as marketing emails.
+Only track open rates for the domain (or subdomain) used to send your [Broadcasts](https://resend.com/docs/dashboard/broadcasts/introduction.md) to ensure that inbox providers don't mistakenly identify your [transactional emails](https://resend.com/docs/dashboard/emails/introduction.md) as marketing emails.
 
 > [!NOTE]
 >
@@ -47,8 +47,8 @@ Once verified, all tracked links in your emails will use your tracking subdomain
 > [!NOTE]
 >
 > If we detect CAA records on your domain, we will show an additional CAA record
-> that needs to be created. This ensures that we can issue a TLS certificate for
-> your tracking subdomain.
+> that needs to be created. This ensures that we can issue a Transport Layer
+> Security (TLS) certificate for your tracking subdomain.
 
 **5. Click **I've added the records** to verify the domain.**
 
@@ -494,27 +494,27 @@ the image is downloaded, Resend can tell exactly which message was opened and by
 
 To track clicks, Resend modifies each link in the body of the HTML email to point to your tracking subdomain.
 
-When recipients clicks a link, the request is redirected to your tracking subdomain, their click event is recorded, and they are redirected to the original URL.
+When recipients clicks a link, the request is redirected to your tracking subdomain, their click event is recorded, and they're redirected to the original URL.
 
-## Why open rates are not accurate
+## Why open rates aren't accurate
 
 Open tracking is generally not accurate because each inbox handles incoming email differently.
 
 **Clipped messages in Gmail** happen when you send a message over 102KB. A message over this size won’t be counted as an open unless the recipient views the entire message. Resend’s Deliverability Insights on the email will note if a message exceeds this threshold.
 
-**Some inboxes do not download images by default** or block/cache assets with a corporate firewall. This approach can prevent the open event from being tracked.
+**Some inboxes don't download images by default** or block/cache assets with a corporate firewall. This approach can prevent the open event from being tracked.
 
 **Other inboxes open the email prior to delivering** to scan for malware or to [protect user privacy](https://www.apple.com/newsroom/2021/06/apple-advances-its-privacy-leadership-with-ios-15-ipados-15-macos-monterey-and-watchos-8/). This approach can trigger an open event without the recipient reading your email.
 
-**Emails sent with only a plain text version** will not include open tracking at all. Since open tracking relies on a 1x1 pixel image, plain text emails cannot trigger open events. Only emails with an HTML version can be tracked for opens.
+**Emails sent with only a plain text version** won't include open tracking at all. Since open tracking relies on a 1x1 pixel image, plain text emails can't trigger open events. Only emails with an HTML version can be tracked for opens.
 
-Because of this, open tracking is **not a statistically accurate way** of detecting if your users are engaging with your content.
+Because of this, open tracking **isn't a statistically accurate way** of detecting if your users are engaging with your content.
 
 ## How open tracking impacts inbox placement
 
-Though open tracking does not impact whether your email is delivered, it most likely will impact your inbox placement. Trackers are generally **used by marketers and even spammers**. Because of this, inbox providers will often use open tracking as a signal that your email is promotional, or even spam, and categorize accordingly.
+Though open tracking doesn't impact whether your email is delivered, it most likely will impact your inbox placement. Trackers are generally **used by marketers and even spammers**. Because of this, inbox providers will often use open tracking as a signal that your email is promotional, or even spam, and categorize accordingly.
 
-**We recommend disabling open rates for transactional email**, to maximize inbox placement.
+**Disable open tracking for transactional email** to maximize inbox placement.
 
 ## Alternatives to open tracking
 
@@ -527,14 +527,14 @@ Instead of relying on open rates, there are a few other ways to still understand
 
 ### Multiple tracking CNAME records
 
-When you change your tracking subdomain, you may see two CNAME records in the DNS Records table: one active and one inactive (shown dimmed). The inactive record is kept intentionally to avoid breaking links in emails that were already sent using the previous subdomain. You do not need to remove it.
+When you change your tracking subdomain, you may see two CNAME records in the DNS Records table: one active and one inactive (shown dimmed). The inactive record is kept intentionally to avoid breaking links in emails that were already sent using the previous subdomain. You don't need to remove it.
 
 ### Changing the Tracking Subdomain
 
 Because tracking subdomains are used in email links, they're handled differently than other records.
 
 * **Not removable**: After your tracking subdomain has been created, it can only be changed, never removed. This behavior preserves any
-  email links that may already be sent with the current tracking subdomain. For this reason, do **not remove old tracking DNS records**. (All previously used records remain active and are included in the response.)
+  email links that may already be sent with the current tracking subdomain. For this reason, **don't remove old tracking DNS records**. (All previously used records remain active and are included in the response.)
 * **Requires verification**: After changing the tracking subdomain, a new DNS record must be verified. Until then, the previous value is used.
 
 ### Removing a Domain with a Tracking Subdomain
@@ -546,6 +546,6 @@ To keep links working, set up your own proxy pointing to Resend’s tracking DNS
 
 ### Unsupported Domains
 
-Custom tracking subdomains require us to issue a TLS certificate. Some domains under regional restrictions are not
-supported by our certificate provider and cannot use custom tracking subdomains. Learn more in the [certificate provider
+Custom tracking subdomains require us to issue a Transport Layer Security (TLS) certificate. Some domains under regional restrictions aren't
+supported by our certificate provider and can't use custom tracking subdomains. Learn more in the [certificate provider
 docs](https://knowledge.digicert.com/solution/embargoed-countries-and-regions).

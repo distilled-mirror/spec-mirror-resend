@@ -14,7 +14,7 @@ agent:
 
 > Learn how to create, retrieve, and delete Segments.
 
-Segments are used to organize your [Contacts](https://resend.com/docs/dashboard/contacts/introduction.md) into groups for sending [Broadcasts](https://resend.com/docs/dashboard/broadcasts/introduction.md). **Segments are not visible to your Contacts.** They are only used for your own internal Contact management.
+Segments are used to organize your [Contacts](https://resend.com/docs/dashboard/contacts/introduction.md) into groups for sending [Broadcasts](https://resend.com/docs/dashboard/broadcasts/introduction.md). **Segments aren't visible to your Contacts.** They're only used for your own internal Contact management.
 
 ## Create Segments
 
@@ -47,11 +47,11 @@ Click the **More options**  menu next to each Segment to:
 
 Click on any Segment to view the list of Contacts that belong to that Segment.
 
-You can also retrieve a single Segment, list of Segments, or the list of Contacts in a Segment, from the [Segments API](https://resend.com/docs/api-reference/segments/get-segment.md), with a [Segments CLI command](https://resend.com/docs/cli.md#segments), or [MCP](https://resend.com/docs/mcp-server.md).
+You can also retrieve a single Segment, a list of Segments, or the Contacts in a Segment. Use the [Segments API](https://resend.com/docs/api-reference/segments/get-segment.md), a [Segments CLI command](https://resend.com/docs/cli.md#segments), or [MCP](https://resend.com/docs/mcp-server.md).
 
 ## Updating the Segments of a Contact
 
-A Contact can belong to multiple Segments. Because Segments are only used to organize your Contacts internally for sending Broadcasts, you do not need consent to add a user to a Segment.
+A Contact can belong to multiple Segments. Because Segments are only used to organize your Contacts internally for sending Broadcasts, you don't need consent to add a user to a Segment.
 
 You can add a Contact to a Segment via the Dashboard by [editing the Contact](https://resend.com/docs/dashboard/contacts/manage-contacts.md#edit-contacts) and choosing to add or remove Segments.
 

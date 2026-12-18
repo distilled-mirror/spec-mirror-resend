@@ -295,13 +295,13 @@ If the request fails, the response will include an `error` object with a `messag
 When using batch sending, keep in mind:
 
 * Maximum of **100 emails** per batch request
-* The `attachments` field is not supported yet
+* The `attachments` field isn't supported yet
 * Each email in the batch is processed independently
 * The request will fail and return an error if any email in your payload is invalid (for example, required fields are missing or fields contain invalid data).
 
 ## View batch emails
 
-All emails sent via the batch endpoint appear in the [Emails page](https://resend.com/emails) of your dashboard along with individually sent emails. Each email will have a `queued` status initially before being processed.
+All emails sent via the batch endpoint appear in the [Emails page](https://resend.com/emails) of your Dashboard along with individually sent emails. Each email will have a `queued` status initially before being processed.
 
 ## API Reference
 

@@ -34,13 +34,13 @@ For example, if your sending domain is `@widgets.com`, ensure links within the m
 
 #### Include valid DMARC record
 
-DMARC is a TXT record published in the DNS that specifies how email receivers should handle messages from your domain that don't pass SPF or DKIM validation. [A valid DMARC record](https://resend.com/docs/dashboard/domains/dmarc.md) can help improve email deliverability.
+Domain-based Message Authentication, Reporting, and Conformance (DMARC) is a TXT record published in the DNS that specifies how email receivers should handle messages from your domain that don't pass Sender Policy Framework (SPF) or DomainKeys Identified Mail (DKIM) validation. [A valid DMARC record](https://resend.com/docs/dashboard/domains/dmarc.md) can help improve email deliverability.
 
 Gmail and Yahoo have required bulk senders to have a DMARC record published since 2024. When [viewing your domain](https://resend.com/domains) in Resend, you'll see a suggested DMARC record if you’re unsure what to publish.
 
 #### Include Plain Text Version
 
-Including a plain text version of your email ensures that your message is accessible to all recipients, including those who have email clients that do not support HTML.
+Including a plain text version of your email ensures that your message is accessible to all recipients, including those who have email clients that don't support HTML.
 
 If you're using Resend's API, [plain text is passed via the `text` parameter](https://resend.com/docs/api-reference/emails/send-email).
 

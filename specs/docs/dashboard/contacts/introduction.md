@@ -98,7 +98,7 @@ Learn more about [managing your Contacts](https://resend.com/docs/dashboard/cont
 
 ## Contact properties
 
-All Contacts require a valid email address for the `email` property. In order to receive a Broadcast, a Contact will usually also be assigned to a Contact [Segment](#segments).
+All Contacts require a valid email address for the `email` property. To receive a Broadcast, a Contact will usually also be assigned to a Contact [Segment](#segments).
 
 You can store additional information about your Contacts by adding values for other [Contact properties](https://resend.com/docs/dashboard/contacts/properties.md), including custom defined properties. Contact properties are useful for [personalizing your Broadcasts with dynamic content](https://resend.com/docs/dashboard/contacts/properties.md#use-contact-properties-in-broadcasts), such as greeting recipients by first name.
 
@@ -108,7 +108,7 @@ You can store additional information about your Contacts by adding values for ot
 
 Segments are a tool to group and manage your Contacts for sending Broadcasts. Send Broadcasts to a defined segment of your Contact list to provide extra confidence that you are delivering emails to the intended audience.
 
-**Segments are not visible to your Contacts.** They are only used for your own internal Contact organization. Your Contacts will never see the names of your Segments, and will not know which Segment(s) they belong to.
+**Segments aren't visible to your Contacts.** They're only used for your own internal Contact organization. Your Contacts will never see the names of your Segments, and won't know which Segment(s) they belong to.
 
 You can view, add, and manage your Segments in the [Dashboard](https://resend.com/audience) or with any of Resend's programmatic tools such as the [Segments API](https://resend.com/docs/api-reference/segments/create-segment.md), [Resend CLI commands](https://resend.com/docs/cli.md#segments), and [MCP](https://resend.com/docs/mcp-server.md).
 
@@ -118,11 +118,11 @@ See how to perform common actions to manage your Segments in the dedicated [Segm
 
 ## Topics
 
-You can choose to organize your marketing emails into distinct categories based on their subject matter or purpose by assigning a Topic to your Broadcast (e.g., `announcements`, `electronics`). Each Contact has a corresponding `topics` property that determines which Broadcasts they will be sent. If you do not use Topics, then Resend will send your email to every subscribed Contact in the Broadcast's Segment.
+You can choose to organize your marketing emails into distinct categories based on their subject matter or purpose by assigning a Topic to your Broadcast (e.g., `announcements`, `electronics`). Each Contact has a corresponding `topics` property that determines which Broadcasts they will be sent. If you don't use Topics, then Resend will send your email to every subscribed Contact in the Broadcast's Segment.
 
 Unlike Segments, this optional Contact property can also be updated by subscriber action, and allows your users to self-manage their email preferences.
 
-Scope sending a [Broadcast](https://resend.com/docs/dashboard/broadcasts/introduction.md) to a particular Topic, and subscribers will have the option to unsubscribe from that specific Topic only. This means that your users can continue to receive other emails that are relevant to them. They do not need to unsubscribe from your mailing list entirely.
+Scope sending a [Broadcast](https://resend.com/docs/dashboard/broadcasts/introduction.md) to a particular Topic, and subscribers will have the option to unsubscribe from that specific Topic only. This means that your users can continue to receive other emails that are relevant to them. They don't need to unsubscribe from your mailing list entirely.
 
 Resend will handle the unsubscription workflow and update each Contact's list of subscribed Topics in response to user action. You can also manually update this Contact property on the user's behalf, or as part of Automation workflows.
 
@@ -132,7 +132,7 @@ See how to perform common actions to manage your Topics in the dedicated [Topics
 
 ## Topics vs Segments
 
-Topics and Segments serve different purposes. They are complementary tools to ensure that your recipients are receiving the emails they want.
+Topics and Segments serve different purposes. They're complementary tools to ensure that your recipients are receiving the emails they want.
 
 | Aspect | Topics | Segments |
 | - | - | - |
@@ -151,7 +151,7 @@ When you send a Broadcast:
 2. Label the content with a **Topic** (so the system can respect recipient preferences).
 3. Everyone in the Segment receives the message except Contacts who are globally unsubscribed or opted out of that Topic.
 
-For example, you might send a product announcement to your "Enterprise Customers" Segment, labeled with the "Product Updates" Topic. Recipients who previously unsubscribed from product updates are automatically excluded from delivery, even if they are in your "Enterprise Customers" Segment.
+For example, you might send a product announcement to your "Enterprise Customers" Segment, labeled with the "Product Updates" Topic. Recipients who previously unsubscribed from product updates are automatically excluded from delivery, even if they're in your "Enterprise Customers" Segment.
 
 **Segments are for targeting. Topics are for protecting preferences.** They work together without competing.
 

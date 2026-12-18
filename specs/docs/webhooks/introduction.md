@@ -17,7 +17,7 @@ agent:
 ## Webhooks
 
 Resend provides webhooks, which are real-time HTTPS requests that tell your application an event occurred, such as an email delivery notification or subscription status update. This allows you to receive real-time and actionable updates on the delivery, open, bounce, and click events of your emails.
-You can create, update, observe, and retry webhooks from the dashboard or [via the API](https://resend.com/docs/api-reference/webhooks/create-webhook.md).
+You can create, update, observe, and retry webhooks from the Dashboard or [via the API](https://resend.com/docs/api-reference/webhooks/create-webhook.md).
 
 Webhooks deliver a JSON payload with metadata like the from, to, and status of your email event that can be used by your application. Use webhook feeds for common workflows such as:
 

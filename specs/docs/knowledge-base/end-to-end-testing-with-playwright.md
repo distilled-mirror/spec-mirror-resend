@@ -10,11 +10,11 @@ agent:
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# How to set up E2E testing with Playwright
+# How to set up end-to-end testing with Playwright
 
-> End to end testing ensures your entire app flow is fully functioning.
+> End-to-end testing ensures your entire app flow is fully functioning.
 
-Below is a basic guide on setting up E2E testing with NextJS, Resend, and Playwright.
+Below is a basic guide on setting up end-to-end (E2E) testing with NextJS, Resend, and Playwright.
 
 Prefer watching a video? Check out our video walkthrough below.
 

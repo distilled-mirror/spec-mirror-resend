@@ -68,7 +68,7 @@ Step-by-step instructions for verifying your domain with popular DNS providers.
 >
 > Learn why your emails land on the suppression list, and how to remove them.
 
-> [card] [Domain and IP Warm-up Guide](https://resend.com/docs/knowledge-base/warming-up.md)
+> [card] [Domain and IP Warm-up Guide](https://resend.com/guides/email/deliverability/warm-up)
 >
 > Learn how to warm up your domain and dedicated IP for optimal deliverability.
 
@@ -105,11 +105,11 @@ Step-by-step instructions for verifying your domain with popular DNS providers.
 > Everything you should do before sending authentication emails with Resend and
 > Supabase.
 
-> [card] [How do I set up Apple Branded Mail?](https://resend.com/docs/knowledge-base/how-do-i-set-up-apple-branded-mail.md)
+> [card] [How do I set up Apple Branded Mail?](https://resend.com/guides/email/apple-branded-mail)
 >
 > Display your brand logo in the Apple Mail inbox.
 
-> [card] [How do I send with an avatar?](https://resend.com/docs/knowledge-base/how-do-i-send-with-an-avatar.md)
+> [card] [How do I send with an avatar?](https://resend.com/guides/email/send-with-an-avatar)
 >
 > Learn how to show your avatar in the inbox of your recipients.
 
@@ -136,7 +136,7 @@ Step-by-step instructions for verifying your domain with popular DNS providers.
 >
 > Resolve domain ownership conflicts when a domain is already registered.
 
-> [card] [Email says delivered but not received?](https://resend.com/docs/knowledge-base/what-if-an-email-says-delivered-but-the-recipient-has-not-received-it.md)
+> [card] [Email says delivered but not received?](https://resend.com/guides/email/deliverability/delivered-but-not-received)
 >
 > Steps to take when an email is delivered but the recipient hasn't received it.
 
@@ -187,9 +187,13 @@ Step-by-step instructions for verifying your domain with popular DNS providers.
 
 ## Testing
 
-> [card] [E2E Testing with Playwright](https://resend.com/docs/knowledge-base/end-to-end-testing-with-playwright.md)
+> [card] [End-to-End Testing with Playwright](https://resend.com/docs/knowledge-base/end-to-end-testing-with-playwright.md)
 >
 > Set up end-to-end email testing with Playwright and Resend.
+
+> [card] [End-to-End Testing with e2e](https://resend.com/docs/knowledge-base/end-to-end-testing-with-e2e.md)
+>
+> Set up end-to-end email testing with e2e and Resend.
 
 > [card] [What email addresses to use for testing?](https://resend.com/docs/knowledge-base/what-email-addresses-to-use-for-testing.md)
 >

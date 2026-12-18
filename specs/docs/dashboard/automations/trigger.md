@@ -779,6 +779,8 @@ Resend compares the `email` and `contact_id` case-insensitively, so `User@exampl
 
 The response includes an `Idempotent-Replayed` header. It's `true` when Resend returns the stored response of an earlier request, and `false` when it processes the request. Header names are case-insensitive, and the Node.js SDK returns them in lowercase.
 
+To let each contact through once, or once per window, no matter how many events your application sends, add a [Skip repeats](https://resend.com/docs/dashboard/automations/skip-repeats.md) step.
+
 ## Configuration
 
 **config.event\_name** `string` *required*

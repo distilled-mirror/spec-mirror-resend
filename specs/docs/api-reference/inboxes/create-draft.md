@@ -29,8 +29,9 @@ The Inbox ID or the inbox email address, such as `support@example.com`.
 
 ## Body Parameters
 
-At least one recipient field (`to`, `cc`, or `bcc`) or content field (`subject`, `text`, `html`, or `attachments`)
-must be non-empty. `to`, `cc`, and `bcc` combined can't exceed 50 recipients.
+Include at least one non-empty recipient or content field. The recipient fields
+are `to`, `cc`, and `bcc`. The content fields are `subject`, `text`, `html`, and
+`attachments`. `to`, `cc`, and `bcc` combined can't exceed 50 recipients.
 
 **to** `string | string[] | null`
 

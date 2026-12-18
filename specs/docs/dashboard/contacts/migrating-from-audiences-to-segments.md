@@ -43,9 +43,9 @@ Now, Contacts will see a preference page where they can:
 * Unsubscribe from certain **Topics** (email's preference).
 * Or unsubscribe from **everything** you send (update Contact status).
 
-## What you should do
+## What to do
 
-If you've been using Audiences for both segmentation and unsubscribes, we recommend switching your unsubscribe logic to **Topics**:
+If you've been using Audiences for both segmentation and unsubscribes, switch your unsubscribe logic to **Topics**:
 
 1. Create a Topic for each type of email you send.
 2. Assign the right users to each Topic.

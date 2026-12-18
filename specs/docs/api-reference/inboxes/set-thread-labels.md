@@ -15,8 +15,8 @@ agent:
 > Replace every label on a thread.
 
 The thread ends up with exactly the labels given, in one atomic change. Labels
-on the thread that are not listed are taken off, and the labels themselves are
-kept. If any label ID is not found, the request returns a `404` and nothing
+on the thread that aren't listed are taken off, and the labels themselves are
+kept. If any label ID isn't found, the request returns a `404` and nothing
 changes.
 
 ## Path Parameters

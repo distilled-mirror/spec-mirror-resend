@@ -595,6 +595,7 @@ Resend's MCP server gives your AI agent native access to the full Resend platfor
 * **Topics**: Create, list, get, update, and remove subscription topics.
 * **Contact Properties**: Create, list, get, update, and remove custom contact attributes.
 * **API Keys**: Create, list, and remove API keys.
+* **Security checks**: List your team's [security checks](https://resend.com/docs/dashboard/settings/security.md) and their findings, get one check with how it decides, and run the checks again. On the remote server, for teams with security checks turned on.
 * **Webhooks**: Create, list, get, update, and remove webhooks for event notifications.
 * **Logs**: List and inspect API request logs, including full request and response bodies.
 * **Editor**: Connect to (and disconnect from) the visual editor in the Resend dashboard, and read a draft's content while collaborating on broadcasts and templates.

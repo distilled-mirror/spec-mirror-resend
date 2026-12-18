@@ -28,7 +28,7 @@ The Draft ID.
 Send at least one field. Omitted fields keep their current value. A request
 with `html` or `text` replaces both, and the one you leave out is saved as
 `null`. After the update, the draft must still have at least one non-empty
-field, and `to`, `cc`, and `bcc` combined cannot exceed 50 recipients.
+field, and `to`, `cc`, and `bcc` combined can't exceed 50 recipients.
 
 **to** `string | string[] | null`
 

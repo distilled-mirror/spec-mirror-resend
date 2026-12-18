@@ -120,6 +120,7 @@
 - [Add to Segment](https://resend.com/docs/dashboard/automations/add-to-segment.md): Include contacts to a segment as part of your Automation.
 - [Contact Update](https://resend.com/docs/dashboard/automations/contact-update.md): Update contact fields during an Automation.
 - [Contact Delete](https://resend.com/docs/dashboard/automations/contact-delete.md): Remove a contact from your audience in an Automation.
+- [Skip Repeats](https://resend.com/docs/dashboard/automations/skip-repeats.md): Stop a run when the contact already went through a step.
 - [Using Templates](https://resend.com/docs/dashboard/templates/introduction.md): Learn how to use Templates to send transactional emails.
 - [Create a Template](https://resend.com/docs/dashboard/templates/create-template.md): Learn how to create a Template in the Resend Dashboard editor or with the API.
 - [Compose with the Template editor](https://resend.com/docs/dashboard/templates/template-editor.md): Learn how to write reusable transactional email Templates in the Dashboard editor
@@ -214,18 +215,12 @@
 - [Build a support inbox from a contact form](https://resend.com/docs/guides/inboxes/build-a-support-inbox.md): Send contact form submissions to a Resend Inbox, and let the inbox agent label each request and draft a reply.
 - [Why are my emails landing on the Suppression List?](https://resend.com/docs/knowledge-base/why-are-my-emails-landing-on-the-suppression-list.md): Learn why your emails land on the Suppression List and how to remove them.
 - [Can You Receive Emails with Resend?](https://resend.com/docs/knowledge-base/how-can-i-receive-emails-with-resend.md): Receive emails with webhooks and process content, attachments, forwarding, and replies.
-- [What if an email says delivered but the recipient has not received it?](https://resend.com/docs/knowledge-base/what-if-an-email-says-delivered-but-the-recipient-has-not-received-it.md): Learn the steps to take when an email is delivered, but the recipient does not receive it.
-- [How to prevent bounces with @privaterelay.appleid.com recipients?](https://resend.com/docs/knowledge-base/sending-apple-private-relay.md): Sending to Apple Private Email Relay requires specific configuration steps to ensure your emails get delivered
-- [Audience Hygiene: How to keep your Audiences in good shape?](https://resend.com/docs/knowledge-base/audience-hygiene.md): Learn strategies for maintaining good audience hygiene and maximizing email deliverability.
-- [Domain and/or IP Warm-up Guide](https://resend.com/docs/knowledge-base/warming-up.md): Learn how to warm up a domain or IP to avoid deliverability issues.
-- [What counts as email consent?](https://resend.com/docs/knowledge-base/what-counts-as-email-consent.md): Learn what valid email permission looks like and why it matters.
 - [Do You Need 2048-bit DKIM?](https://resend.com/docs/knowledge-base/do-i-need-2048-dkim.md): Learn how 1024-bit and 2048-bit DKIM keys compare, why 1024-bit meets current requirements, and how Resend is moving to 2048-bit keys.
-- [How to set up E2E testing with Playwright](https://resend.com/docs/knowledge-base/end-to-end-testing-with-playwright.md): End to end testing ensures your entire app flow is fully functioning.
 - [What email addresses to use for testing?](https://resend.com/docs/knowledge-base/what-email-addresses-to-use-for-testing.md): Learn what email addresses are safe to use for testing with Resend
+- [How to set up end-to-end testing with Playwright](https://resend.com/docs/knowledge-base/end-to-end-testing-with-playwright.md): End-to-end testing ensures your entire app flow is fully functioning.
+- [How to set up end-to-end testing with e2e](https://resend.com/docs/knowledge-base/end-to-end-testing-with-e2e.md): e2e is a framework that helps you test your whole app flow.
 - [Get Started with Resend and Supabase](https://resend.com/docs/knowledge-base/getting-started-with-resend-and-supabase.md): A quick jumpstart to using Resend with Supabase.
 - [How to maximize deliverability for Supabase Auth emails](https://resend.com/docs/knowledge-base/how-do-i-maximize-deliverability-for-supabase-auth-emails.md): Everything to do before you start sending authentication emails with Resend and Supabase.
-- [How to set up Apple Branded Mail](https://resend.com/docs/knowledge-base/how-do-i-set-up-apple-branded-mail.md): Learn how to implement Apple Branded Mail to display your logo in Apple Mail clients.
-- [How to send with an avatar](https://resend.com/docs/knowledge-base/how-do-i-send-with-an-avatar.md): Learn how to show your avatar in the inbox of your recipients.
 - [Forward emails with Resend Inbound](https://resend.com/docs/knowledge-base/forward-emails-with-resend-inbound.md): Learn how to forward receiving emails to another email address with Resend Inbound.
 - [Template emails with React Email](https://resend.com/docs/knowledge-base/template-emails-with-react-email.md): Author email templates as React components and upload them to Resend with the CLI.
 - [Embed the React Email editor in your app](https://resend.com/docs/knowledge-base/embed-react-email-editor.md): Add the open-source React Email editor to your application: base component, styling, Inspector sidebar, and custom extensions.
@@ -324,6 +319,7 @@
 - [List Automation Runs](https://resend.com/docs/api-reference/automations/list-automation-runs.md): Retrieve a list of automation runs.
 - [Retrieve Automation Run](https://resend.com/docs/api-reference/automations/get-automation-run.md): Retrieve a single automation run.
 - [Cancel Automation Run](https://resend.com/docs/api-reference/automations/cancel-automation-run.md): Cancel a single automation run.
+- [Retry Automation Run](https://resend.com/docs/api-reference/automations/retry-automation-run.md): Retry an automation run.
 - [Create Event](https://resend.com/docs/api-reference/events/create-event.md): Create a new event that can be used to trigger automations.
 - [Send Event](https://resend.com/docs/api-reference/events/send-event.md): Send a named event to trigger matching automations.
 - [Retrieve Event](https://resend.com/docs/api-reference/events/get-event.md): Retrieve a single event by ID or name.

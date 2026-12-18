@@ -57,7 +57,7 @@ You can also rename an API key programmatically using the [Update API key endpoi
 
 ## Delete inactive API keys
 
-If an API key **hasn't been used in the last 30 days**, consider deleting it to keep your account secure.
+If an API key **hasn't been used in the last 30 days**, consider deleting it to keep your account secure. Use the [**API key usage**](https://resend.com/docs/dashboard/settings/security.md#api-key-usage) security check to find inactive keys to review.
 
 ![View Inactive API key](https://mintcdn.com/resend/ABWmVTZIHGIFNTFD/images/dashboard-api-keys-view-inactive.jpg?fit=max\&auto=format\&n=ABWmVTZIHGIFNTFD\&q=85\&s=fa99650454696902100e03b669d3a9c1)
 

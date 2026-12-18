@@ -15,7 +15,7 @@ agent:
 > Retrieve a list of OAuth grants for the authenticated team.
 
 Returns all of the team's OAuth grants, including revoked ones. A grant's
-`revoked_at` and `revoked_reason` are `null` while it is active. They are set
+`revoked_at` and `revoked_reason` are `null` while it's active. They're set
 once the grant is revoked.
 
 ## Query Parameters
