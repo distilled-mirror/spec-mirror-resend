@@ -49,7 +49,8 @@ A `cancelled` run was stopped on purpose, not by an error. Nothing needs fixing.
 A run is cancelled when:
 
 * Someone cancels it in the dashboard or with the [Cancel Automation Run API](https://resend.com/docs/api-reference/automations/cancel-automation-run.md).
-* Someone stops the Automation with **Stop now** in the dashboard or with the [Stop Automation API](https://resend.com/docs/api-reference/automations/stop-automation.md). This also cancels its `quota_exceeded` runs. **Stop new runs** lets runs in progress finish instead.
+* Someone stops the Automation with **Stop now**, or with [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md) when `drain` is `false`.
+* Someone stops the Automation with **Stop new runs**, or with Stop Automation and `drain` set to `true`. This cancels only its `quota_exceeded` runs.
 * The Automation is disabled or deleted while the run is in progress. The run stops when it reaches its next step, so a run waiting in a [Delay](https://resend.com/docs/dashboard/automations/delay.md) shows as `running` until the delay ends.
 
 Steps that already finished stay finished, and emails the run already sent aren't recalled. The remaining steps show as `skipped`.
@@ -740,7 +741,12 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 
 > [tab] Using the dashboard
 >
-> Click on the **Stop** button to stop an Automation.
+> Click **Stop** and choose:
+>
+> * **Stop now** to cancel the runs in progress.
+> * **Stop new runs** to let the runs in progress finish. The Automation is `draining` until the last run finishes. To cancel those runs early, click **Stop now**.
+>
+> Either way, no new runs start and the Automation's `quota_exceeded` runs are cancelled.
 >
 > ![Automation Run Stop](https://mintcdn.com/resend/ePnINhGLisYSJsWT/images/automations-run-stop.png?fit=max\&auto=format\&n=ePnINhGLisYSJsWT\&q=85\&s=8b4eb6acb320dc5960c037d327cd5fb8)
 
@@ -839,7 +845,7 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 > >
 > > Stopping an Automation prevents new runs from being created.
 > >
-> > It also cancels the Automation's runs in progress and its `quota_exceeded` runs. To cancel a single run instead, see [Cancelling a run](#cancelling-a-run).
+> > By default, it also cancels the runs in progress. To let them finish, set `drain` to `true` (see [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md)). The `quota_exceeded` runs are cancelled in both cases. To cancel a single run instead, see [Cancelling a run](#cancelling-a-run).
 
 View the [Stop Automation API reference](https://resend.com/docs/api-reference/automations/stop-automation.md) for more details.
 

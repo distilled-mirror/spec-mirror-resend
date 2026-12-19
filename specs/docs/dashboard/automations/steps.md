@@ -29,6 +29,7 @@ Learn more about each available step in its dedicated guide:
 * [Contact Update](https://resend.com/docs/dashboard/automations/contact-update.md)
 * [Contact Delete](https://resend.com/docs/dashboard/automations/contact-delete.md)
 * [Skip Repeats](https://resend.com/docs/dashboard/automations/skip-repeats.md)
+* [Update topic subscription](https://resend.com/docs/dashboard/automations/update-topic.md)
 
 ## Step properties
 
@@ -56,6 +57,7 @@ The type of step. Possible values:
 * `contact_update`
 * `contact_delete`
 * `skip_repeats`
+* `topic_update`
 
 ### `config`
 
@@ -74,6 +76,7 @@ See the configuration for each step `type`:
 * [`contact_update`](#contact_update)
 * [`contact_delete`](#contact_delete)
 * [`skip_repeats`](#skip_repeats)
+* [`topic_update`](#topic_update)
 
 ## Step configuration
 
@@ -447,6 +450,30 @@ over the maximum.
   "config": {
     "skip": "for",
     "duration": "7 days"
+  }
+}
+```
+
+### `topic_update`
+
+Opts the run's contact in or out of one topic. See [Update topic subscription](https://resend.com/docs/dashboard/automations/update-topic.md).
+
+**config.topic\_id** `string` *required*
+
+The topic ID. The step updates one topic.
+
+**config.subscription** `string` *required*
+
+`opt_in` or `opt_out`. `opt_in` subscribes the contact. `opt_out` unsubscribes
+them from that topic.
+
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+{
+  "key": "topic_update",
+  "type": "topic_update",
+  "config": {
+    "topic_id": "b6d24b8e-af0b-4c3c-be0c-359bbd97381e",
+    "subscription": "opt_out"
   }
 }
 ```

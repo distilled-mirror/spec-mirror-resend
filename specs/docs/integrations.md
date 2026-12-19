@@ -90,10 +90,6 @@ agent:
 >
 > Send natural language emails using Wildcard
 
-> [card] [mcp.run](https://www.mcp.run/nilslice/resend)
->
-> Build email AI agents using mcp.run
-
 > [card] [Rocket](https://docs.rocket.new/integrations/resend)
 >
 > Send emails from apps built with Rocket
@@ -106,13 +102,9 @@ agent:
 >
 > Add email to your Leap apps
 
-> [card] [Parsley](https://www.parsley.id/integrations/resend)
+> [card] [One](https://www.withone.ai/knowledge/resend)
 >
-> Buyer intent into Resend Segments
-
-> [card] [Pica](https://www.picaos.com/integrations/resend)
->
-> Integrate Pica with Resend
+> Integrate One with Resend
 
 > [card] [camelAI](https://camelai.com/docs/getting-started/partners/resend)
 >
@@ -121,6 +113,10 @@ agent:
 > [card] [Composio](https://docs.composio.dev/toolkits/resend)
 >
 > Send emails from agents built on Composio
+
+> [card] [Viktor](https://viktor.com/integrations/resend)
+>
+> Send and retrieve Resend emails with an AI employee
 
 ## No-code
 
@@ -228,7 +224,7 @@ agent:
 >
 > Send emails using Payload CMS
 
-> [card] [Strapi CMS](https://strapi.io/integrations/resend)
+> [card] [Strapi CMS](https://community.strapi.io/integrations/resend)
 >
 > Send emails using Strapi CMS
 
@@ -258,7 +254,7 @@ agent:
 >
 > Send emails using Upstash
 
-> [card] [Encore](https://encore.cloud/integrations/resend)
+> [card] [Encore](https://encore.dev/integrations/resend)
 >
 > Send emails backed by Encore's observability and infrastructure
 
@@ -294,7 +290,7 @@ agent:
 >
 > Sync Resend data to the PostHog data warehouse
 
-> [card] [Coolify](https://coolify.io/docs/knowledge-base/notifications#resend-configuration)
+> [card] [Coolify](https://coolify.io/docs/core/notifications/channels/email)
 >
 > Send email notifications using Coolify
 
@@ -314,7 +310,7 @@ agent:
 >
 > Send status page notifications using Pulsetic
 
-> [card] [brin](https://brin.sh/docs/integrations/resend)
+> [card] [Superagent](https://www.superagent.sh/docs/products/context-guardrails/email-and-messages)
 >
 > Scan inbound emails for phishing before your app processes them
 

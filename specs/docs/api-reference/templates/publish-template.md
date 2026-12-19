@@ -36,7 +36,7 @@ Only problems the new version adds block the publish. A problem the published ve
 
 The `message` gives the number of Automations the version would break and describes up to five, each with its name, ID, and the first step that breaks and why. Past five, it ends with `Plus <n> more.`
 
-Fix the template and publish again, for example by adding a fallback value to the new variable or putting back the `from` or `subject`. To change the Automation's send email step instead, first [stop the Automation](https://resend.com/docs/api-reference/automations/stop-automation.md), which cancels its runs in progress. A `draining` Automation stops blocking once its runs in progress finish.
+Fix the template and publish again, for example by adding a fallback value to the new variable or putting back the `from` or `subject`. To change the Automation's send email step instead, first [stop the Automation](https://resend.com/docs/api-reference/automations/stop-automation.md). By default this cancels its runs in progress. With `drain` set to `true`, the Automation is `draining` and keeps blocking the publish until its runs in progress finish.
 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';

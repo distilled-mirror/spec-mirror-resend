@@ -349,10 +349,6 @@ Several AI tools have created integrations for working with Resend. Visit their 
 >
 > Send natural language emails using Wildcard
 
-> [card] [mcp.run](https://www.mcp.run/nilslice/resend)
->
-> Build email AI agents using mcp.run
-
 > [card] [Rocket](https://docs.rocket.new/integrations/resend)
 >
 > Send emails from apps built with Rocket
@@ -365,10 +361,6 @@ Several AI tools have created integrations for working with Resend. Visit their 
 >
 > Add email to your Leap apps
 
-> [card] [Parsley](https://www.parsley.id/integrations/resend)
+> [card] [One](https://www.withone.ai/knowledge/resend)
 >
-> Send alerts and follow-ups with Parsley
-
-> [card] [Pica](https://www.picaos.com/integrations/resend)
->
-> Integrate Pica with Resend
+> Integrate One with Resend

@@ -48,11 +48,16 @@ full registered scope set.
 
 ### Scopes
 
-* `emails:send` is enough for send-only routes: `POST /emails`, `POST /email`,
-  `POST /emails/sending`, `POST /email/sending`, and `POST
-  /broadcasts/:broadcastId/send`.
-* `full_access` is required for every other API route. Also satisfies any
-  `emails:send`-scoped check.
+* `emails:send` is enough for the following send-only routes:
+  * [`POST /emails`](https://resend.com/docs/api-reference/emails/send-email)
+  * [`POST /emails/batch`](https://resend.com/docs/api-reference/emails/send-batch-emails)
+  * [`POST /broadcasts/:broadcast_id/send`](https://resend.com/docs/api-reference/broadcasts/send-broadcast)
+  * [`POST /inboxes/:inbox_id/threads/:thread_id/emails/:email_id/reply`](https://resend.com/docs/api-reference/inboxes/reply-thread-email)
+  * [`POST /inboxes/:inbox_id/drafts`](https://resend.com/docs/api-reference/inboxes/create-draft)
+  * [`POST /inboxes/:inbox_id/drafts/:draft_id/send`](https://resend.com/docs/api-reference/inboxes/send-draft)
+* `full_access` is required for every other API route. Also satisfies any `emails:send`-scoped check.
+
+The scopes match [API key permissions](https://resend.com/docs/dashboard/api-keys/permissions.md#oauth-scopes).
 
 **state** `string`
 

@@ -41,7 +41,7 @@ Choose a name (maximum 50 characters) to identify your key.
 
 **4. Select a permission for your API key.**
 
-Choose **"Sending access"** to grant access to only sending emails unless your key needs full access to Resend’s API to create, delete, get, and update any resource.
+Choose **"Sending access"** to grant access to only sending emails unless your key needs full access to Resend’s API to create, delete, get, and update any resource. See the [difference in API key permissions](https://resend.com/docs/dashboard/api-keys/permissions.md).
 
 This [API key permission](https://resend.com/docs/api-reference/api-keys/create-api-key.md#param-permission) can be updated at any time [in the Dashboard](https://resend.com/docs/dashboard/api-keys/introduction.md#edit-api-key-details).
 

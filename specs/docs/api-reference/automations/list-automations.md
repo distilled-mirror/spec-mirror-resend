@@ -43,9 +43,9 @@ Cannot be used with the `after` parameter.
 > information.
 
 Filter Automations by status. Possible values: `enabled`, `disabled`,
-`draining`. A `draining` Automation was stopped with **Stop new runs** in the
-dashboard: it starts no new runs, and its runs in progress continue until they
-finish.
+`draining`. A `draining` Automation starts no new runs, and its runs in
+progress finish. See [Stop
+Automation](https://resend.com/docs/api-reference/automations/stop-automation.md).
 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';

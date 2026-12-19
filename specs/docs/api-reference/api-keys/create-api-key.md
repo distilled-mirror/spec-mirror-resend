@@ -25,7 +25,9 @@ The API key name. Maximum 50 characters.
 The API key can have full access to Resend's API or be only restricted to send emails.
 
 * `full_access`: Can create, delete, get, and update any resource.
-* `sending_access`: Can only send emails. For Inboxes, it can call only [Reply to Thread Email](https://resend.com/docs/api-reference/inboxes/reply-thread-email.md), [Create Draft](https://resend.com/docs/api-reference/inboxes/create-draft.md) and [Send Draft](https://resend.com/docs/api-reference/inboxes/send-draft.md). [Forward Thread Email](https://resend.com/docs/api-reference/inboxes/forward-thread-email.md) needs `full_access`, because it sends a stored email and its attachments to new recipients. A key restricted to a domain can use only the inboxes on that domain.
+* `sending_access`: Can only send emails. For Inboxes, it can call only [Reply to Thread Email](https://resend.com/docs/api-reference/inboxes/reply-thread-email.md), [Create Draft](https://resend.com/docs/api-reference/inboxes/create-draft.md) and [Send Draft](https://resend.com/docs/api-reference/inboxes/send-draft.md). [Forward Thread Email](https://resend.com/docs/api-reference/inboxes/forward-thread-email.md) needs `full_access`, because it must read a stored email and its attachments before it can send them to new recipients. A key restricted to a domain can use only the inboxes on that domain.
+
+See more about the [difference in API key permissions](https://resend.com/docs/dashboard/api-keys/permissions.md).
 
 Restrict an API key to send emails only from a specific domain. This is only
 used when the `permission` is set to `sending_access`.

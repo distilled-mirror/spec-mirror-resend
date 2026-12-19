@@ -121,6 +121,7 @@
 - [Contact Update](https://resend.com/docs/dashboard/automations/contact-update.md): Update contact fields during an Automation.
 - [Contact Delete](https://resend.com/docs/dashboard/automations/contact-delete.md): Remove a contact from your audience in an Automation.
 - [Skip Repeats](https://resend.com/docs/dashboard/automations/skip-repeats.md): Stop a run when the contact already went through a step.
+- [Update topic subscription](https://resend.com/docs/dashboard/automations/update-topic.md): Opt the run's contact in or out of one topic.
 - [Using Templates](https://resend.com/docs/dashboard/templates/introduction.md): Learn how to use Templates to send transactional emails.
 - [Create a Template](https://resend.com/docs/dashboard/templates/create-template.md): Learn how to create a Template in the Resend Dashboard editor or with the API.
 - [Compose with the Template editor](https://resend.com/docs/dashboard/templates/template-editor.md): Learn how to write reusable transactional email Templates in the Dashboard editor
@@ -179,6 +180,7 @@
 - [Examples](https://resend.com/docs/examples.md): Explore sample apps for different use cases.
 - [Introduction](https://resend.com/docs/knowledge-base/introduction.md): A collection of answers to frequently asked questions.
 - [Manage API keys](https://resend.com/docs/dashboard/api-keys/introduction.md): Learn how to view, edit, and delete your API keys in Resend.
+- [API key permissions](https://resend.com/docs/dashboard/api-keys/permissions.md): Learn what Full access and Sending access API keys can do, and which endpoints each one can call.
 - [How to handle API keys](https://resend.com/docs/knowledge-base/how-to-handle-api-keys.md): Learn how to handle API keys securely.
 - [How to handle a leaked API key](https://resend.com/docs/knowledge-base/how-to-handle-a-leaked-api-key.md): Learn what to do when a Resend API key is exposed or used without authorization.
 - [How to avoid conflicts with your MX records](https://resend.com/docs/knowledge-base/how-do-i-avoid-conflicting-with-my-mx-records.md): Learn how to avoid conflicts with your existing MX records when setting up a Resend domain.
@@ -314,7 +316,7 @@
 - [Retrieve Automation](https://resend.com/docs/api-reference/automations/get-automation.md): Retrieve a single automation.
 - [List Automations](https://resend.com/docs/api-reference/automations/list-automations.md): Retrieve a list of automations.
 - [Duplicate Automation](https://resend.com/docs/api-reference/automations/duplicate-automation.md): Duplicate an existing automation.
-- [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md): Stop an automation and cancel its runs in progress.
+- [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md): Stop an Automation and cancel its runs in progress or let them finish.
 - [Delete Automation](https://resend.com/docs/api-reference/automations/delete-automation.md): Remove an existing automation.
 - [List Automation Runs](https://resend.com/docs/api-reference/automations/list-automation-runs.md): Retrieve a list of automation runs.
 - [Retrieve Automation Run](https://resend.com/docs/api-reference/automations/get-automation-run.md): Retrieve a single automation run.

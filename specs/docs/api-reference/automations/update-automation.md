@@ -34,7 +34,9 @@ The name of the Automation.
 
 The status of the Automation. Possible values are `enabled` or `disabled`.
 Setting `disabled` also cancels the Automation's runs in progress. Each run
-stops when it reaches its next step.
+stops when it reaches its next step. To let the runs in progress finish, use
+[Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md) with `drain` set
+to `true`.
 
 Setting `enabled` on a `disabled` or `draining` Automation checks each send
 email step against its template's current published version, including problems

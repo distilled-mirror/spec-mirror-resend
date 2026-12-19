@@ -52,9 +52,6 @@ func main() {
         To:      []string{"delivered@resend.dev"},
         Html:    "<strong>hello world</strong>",
         Subject: "Hello from Golang",
-        Cc:      []string{"cc@example.com"},
-        Bcc:     []string{"bcc@example.com"},
-        ReplyTo: "replyto@example.com",
     }
 
     sent, err := client.Emails.Send(params)

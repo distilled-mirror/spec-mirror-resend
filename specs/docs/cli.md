@@ -528,7 +528,8 @@ resend automations list              # List all automations
 resend automations get <id>          # Retrieve an automation with steps and connections
 resend automations update <id>       # Update an automation's status (enable or disable)
 resend automations duplicate <id>    # Duplicate an automation
-resend automations stop <id>         # Stop an enabled automation
+resend automations stop <id>         # Stop an automation and cancel its runs in progress
+resend automations stop <id> --drain # Stop an automation and let its runs in progress finish
 resend automations delete <id>       # Delete an automation
 resend automations open [id]         # Open an automation in the dashboard
 ```

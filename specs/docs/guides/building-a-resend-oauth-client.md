@@ -41,8 +41,14 @@ Also decide whether the client is public or confidential. A client running entir
 
 Use the smallest scope that works for your integration:
 
-* `emails:send` is enough for send-only routes, such as `POST /emails`, `POST /email`, `POST /emails/sending`, `POST /email/sending`, and `POST /broadcasts/:broadcastId/send`.
-* `full_access` is required for other API routes.
+* `emails:send` is enough for send-only routes. It works like an API key with [Sending access](https://resend.com/docs/dashboard/api-keys/permissions.md#sending-access) and can call only these routes:
+  * [`POST /emails`](https://resend.com/docs/api-reference/emails/send-email)
+  * [`POST /emails/batch`](https://resend.com/docs/api-reference/emails/send-batch-emails)
+  * [`POST /broadcasts/:broadcast_id/send`](https://resend.com/docs/api-reference/broadcasts/send-broadcast)
+  * [`POST /inboxes/:inbox_id/threads/:thread_id/emails/:email_id/reply`](https://resend.com/docs/api-reference/inboxes/reply-thread-email)
+  * [`POST /inboxes/:inbox_id/drafts`](https://resend.com/docs/api-reference/inboxes/create-draft)
+  * [`POST /inboxes/:inbox_id/drafts/:draft_id/send`](https://resend.com/docs/api-reference/inboxes/send-draft)
+* `full_access` is required for every other API route.
 
 A client that omits `scope` gets both scopes by default, whether it registered dynamically or declared no `scope` in its metadata document. Pass `scope` explicitly during registration and authorization instead of relying on that default.
 

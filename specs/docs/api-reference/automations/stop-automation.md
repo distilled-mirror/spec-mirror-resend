@@ -12,13 +12,36 @@ agent:
 
 # Stop Automation
 
-> Stop an automation and cancel its runs in progress.
+> Stop an Automation and cancel its runs in progress or let them finish.
 
-Stopping an Automation disables it, so no new runs start. It also immediately cancels its runs in progress and its [`quota_exceeded`](https://resend.com/docs/dashboard/automations/runs#how-it-works) runs. Emails those runs already sent stay sent. To let runs in progress finish, choose **Stop new runs** from the [**Stop** button in the dashboard](https://resend.com/docs/dashboard/automations/runs.md#stopping-an-automation) instead.
+Stopping an Automation means no new runs start. The `drain` parameter decides what happens to the runs in progress:
+
+* By default (`drain` is `false`), Resend cancels the runs in progress and the Automation is `disabled` right away. Emails those runs already sent stay sent. This matches **Stop now** in the [Dashboard](https://resend.com/docs/dashboard/automations/runs.md#stopping-an-automation).
+* With `drain` set to `true`, the runs in progress finish. The Automation is `draining` until the last run finishes, then `disabled`. This matches **Stop new runs** in the Dashboard.
+
+Resend also cancels the Automation's [`quota_exceeded`](https://resend.com/docs/dashboard/automations/runs#how-it-works) runs in both cases.
+
+Draining only changes an `enabled` Automation. A `disabled` or `draining` Automation keeps its status.
 
 ## Path Parameters
 
 The Automation ID.
+
+## Body Parameters
+
+Set to `true` to let the runs in progress finish instead of cancelling them. A
+non-boolean value returns a `422` `validation_error` with the message ``The   `drain` field must be a `boolean`.``
+
+## Response
+
+The response `status` is the Automation's status after the request:
+
+| Status | Description |
+| - | - |
+| `disabled` | No new runs start. With `drain`, the Automation is `disabled` right away when no run was in progress. |
+| `draining` | Runs are still in progress. The Automation becomes `disabled` when the last run finishes. |
+
+To check when a `draining` Automation becomes `disabled`, [retrieve the Automation](https://resend.com/docs/api-reference/automations/get-automation.md).
 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
@@ -27,6 +50,17 @@ const resend = new Resend('re_xxxxxxxxx');
 
 const { data, error } = await resend.automations.stop(
   'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
+);
+```
+
+```ts Node.js (drain) theme={"theme":{"light":"github-light","dark":"vesper"}}
+import { Resend } from 'resend';
+
+const resend = new Resend('re_xxxxxxxxx');
+
+const { data, error } = await resend.automations.stop(
+  'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
+  { drain: true },
 );
 ```
 
@@ -108,8 +142,21 @@ curl -X POST 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404
      -H 'Authorization: Bearer re_xxxxxxxxx'
 ```
 
+```bash cURL (drain) theme={"theme":{"light":"github-light","dark":"vesper"}}
+curl -X POST 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/stop' \
+     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H 'Content-Type: application/json' \
+     -d '{
+  "drain": true
+}'
+```
+
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
 resend automations stop c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd
+```
+
+```bash CLI (drain) theme={"theme":{"light":"github-light","dark":"vesper"}}
+resend automations stop c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd --drain
 ```
 
 ```json Response theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -117,5 +164,13 @@ resend automations stop c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd
   "object": "automation",
   "id": "c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd",
   "status": "disabled"
+}
+```
+
+```json Response (drain) theme={"theme":{"light":"github-light","dark":"vesper"}}
+{
+  "object": "automation",
+  "id": "c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd",
+  "status": "draining"
 }
 ```
