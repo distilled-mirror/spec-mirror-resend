@@ -37,7 +37,7 @@ When your application sends an event to Resend, every active Automation with a m
 > ```ts Node.js {8-12} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.create({
 >   name: 'Welcome series',
@@ -207,7 +207,7 @@ When your application sends an event to Resend, every active Automation with a m
 >
 > ```bash cURL {6-10} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "name": "Welcome series",
@@ -240,7 +240,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 > ```ts Node.js {7} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.events.send({
 >   event: 'user.created',
@@ -371,7 +371,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 >
 > ```bash cURL {6} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/events/send' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "event": "user.created",
@@ -396,7 +396,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 > ```ts Node.js {7} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.events.send({
 >   event: 'user.created',
@@ -525,7 +525,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 >
 > ```bash cURL {6} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/events/send' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "event": "user.created",
@@ -550,7 +550,7 @@ Include a `payload` object with your event to pass data into the Automation. Lat
 ```ts Node.js {8-12} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.events.send({
   event: 'payment.failed',
@@ -708,7 +708,7 @@ var resp = await resend.EventSendAsync( new EventSendData()
 
 ```bash cURL {7-11} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/events/send' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d '{
   "event": "payment.failed",
@@ -741,7 +741,7 @@ To prevent duplicate runs, send an `Idempotency-Key` header with the event. If R
 ```ts Node.js {12,16} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error, headers } = await resend.events.send(
   {
@@ -759,7 +759,7 @@ const replayed = headers?.['idempotent-replayed'] === 'true';
 
 ```bash cURL {4} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/events/send' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -H 'Idempotency-Key: order/123' \
      -d '{
@@ -787,7 +787,7 @@ To let each contact through once, or once per window, no matter how many events 
 
 The name of the event that triggers the automation.
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "start",
   "type": "trigger",

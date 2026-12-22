@@ -14,7 +14,7 @@ agent:
 
 > Learn how to send your first email using Cloudflare Workers.
 
-Use this pre-built prompt to get started faster.
+Give your agent instructions for sending email with Node.js.
 
 # Send Email with Resend Node.js SDK
 
@@ -27,15 +27,9 @@ Use this pre-built prompt to get started faster.
 
 ### **Prerequisites**
 
-Human must first create an API key and verify their domain at [https://resend.com/domains](https://resend.com/domains).
+Use `RESEND_API_KEY` on the server. If it's missing, ask the user to [create an API key](https://resend.com/api-keys) and set it in the project's secrets. Never ask for the key in chat, print it, or put it in source code or a client bundle.
 
-The API key must be stored in an environment variable called `RESEND_API_KEY`.
-
-```typescript theme={"theme":{"light":"github-light","dark":"vesper"}}
-const resend = new Resend('YOUR_RESEND_API_KEY');
-```
-
-The domain should be verified at [https://resend.com/domains](https://resend.com/domains) and added to the `from` address.
+For production, use a `from` address on a [verified domain](https://resend.com/domains).
 
 ### **Install the SDK**
 
@@ -48,10 +42,12 @@ npm install resend
 
 ### **Initialize the Client**
 
+Load the server environment before initializing the SDK. Pass `process.env.RESEND_API_KEY` to the constructor, or use the value of a private secret binding if your runtime provides one.
+
 ```typescript theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('YOUR_RESEND_API_KEY');
+const resend = new Resend(process.env.RESEND_API_KEY);
 ```
 
 ### **Send an Email**
@@ -161,7 +157,7 @@ Resend integrates with [React Email](https://react.email) for building emails wi
 import { Resend } from 'resend';
 import { WelcomeEmail } from './emails/welcome';
 
-const resend = new Resend('YOUR_RESEND_API_KEY');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -185,7 +181,7 @@ npx skills add resend/react-email
 
 ### **4.1 - ALWAYS DO THE FOLLOWING**
 
-1. **Store the API key in an environment variable** (`RESEND_API_KEY`). Never hardcode API keys.
+1. **Read the API key on the server** from the `RESEND_API_KEY` environment variable or a private secret binding.
 2. **Import from `resend`** — the package name is `resend`, the class is `Resend`.
 3. **Use `await`** — `resend.emails.send()` returns a Promise. Always use `async/await` or `.then()`.
 4. **Handle both `data` and `error`** — the SDK returns `{ data, error }`. Always check for errors.
@@ -195,7 +191,7 @@ npx skills add resend/react-email
 
 ### **4.2 - NEVER DO THE FOLLOWING**
 
-1. **Do not** hardcode API keys in source code. Always use environment variables.
+1. **Do not** hardcode API keys or expose them to the client.
 2. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
 3. **Do not** use snake\_case parameter names (`reply_to`, `scheduled_at`) — the Node.js SDK uses camelCase (`replyTo`, `scheduledAt`).
 4. **Do not** send `html`, `text`, or `react` alongside `template` — these are mutually exclusive.
@@ -264,7 +260,7 @@ const { data, error } = await resend.emails.send({
 Before returning any Resend-related solution, you **must** verify:
 
 1. **Import**: Is `Resend` imported from `resend`?
-2. **API Key**: Is the key stored in an environment variable, not hardcoded?
+2. **API key**: Does the server read the key from `RESEND_API_KEY` or a private secret binding?
 3. **Await**: Is `resend.emails.send()` properly awaited?
 4. **Error Handling**: Is the `{ data, error }` response pattern used?
 5. **Parameters**: Are all parameter names in camelCase?
@@ -314,7 +310,17 @@ pnpm add resend
 bun add resend
 ```
 
-**2. Create an email template**
+**2. Set your API key**
+
+For local development, store your API key in an environment variable in your `.env` file.
+
+```sh .env theme={"theme":{"light":"github-light","dark":"vesper"}}
+RESEND_API_KEY=re_xxxxxxxxx
+```
+
+Before you deploy, add the same value as a secret with `npx wrangler secret put RESEND_API_KEY`. Your Worker reads it from `env.RESEND_API_KEY`. See [Create an API key](https://resend.com/docs/create-an-api-key.md) for the full setup.
+
+**3. Create an email template**
 
 Start by creating your email template on `src/emails/email-template.tsx`:
 
@@ -336,7 +342,7 @@ export function EmailTemplate({ firstName }: EmailTemplateProps) {
 export default EmailTemplate;
 ```
 
-**3. Send the email using React and the SDK**
+**4. Send the email using React and the SDK**
 
 Change the file extension of the worker's main file to `tsx` and modify your configurations.
 
@@ -348,7 +354,7 @@ import { EmailTemplate } from './emails/email-template';
 
 export default {
   async fetch(request, env, context): Promise<Response> {
-    const resend = new Resend('re_xxxxxxxxx');
+    const resend = new Resend(env.RESEND_API_KEY);
 
     const data = await resend.emails.send({
       from: 'Acme <onboarding@resend.dev>',
@@ -362,7 +368,7 @@ export default {
 } satisfies ExportedHandler<Env, ExecutionContext>;
 ```
 
-**4. Deploy and send email**
+**5. Deploy and send email**
 
 Run `wrangler deploy` and wait for it to finish. Once it's done, it will
 give you a URL to try out, like `https://my-worker.your_name.workers.dev`,

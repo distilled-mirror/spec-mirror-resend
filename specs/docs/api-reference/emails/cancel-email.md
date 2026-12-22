@@ -23,7 +23,7 @@ The Email ID.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.emails.cancel(
   '49a3999c-0ce1-4ea6-ab68-afcd6dc2e794',
@@ -113,7 +113,7 @@ await resend.EmailCancelAsync( new Guid( "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794" 
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails/49a3999c-0ce1-4ea6-ab68-afcd6dc2e794/cancel' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json'
 ```
 

@@ -29,7 +29,7 @@ See [event types](https://resend.com/docs/webhooks/event-types.md) for available
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.webhooks.create({
   endpoint: 'https://example.com/handler',
@@ -148,7 +148,7 @@ Console.WriteLine( "Signing secret={0}", resp.Content.SigningSecret );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/webhooks' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d '{
   "endpoint": "https://example.com/handler",

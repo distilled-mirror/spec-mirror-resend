@@ -24,7 +24,7 @@ agent:
 > Once you have access, upgrade your Resend SDK to use the methods on this
 > page:
 >
-> ```bash Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```bash Node.js theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > npm install resend@6.31.1-preview-headless-dashboard.0
 > ```
 
@@ -83,7 +83,7 @@ Every metric counts contacts, not emails.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.segments.metrics({
   dimensions: ['segment'],
@@ -93,7 +93,7 @@ const { data, error } = await resend.segments.metrics({
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/segments/metrics?dimensions=segment&metrics=all_contacts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```json Response theme={"theme":{"light":"github-light","dark":"vesper"}}

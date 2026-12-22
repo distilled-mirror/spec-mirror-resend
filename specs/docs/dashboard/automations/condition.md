@@ -37,7 +37,7 @@ Common use cases:
 > ```ts Node.js {13-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.create({
 >   name: 'Plan-based Welcome',
@@ -413,7 +413,7 @@ Common use cases:
 >
 > ```bash cURL {10-19} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "name": "Plan-based Welcome",
@@ -552,7 +552,7 @@ An array of nested condition config objects. Must contain at least one item.
 
 Single rule example:
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "check_plan",
   "type": "condition",
@@ -567,7 +567,7 @@ Single rule example:
 
 Use `and` or `or` to combine multiple rules into a single branch:
 
-```json {5-19} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json {5-19} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "check_plan_and_amount",
   "type": "condition",

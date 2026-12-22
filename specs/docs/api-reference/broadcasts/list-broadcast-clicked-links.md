@@ -72,7 +72,7 @@ The number of distinct recipients who clicked this link.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.broadcasts.clickedLinks(
   '559ac32e-9ef5-46fb-82a1-b76b840c0f7b',
@@ -155,7 +155,7 @@ Console.WriteLine( "Nr Links={0}", resp.Content.Data.Count );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/broadcasts/559ac32e-9ef5-46fb-82a1-b76b840c0f7b/clicked-links?limit=20' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

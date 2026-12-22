@@ -118,7 +118,7 @@ The size of the attachment in bytes.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.drafts.list({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -201,7 +201,7 @@ Console.WriteLine( "Nr Drafts={0}", resp.Content.Data.Count );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/drafts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

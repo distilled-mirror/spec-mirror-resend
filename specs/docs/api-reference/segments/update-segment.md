@@ -27,7 +27,7 @@ The name of the segment.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.segments.update(
   '78261eea-8f8b-4381-83c6-79fa7120f1cf',
@@ -143,7 +143,7 @@ Console.WriteLine( "Segment Id={0}", resp.Content.Id );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/segments/78261eea-8f8b-4381-83c6-79fa7120f1cf' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "name": "Active Users"

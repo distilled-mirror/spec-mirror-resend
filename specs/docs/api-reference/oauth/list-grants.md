@@ -49,7 +49,7 @@ Cannot be used with the `after` parameter.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.oauthGrants.list();
 ```
@@ -69,7 +69,7 @@ async fn main() -> Result<()> {
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/oauth/grants' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

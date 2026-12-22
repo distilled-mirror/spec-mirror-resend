@@ -37,7 +37,7 @@ The webhook status. Can be either `enabled` or `disabled`.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.webhooks.update(
   '430eed87-632a-4ea6-90db-0aace67ec228',
@@ -177,7 +177,7 @@ await resend.WebhookUpdateAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/webhooks/430eed87-632a-4ea6-90db-0aace67ec228' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d '{
   "endpoint": "https://new-webhook.example.com/handler",

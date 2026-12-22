@@ -36,7 +36,7 @@ When you create Contacts programmatically using the [Contacts API](https://resen
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 resend.contacts.create({
   email: 'steve.wozniak@gmail.com',
@@ -147,7 +147,7 @@ public class Main {
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/contacts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "email": "steve.wozniak@gmail.com",

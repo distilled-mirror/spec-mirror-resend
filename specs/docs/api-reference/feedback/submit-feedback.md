@@ -43,7 +43,7 @@ page, or error code. At most 8,192 bytes of JSON.
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/feedback' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d '{
   "message": "Send Batch Emails should list the fields that batch sending ignores.",

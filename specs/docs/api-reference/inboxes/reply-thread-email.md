@@ -116,7 +116,7 @@ endpoints](https://resend.com/docs/api-reference/emails/retrieve-email.md).
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.threads.emails.reply({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -325,7 +325,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/threads/4d8e2a1c-9b3f-4c6d-8a21-3e5f7c9c0d12/emails/5b1a9f47-2c8d-4e6f-9a03-1d2e3f4a5b60/reply' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "cc": ["billing@example.com"],

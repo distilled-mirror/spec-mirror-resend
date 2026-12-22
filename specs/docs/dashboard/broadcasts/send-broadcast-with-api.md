@@ -27,7 +27,7 @@ Set the `send` property to `true` to send immediately or to schedule the Broadca
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // Create a draft Broadcast
 const { data, error } = await resend.broadcasts.create({
@@ -327,7 +327,7 @@ Console.WriteLine( "Broadcast Id={0}", scheduled.Content );
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Create a draft Broadcast
 curl -X POST 'https://api.resend.com/broadcasts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'
 {
@@ -339,7 +339,7 @@ curl -X POST 'https://api.resend.com/broadcasts' \
 
 # Create and send immediately
 curl -X POST 'https://api.resend.com/broadcasts' \
- -H 'Authorization: Bearer re_xxxxxxxxx' \
+ -H "Authorization: Bearer $RESEND_API_KEY" \
  -H 'Content-Type: application/json' \
  -d $'
 {
@@ -352,7 +352,7 @@ curl -X POST 'https://api.resend.com/broadcasts' \
 
 # Create and schedule
 curl -X POST 'https://api.resend.com/broadcasts' \
- -H 'Authorization: Bearer re_xxxxxxxxx' \
+ -H "Authorization: Bearer $RESEND_API_KEY" \
  -H 'Content-Type: application/json' \
  -d $'
 {
@@ -398,7 +398,7 @@ Use the [`send()` method](https://resend.com/docs/api-reference/broadcasts/send-
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.broadcasts.send(
   '559ac32e-9ef5-46fb-82a1-b76b840c0f7b',
@@ -504,7 +504,7 @@ await resend.BroadcastScheduleAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/broadcasts/559ac32e-9ef5-46fb-82a1-b76b840c0f7b/send' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "scheduled_at": "in 1 min"

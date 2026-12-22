@@ -51,7 +51,7 @@ The Email ID.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.emails.receiving.attachments.list({
   emailId: '4ef9a417-02e9-4d39-ad75-9611e0fcc33c',
@@ -151,7 +151,7 @@ Console.WriteLine( "Nr Attachments={0}", resp.Content.Data.Count );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/emails/receiving/4ef9a417-02e9-4d39-ad75-9611e0fcc33c/attachments' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

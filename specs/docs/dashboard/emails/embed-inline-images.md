@@ -44,7 +44,7 @@ As with all our features, inline images are available across all our SDKs.
 ```ts Node.js {9, 14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -247,7 +247,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {8,13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",
@@ -270,7 +270,7 @@ curl -X POST 'https://api.resend.com/emails' \
 import { Resend } from 'resend';
 import fs from 'fs';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const filepath = `${__dirname}/static/logo.png`;
 const attachment = fs.readFileSync(filepath);
@@ -494,7 +494,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {8, 13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",

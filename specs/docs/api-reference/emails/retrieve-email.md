@@ -28,7 +28,7 @@ The Email ID.
 ```js Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.emails.get(
   '37e4414c-5e25-4dbc-a071-43552a4bd53b',
@@ -110,7 +110,7 @@ Console.WriteLine( "Subject={0}", resp.Content.Subject );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/emails/4ef9a417-02e9-4d39-ad75-9611e0fcc33c' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

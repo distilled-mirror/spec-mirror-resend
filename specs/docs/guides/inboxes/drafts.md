@@ -44,7 +44,7 @@ Omit `thread_id` to create a draft for a new conversation.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.drafts.create({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -180,7 +180,7 @@ await resend.InboxDraftCreateAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/drafts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "to": ["ada@example.com"],
@@ -206,7 +206,7 @@ An email can have only one unsent reply draft. Creating a second one returns the
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.drafts.create({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -343,7 +343,7 @@ await resend.InboxDraftCreateAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/drafts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "thread_id": "4d8e2a1c-9b3f-4c6d-8a21-3e5f7c9c0d12",
@@ -381,7 +381,7 @@ You can also [list drafts](https://resend.com/docs/api-reference/inboxes/list-dr
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.drafts.list({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -463,7 +463,7 @@ Console.WriteLine( "Nr Drafts={0}", resp.Content.Data.Count );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/drafts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -479,7 +479,7 @@ You can also [update a draft](https://resend.com/docs/api-reference/inboxes/upda
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.drafts.update({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -611,7 +611,7 @@ await resend.InboxDraftUpdateAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/drafts/c3a1e8b4-2d5f-4a7c-9e10-6b8d7f5a4c32' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "subject": "Refund issued for order 1041"
@@ -634,7 +634,7 @@ You can also [send a draft](https://resend.com/docs/api-reference/inboxes/send-d
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.drafts.send({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -740,7 +740,7 @@ await resend.InboxDraftSendAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/drafts/c3a1e8b4-2d5f-4a7c-9e10-6b8d7f5a4c32/send' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -762,7 +762,7 @@ You can also [delete a draft](https://resend.com/docs/api-reference/inboxes/dele
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.drafts.remove({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -866,7 +866,7 @@ await resend.InboxDraftDeleteAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X DELETE 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/drafts/c3a1e8b4-2d5f-4a7c-9e10-6b8d7f5a4c32' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

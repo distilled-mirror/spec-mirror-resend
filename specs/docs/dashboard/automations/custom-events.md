@@ -54,7 +54,7 @@ To create a new event, use the [Create Event API](https://resend.com/docs/api-re
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.events.create({
   name: 'user.created',
@@ -180,7 +180,7 @@ Console.WriteLine( "EventId={0}", resp.Content );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/events' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d '{
   "name": "user.created",
@@ -218,7 +218,7 @@ The name of the custom event to create. Used to match events to automation trigg
 An optional schema definition for the event payload. Must be an object with
 flat key/type pairs. Supported types: `string`, `number`, `boolean`, `date`.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "schema": {
     "plan": "string",

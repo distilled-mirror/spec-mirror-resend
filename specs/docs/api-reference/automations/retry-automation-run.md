@@ -48,7 +48,7 @@ A run that can't be retried returns a `422` `validation_error` with one of these
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.automations.runs.retry({
   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -58,7 +58,7 @@ const { data, error } = await resend.automations.runs.retry({
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs/a1b2c3d4-e5f6-7890-abcd-ef1234567890/retry' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```json failed run theme={"theme":{"light":"github-light","dark":"vesper"}}

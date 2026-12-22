@@ -21,7 +21,7 @@ The Automation ID.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.automations.remove(
   'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -103,7 +103,7 @@ Console.WriteLine( "Deleted={0}", resp.Content.Deleted );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X DELETE 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

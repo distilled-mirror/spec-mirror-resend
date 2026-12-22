@@ -31,7 +31,7 @@ The suppression IDs to remove from the suppression list. Must contain between
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.suppressions.batch.remove({
   ids: ['e169aa45-1ecf-4183-9955-b1499d5701d3'],
@@ -180,7 +180,7 @@ await resend.SuppressionBatchRemoveAsync( new[]
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Remove by suppression ids
 curl -X POST 'https://api.resend.com/suppressions/batch/remove' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "ids": ["e169aa45-1ecf-4183-9955-b1499d5701d3"]
@@ -188,7 +188,7 @@ curl -X POST 'https://api.resend.com/suppressions/batch/remove' \
 
 # Remove by emails
 curl -X POST 'https://api.resend.com/suppressions/batch/remove' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "emails": ["steve.wozniak@example.com", "susan.kare@example.com"]

@@ -33,7 +33,7 @@ payload can optionally include variables to be used in the Template.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.templates.create({
   name: 'order-confirmation',
@@ -235,7 +235,7 @@ Console.WriteLine($"Template Id={resp.Content}");
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/templates' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "name": "order-confirmation",
@@ -303,7 +303,7 @@ Both the `/emails` and `/emails/batch` endpoints support Templates.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -486,7 +486,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",

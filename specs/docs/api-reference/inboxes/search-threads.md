@@ -239,7 +239,7 @@ Validation errors return `422` with the name `validation_error`.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.threads.search({
   inboxId: 'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -384,7 +384,7 @@ Console.WriteLine( "Nr Threads={0}", resp.Content.Data.Count );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl --get 'https://api.resend.com/inboxes/b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1/threads/search' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      --data-urlencode 'query=invoice -draft' \
      --data-urlencode 'from=isabella@example.com,carolina@example.com' \
      --data-urlencode 'start_date=2026-09-01' \

@@ -36,7 +36,7 @@ The visibility of the topic on the unsubscribe page. Possible values: `public` o
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.topics.update({
   id: 'b6d24b8e-af0b-4c3c-be0c-359bbd97381e',
@@ -158,7 +158,7 @@ var resp = await resend.TopicUpdateAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/topics/b6d24b8e-af0b-4c3c-be0c-359bbd97381e' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "name": "Weekly Newsletter",

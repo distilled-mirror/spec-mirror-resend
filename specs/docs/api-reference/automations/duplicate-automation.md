@@ -14,6 +14,9 @@ agent:
 
 > Duplicate an existing automation.
 
+The copy starts `disabled` and only runs once you
+[enable it](https://resend.com/docs/api-reference/automations/update-automation.md).
+
 ## Path Parameters
 
 The Automation ID.
@@ -21,7 +24,7 @@ The Automation ID.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.automations.duplicate(
   'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -103,7 +106,7 @@ Console.WriteLine( "AutomationId={0}", resp.Content );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/duplicate' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

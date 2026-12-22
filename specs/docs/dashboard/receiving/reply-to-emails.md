@@ -39,12 +39,12 @@ Use the `message_id` value from `event.data.message_id` as the `In-Reply-To` hea
 
 ## Send a reply in thread
 
-Here's how you can reply in thread using each SDK:
+To run the cURL examples, [set `RESEND_API_KEY` in your shell](https://resend.com/docs/api-reference/introduction#authentication) first.
 
 ```ts Node.js {14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend, type EmailReceivedEvent } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function replyToEmail(event: EmailReceivedEvent) {
   const messageId = event.data.message_id;
@@ -244,7 +244,7 @@ async Task ReplyAsync(ReceivedEmail eventData)
 
 ```bash cURL {10} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",
@@ -315,7 +315,7 @@ This helps email clients maintain the correct threading structure.
 ```ts Node.js {14-15} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend, type EmailReceivedEvent } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function replyInThread(event: EmailReceivedEvent) {
   const previousReferences = ['<msg_id1@domain.com>', '<msg_id2@domain.com>'];
@@ -533,7 +533,7 @@ async Task ReplyAsync(ReceivedEmail eventData)
 
 ```bash cURL {10-11} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",

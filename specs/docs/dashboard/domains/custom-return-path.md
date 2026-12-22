@@ -40,7 +40,7 @@ For the API, optionally pass the custom return path parameter.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 resend.domains.create({ name: 'example.com', customReturnPath: 'outbound' });
 ```
@@ -148,7 +148,7 @@ Console.WriteLine( "Domain Id={0}", resp.Content.Id );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/domains' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "name": "example.com",

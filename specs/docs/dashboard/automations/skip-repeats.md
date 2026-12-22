@@ -42,7 +42,7 @@ You can add the step anywhere in an Automation, and add several, like one per br
 > ```ts Node.js {13-17,27-28} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.create({
 >   name: 'Welcome',
@@ -74,7 +74,7 @@ You can add the step anywhere in an Automation, and add several, like one per br
 >
 > ```bash cURL {10-14,20-21} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "name": "Welcome",
@@ -125,7 +125,7 @@ natural language (e.g. `"12 hours"`, `"7 days"`, `"4 weeks"`). Minimum: 1
 hour. Maximum: 90 days. A month counts as about 30 days, so `"3 months"` is
 over the maximum.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "skip_repeats",
   "type": "skip_repeats",

@@ -36,10 +36,12 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 >
 > Add a `send_email` step to your Automation's `steps` array.
 >
+> For cURL, [set `RESEND_API_KEY` in your shell](https://resend.com/docs/api-reference/introduction#authentication) first.
+>
 > ```ts Node.js {13-21} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.create({
 >   name: 'Welcome series',
@@ -294,7 +296,7 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 >
 > ```bash cURL {10-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "name": "Welcome series",
@@ -486,7 +488,7 @@ The ID of the [Topic](https://resend.com/docs/dashboard/contacts/manage-topics.m
 to. Contacts not subscribed to the Topic skip this step. See [Send with a
 Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-topic).
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "welcome",
   "type": "send_email",

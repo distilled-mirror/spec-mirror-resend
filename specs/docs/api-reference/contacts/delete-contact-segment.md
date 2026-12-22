@@ -31,7 +31,7 @@ The Segment ID.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.contacts.segments.remove({
   contactId: 'e169aa45-1ecf-4183-9955-b1499d5701d3',
@@ -199,11 +199,11 @@ await resend.ContactRemoveFromSegmentAsync(
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Remove by contact id
 curl -X DELETE 'https://api.resend.com/contacts/e169aa45-1ecf-4183-9955-b1499d5701d3/segments/78261eea-8f8b-4381-83c6-79fa7120f1cf' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 
 # Remove by contact email
 curl -X DELETE 'https://api.resend.com/contacts/steve.wozniak@gmail.com/segments/78261eea-8f8b-4381-83c6-79fa7120f1cf' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json'
 ```
 

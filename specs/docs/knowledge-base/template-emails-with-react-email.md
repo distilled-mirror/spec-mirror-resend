@@ -176,13 +176,13 @@ The preview shows the rendered email and offers desktop/mobile toggles, the sour
 
 **5. Send your email template**
 
-You can pass your React Email template in the email call using the Resend Node SDK.
+You can pass your React Email template in the email call using the Resend Node SDK. The example reads your API key from the `RESEND_API_KEY` environment variable. If you store it in a `.env` file, load that file before the script runs, for example with the `--env-file=.env` flag on Node.js `v20` and later, or with the `dotenv` package.
 
 ```ts sendEmail.tsx {10} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 import { Email } from './email';
 
-const resend = new Resend('re_123456789');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'you@example.com',

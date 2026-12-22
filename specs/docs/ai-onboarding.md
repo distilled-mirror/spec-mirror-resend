@@ -27,9 +27,13 @@ If you're developing with AI, Resend offers several resources to improve your ex
 * [AI Builder Guides](#ai-builder-guides)
 * [AI Integrations](#ai-integrations)
 
-## Prerequisite: Create an API Key
+## Set up access
 
-A human must create the Resend account. Once you have an account, you'll need to [create an API key](https://resend.com/docs/create-an-api-key.md). With an API key, your agent can perform many other tasks.
+**For your agent:** Connect to the [Resend MCP server](#resend-mcp-server) with OAuth. You don't need to share an API key with your agent.
+
+**For your app:** [Create an API key in the Resend Dashboard](https://resend.com/api-keys). Set `RESEND_API_KEY` on your server using your hosting provider's secret settings or a secrets manager.
+
+For local development, see [how to load your API key](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code). Never paste your key into chat or commit it to source control.
 
 > [!NOTE]
 >
@@ -137,9 +141,9 @@ Or install individually:
 
 ## Quick Start Guides
 
-The documentation includes quick start guides for common tasks with Resend. They contain step-by-step instructions for sending emails, creating templates, and more. Copy the prompt for your agent or click to open in Cursor.
+The quick start guides include prompts for common tasks like sending emails and creating templates.
 
-Example agent quick start guide for sending emails.
+Give your agent instructions for sending email with Resend.
 
 Resend provides two endpoints for sending emails:
 
@@ -165,6 +169,8 @@ Resend provides two endpoints for sending emails:
 2. **Install SDK** (preferred) or use cURL
 3. **Choose single or batch** based on the decision matrix above
 4. **Implement best practices** - Idempotency keys, error handling, retries
+
+Read `RESEND_API_KEY` from the server environment or a private secret binding before initializing the SDK. If the key is missing, ask the user to set it in the project's secrets. Never ask for the key in chat, print it, or put it in source code or a client bundle.
 
 ## Best Practices (Critical for Production)
 
@@ -232,7 +238,7 @@ Prevent duplicate emails when retrying failed requests.
 ```typescript theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('YOUR_RESEND_API_KEY');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.emails.send(
   {
@@ -275,7 +281,7 @@ Since the entire batch fails on any validation error, validate all emails before
 ```typescript theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('YOUR_RESEND_API_KEY');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.batch.send(
   [

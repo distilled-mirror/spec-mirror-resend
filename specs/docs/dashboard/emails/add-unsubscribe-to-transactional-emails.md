@@ -35,7 +35,7 @@ You can read more about this requirement in our [Bulk Sending Requirements blog 
 ```ts Node.js {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',

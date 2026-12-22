@@ -21,7 +21,7 @@ The event ID or name.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.events.remove('user.created');
 ```
@@ -98,7 +98,7 @@ Console.WriteLine( "Deleted={0}", resp.Content.Deleted );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X DELETE 'https://api.resend.com/events/user.created' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

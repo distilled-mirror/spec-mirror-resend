@@ -36,7 +36,7 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const POST = async (request: NextRequest) => {
   const event = await request.json();
@@ -109,7 +109,7 @@ Alternatively, you can forward emails as if they had been forwarded through an e
 ```ts Next.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend, type EmailReceivedEvent } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export async function forwardEmail(event: EmailReceivedEvent) {
   const { data, error } = await resend.emails.receiving.forward({
@@ -156,7 +156,7 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { simpleParser } from 'mailparser';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const POST = async (request: NextRequest) => {
   const event = await request.json();

@@ -110,7 +110,7 @@ In the **Send Email** cases, other step types, such as **Delay**, **Condition**,
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.runs.list({
 >   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -196,7 +196,7 @@ In the **Send Email** cases, other step types, such as **Delay**, **Condition**,
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X GET 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs' \
->      -H 'Authorization: Bearer re_xxxxxxxxx'
+>      -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 >
 > ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -238,7 +238,7 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.runs.list({
 >   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -353,7 +353,7 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X GET 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs?status=running,completed' \
->      -H 'Authorization: Bearer re_xxxxxxxxx'
+>      -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 >
 > ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -375,7 +375,7 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.runs.get({
 >   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -477,7 +477,7 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X GET 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs/a1b2c3d4-e5f6-7890-abcd-ef1234567890' \
->      -H 'Authorization: Bearer re_xxxxxxxxx'
+>      -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 >
 > ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -553,7 +553,7 @@ View the [Retrieve Automation Run API reference](https://resend.com/docs/api-ref
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.runs.get({
 >   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -655,7 +655,7 @@ View the [Retrieve Automation Run API reference](https://resend.com/docs/api-ref
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X GET 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs/a1b2c3d4-e5f6-7890-abcd-ef1234567890' \
->      -H 'Authorization: Bearer re_xxxxxxxxx'
+>      -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 >
 > ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -692,7 +692,7 @@ Cancel a single run to skip its remaining steps, for example when the same event
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.runs.cancel({
 >   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -702,7 +702,7 @@ Cancel a single run to skip its remaining steps, for example when the same event
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs/a1b2c3d4-e5f6-7890-abcd-ef1234567890/cancel' \
->      -H 'Authorization: Bearer re_xxxxxxxxx'
+>      -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 
 View the [Cancel Automation Run API reference](https://resend.com/docs/api-reference/automations/cancel-automation-run.md) for more details.
@@ -722,7 +722,7 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.runs.retry({
 >   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -732,7 +732,7 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs/a1b2c3d4-e5f6-7890-abcd-ef1234567890/retry' \
->      -H 'Authorization: Bearer re_xxxxxxxxx'
+>      -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 >
 > For a `failed` run, `id` is the new run's ID. For a `quota_exceeded` run, it's the same ID.
@@ -757,7 +757,7 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.stop(
 >   'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -834,7 +834,7 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/stop' \
->      -H 'Authorization: Bearer re_xxxxxxxxx'
+>      -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 >
 > ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

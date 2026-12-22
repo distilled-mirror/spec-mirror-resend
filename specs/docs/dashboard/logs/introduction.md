@@ -121,7 +121,7 @@ Logs are a powerful tool for monitoring activity and troubleshooting issues.
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.logs.list();
 > ```
@@ -211,7 +211,7 @@ Logs are a powerful tool for monitoring activity and troubleshooting issues.
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X GET 'https://api.resend.com/logs' \
->     -H 'Authorization: Bearer re_xxxxxxxxx'
+>     -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 >
 > ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -227,7 +227,7 @@ Logs are a powerful tool for monitoring activity and troubleshooting issues.
 > ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.logs.get(
 >   '37e4414c-5e25-4dbc-a071-43552a4bd53b',
@@ -304,7 +304,7 @@ Logs are a powerful tool for monitoring activity and troubleshooting issues.
 >
 > ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X GET 'https://api.resend.com/logs/37e4414c-5e25-4dbc-a071-43552a4bd53b' \
->     -H 'Authorization: Bearer re_xxxxxxxxx'
+>     -H "Authorization: Bearer $RESEND_API_KEY"
 > ```
 >
 > ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
@@ -336,7 +336,7 @@ Admins can download your data in CSV format for the following resources:
 
 To start, apply filters to your data and click on the "Export" button. Confirm your filters before exporting your data.
 
-<video autoPlay muted loop playsinline src="https://mintcdn.com/resend/OWNnQaVDyqcGyhhN/images/exports.mp4?fit=max&auto=format&n=OWNnQaVDyqcGyhhN&q=85&s=1149ee4e83b4414e75a0ecaa92774c38" />
+<video autoPlay muted loop playsinline src="https://mintlify.s3.us-west-1.amazonaws.com/resend/images/exports.mp4" />
 
 If your exported data includes 1,000 items or less, the export will download immediately. For larger exports, you'll receive an email with a link to download your data.
 

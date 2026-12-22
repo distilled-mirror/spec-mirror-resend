@@ -39,7 +39,7 @@ Common use cases:
 > ```ts Node.js {13-20} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.create({
 >   name: 'Verification Reminder',
@@ -286,7 +286,7 @@ Common use cases:
 >
 > ```bash cURL {10-16} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "name": "Verification Reminder",
@@ -498,7 +498,7 @@ Must contain at least one item.
 
 This waits for `order.paid` only when it is the order that started the Automation. `field` reads `order_id` on the incoming event. `value` reads `order_id` on the triggering event.
 
-```json Example {9-11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example {9-11} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "wait_for_payment",
   "type": "wait_for_event",

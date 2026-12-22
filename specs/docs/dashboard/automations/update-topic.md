@@ -33,7 +33,7 @@ The API rejects a missing or deleted topic with a `422` when you save the Automa
 > ```ts Node.js {13-20,31-32} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.create({
 >   name: 'Product tips',
@@ -69,7 +69,7 @@ The API rejects a missing or deleted topic with a `422` when you save the Automa
 >
 > ```bash cURL {10-16,26-27} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "name": "Product tips",
@@ -114,7 +114,7 @@ The topic ID. The step updates one topic.
 `opt_in` or `opt_out`. `opt_in` subscribes the contact. `opt_out` unsubscribes
 them from that topic.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "topic_update",
   "type": "topic_update",

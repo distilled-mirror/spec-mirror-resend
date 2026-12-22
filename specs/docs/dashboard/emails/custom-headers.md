@@ -29,7 +29,7 @@ Add custom headers to your emails in the `headers` object:
 ```ts Node.js {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -199,7 +199,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {10} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",

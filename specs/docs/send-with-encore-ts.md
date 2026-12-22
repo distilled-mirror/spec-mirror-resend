@@ -16,7 +16,7 @@ agent:
 
 [Encore](https://encore.dev) is an open-source TypeScript framework that provisions infrastructure directly from your application code, with built-in observability and cloud deployment.
 
-Use this pre-built prompt to get started faster.
+Give your agent instructions for sending email with Encore.ts.
 
 # Send Email with Resend and Encore.ts
 
@@ -35,7 +35,7 @@ Human must first:
 * Create a Resend API key at [https://resend.com/api-keys](https://resend.com/api-keys)
 * Verify a sending domain at [https://resend.com/domains](https://resend.com/domains)
 
-The API key must be stored as an **Encore secret** (not an environment variable or `.env` file):
+Use the **Encore secret** `ResendAPIKey` on the server. Never ask for the key in chat, print it, or put it in source code or a client bundle. If it's missing, ask the user to run this command in their terminal:
 
 ```bash theme={"theme":{"light":"github-light","dark":"vesper"}}
 encore secret set --type dev,local,pr,production ResendAPIKey
@@ -284,7 +284,7 @@ npx skills add resend/react-email
 
 ### **4.2 - NEVER DO THE FOLLOWING**
 
-1. **Do not** use `process.env.RESEND_API_KEY` or `.env` files — Encore has its own secrets management.
+1. **Do not** use environment variables or `.env` files — Encore has its own secrets management.
 2. **Do not** hardcode API keys in source code.
 3. **Do not** use `try/catch` for error handling with `resend.emails.send()` — the SDK returns `{ data, error }` instead of throwing. Only use `try/catch` if you need to handle network-level failures.
 4. **Do not** use Express, Hono, Koa, or any other HTTP framework — Encore.ts provides its own API routing via `api()`.

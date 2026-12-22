@@ -29,14 +29,18 @@ Go to [dash.deno.com/projects](https://dash.deno.com/projects) and create a new 
 
 ![Deno Deploy - New Project](https://mintcdn.com/resend/OWNnQaVDyqcGyhhN/images/deno-deploy-new-project.png?fit=max\&auto=format\&n=OWNnQaVDyqcGyhhN\&q=85\&s=634d342d6e542f4c82eb9c013bfcc817)
 
-**2. Edit the handler function**
+**2. Set your API key**
+
+In your project's **Settings**, add an environment variable named `RESEND_API_KEY` with your API key as the value. See [Create an API key](https://resend.com/docs/create-an-api-key.md) for the full setup.
+
+**3. Edit the handler function**
 
 Paste the following code into the browser editor:
 
 ```ts main.ts theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'npm:resend';
 
-const resend = new Resend('re_123456789');
+const resend = new Resend(Deno.env.get('RESEND_API_KEY'));
 
 Deno.serve(async () => {
   try {
@@ -62,7 +66,7 @@ Deno.serve(async () => {
 });
 ```
 
-**3. Deploy and send email**
+**4. Deploy and send email**
 
 Click on `Save & Deploy` at the top of the screen.
 

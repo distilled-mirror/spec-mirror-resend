@@ -78,7 +78,7 @@ Enable or disable receiving emails to this domain. Possible values: `'enabled' |
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.domains.update({
   id: 'b8617ad3-b712-41d9-81a0-f7c3d879314e',
@@ -211,7 +211,7 @@ await resend.DomainUpdateAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/domains/b8617ad3-b712-41d9-81a0-f7c3d879314e' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "open_tracking": false,

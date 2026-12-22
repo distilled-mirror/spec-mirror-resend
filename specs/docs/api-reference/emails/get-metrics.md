@@ -131,7 +131,7 @@ combined with the `email` dimension or `email_id`.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data } = await resend.emails.metrics({
   startDate: '2026-07-01',
@@ -277,7 +277,7 @@ Console.WriteLine( "Totals={0}", resp.Content?.Totals );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/emails/metrics?start_date=2026-07-01&end_date=2026-07-08&metrics=sent,delivered,open_rate&dimensions=period,domain' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```json Response theme={"theme":{"light":"github-light","dark":"vesper"}}

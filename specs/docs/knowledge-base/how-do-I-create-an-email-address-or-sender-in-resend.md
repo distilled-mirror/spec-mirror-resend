@@ -29,10 +29,12 @@ You add the sender address in the `from` field when you send the email.
 
 To include a friendly name, use the format `"Your Name <sender@example.com>"`.
 
+For cURL, [set `RESEND_API_KEY` in your shell](https://resend.com/docs/api-reference/introduction#authentication) first.
+
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@example.com>',
@@ -173,7 +175,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@example.com>",

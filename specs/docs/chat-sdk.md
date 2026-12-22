@@ -14,7 +14,7 @@ agent:
 
 > Build conversational email experiences using the Vercel Chat SDK and Resend.
 
-Use this pre-built prompt with your AI agent to build with the Resend Chat SDK adapter.
+Give your agent instructions for using the Resend Chat SDK adapter.
 
 # Resend Chat SDK Adapter
 
@@ -26,7 +26,7 @@ Use this pre-built prompt with your AI agent to build with the Resend Chat SDK a
 
 ### Prerequisites
 
-* Resend API key stored in `RESEND_API_KEY` env var
+* Server-side environment variables `RESEND_API_KEY` and `RESEND_WEBHOOK_SECRET`
 * Verified domain at [https://resend.com/domains](https://resend.com/domains)
 * Webhook configured for `email.received` events, or `inbox.email.received` events when you set `inboxId` or `inboxEmailAddress` (see [https://resend.com/docs/webhooks/introduction](https://resend.com/docs/webhooks/introduction.md))
 * Inbound email receiving enabled (see [https://resend.com/docs/dashboard/receiving/introduction](https://resend.com/docs/dashboard/receiving/introduction.md))
@@ -40,6 +40,8 @@ npm install @resend/chat-sdk-adapter chat @chat-adapter/state-memory
 
 ### Initialize
 
+The adapter reads both secrets from the server environment. If either is missing, ask the user to configure it in the project's secrets. Never ask for secrets in chat, print them, or put them in source code or a client bundle.
+
 ```typescript theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { createResendAdapter } from '@resend/chat-sdk-adapter';
 import { MemoryStateAdapter } from '@chat-adapter/state-memory';
@@ -48,8 +50,6 @@ import { Chat } from 'chat';
 const resend = createResendAdapter({
   fromAddress: 'bot@example.com',
   fromName: 'My Bot', // optional
-  // apiKey: "re_...",       // or set RESEND_API_KEY env var
-  // webhookSecret: "whsec_..." // or set RESEND_WEBHOOK_SECRET env var
 });
 
 const chat = new Chat({

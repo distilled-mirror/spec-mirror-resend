@@ -37,7 +37,7 @@ Common use cases:
 > ```ts Node.js {13-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import { Resend } from 'resend';
 >
-> const resend = new Resend('re_xxxxxxxxx');
+> const resend = new Resend(process.env.RESEND_API_KEY);
 >
 > const { data, error } = await resend.automations.create({
 >   name: 'Welcome Series',
@@ -264,7 +264,7 @@ Common use cases:
 >
 > ```bash cURL {10-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > curl -X POST 'https://api.resend.com/automations' \
->      -H 'Authorization: Bearer re_xxxxxxxxx' \
+>      -H "Authorization: Bearer $RESEND_API_KEY" \
 >      -H 'Content-Type: application/json' \
 >      -d '{
 >   "name": "Welcome Series",
@@ -300,7 +300,7 @@ Common use cases:
 The delay duration in natural language (e.g. `"1 hour"`, `"3 days"`). Maximum:
 30 days.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "wait_1_hour",
   "type": "delay",

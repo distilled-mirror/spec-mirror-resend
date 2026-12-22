@@ -40,7 +40,7 @@ Once you [publish a Template](https://resend.com/docs/dashboard/templates/create
 // Create template
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.templates.create({
   name: 'order-confirmation',
@@ -301,7 +301,7 @@ Console.WriteLine($"Template Id={resp.Content}");
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Create template
 curl -X POST 'https://api.resend.com/templates' \
- -H 'Authorization: Bearer re_xxxxxxxxx' \
+ -H "Authorization: Bearer $RESEND_API_KEY" \
  -H 'Content-Type: application/json' \
  -d $'{
   "name": "order-confirmation",
@@ -324,7 +324,7 @@ curl -X POST 'https://api.resend.com/templates' \
 
 # Publish template
 curl -X POST 'https://api.resend.com/templates/{template_id}/publish' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json'
 ```
 

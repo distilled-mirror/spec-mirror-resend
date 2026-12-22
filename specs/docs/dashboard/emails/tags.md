@@ -29,7 +29,7 @@ Here's how you can add custom tags to your emails.
 ```ts Node.js {10-15} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -201,7 +201,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {9-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",
@@ -231,7 +231,7 @@ resend emails send \
 ```ts Node.js {11-16,23-28} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.batch.send([
   {
@@ -506,7 +506,7 @@ Console.WriteLine( "Nr Emails={0}", resp.Content.Count );
 
 ```bash cURL {10-15,22-27} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails/batch' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'[
   {

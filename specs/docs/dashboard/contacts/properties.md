@@ -53,7 +53,7 @@ You can also create Contact properties [via the API or SDKs](https://resend.com/
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.contactProperties.create({
   key: 'company_name',
@@ -182,7 +182,7 @@ Console.WriteLine( "Prop Id={0}", resp.Content );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/contact-properties' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "key": "company_name",
@@ -214,7 +214,7 @@ You can add custom property values to a Contact when you [create a Contact with 
 ```ts Node.js {10-12} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.contacts.create({
   email: 'steve.wozniak@gmail.com',
@@ -365,7 +365,7 @@ Console.WriteLine( "Contact Id={0}", resp.Content );
 
 ```bash cURL {9-11} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/contacts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "email": "steve.wozniak@gmail.com",
@@ -383,7 +383,7 @@ You can also update a Contact to add or change a property value [using the updat
 ```ts Node.js {8-10} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.contacts.update({
   id: 'e169aa45-1ecf-4183-9955-b1499d5701d3',
@@ -582,7 +582,7 @@ await resend.ContactUpdateByEmailAsync(
 ```bash cURL {6-8, 16-18} theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Update by contact id
 curl -X PATCH 'https://api.resend.com/contacts/520784e2-887d-4c25-b53c-4ad46ad38100' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "properties": {
@@ -592,7 +592,7 @@ curl -X PATCH 'https://api.resend.com/contacts/520784e2-887d-4c25-b53c-4ad46ad38
 
 # Update by contact email
 curl -X PATCH 'https://api.resend.com/contacts/acme@example.com' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "properties": {

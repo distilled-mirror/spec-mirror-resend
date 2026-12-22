@@ -69,7 +69,7 @@ You can also [update a Contact via the API or SDKs](https://resend.com/docs/api-
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.contacts.update({
   id: 'e169aa45-1ecf-4183-9955-b1499d5701d3',
@@ -242,7 +242,7 @@ await resend.ContactUpdateByEmailAsync(
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Update by contact id
 curl -X PATCH 'https://api.resend.com/contacts/520784e2-887d-4c25-b53c-4ad46ad38100' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "unsubscribed": true
@@ -250,7 +250,7 @@ curl -X PATCH 'https://api.resend.com/contacts/520784e2-887d-4c25-b53c-4ad46ad38
 
 # Update by contact email
 curl -X PATCH 'https://api.resend.com/contacts/acme@example.com' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "unsubscribed": true
@@ -284,7 +284,7 @@ You can also [delete a Contact](https://resend.com/docs/api-reference/contacts/d
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.contacts.remove({
   id: '520784e2-887d-4c25-b53c-4ad46ad38100',
@@ -418,11 +418,11 @@ await resend.ContactDeleteByEmailAsync(
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Delete by contact id
 curl -X DELETE 'https://api.resend.com/contacts/520784e2-887d-4c25-b53c-4ad46ad38100' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 
 # Delete by contact email
 curl -X DELETE 'https://api.resend.com/contacts/acme@example.com' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ## API Reference

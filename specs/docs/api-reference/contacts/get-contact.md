@@ -29,7 +29,7 @@ The Contact Email.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.contacts.get({
   id: 'e169aa45-1ecf-4183-9955-b1499d5701d3',
@@ -170,11 +170,11 @@ Console.WriteLine( "Contact Email={0}", resp2.Content.Email );
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Get by contact id
 curl -X GET 'https://api.resend.com/contacts/e169aa45-1ecf-4183-9955-b1499d5701d3' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 
 # Get by contact email
 curl -X GET 'https://api.resend.com/contacts/steve.wozniak@gmail.com' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

@@ -53,7 +53,7 @@ email.](https://mintcdn.com/resend/2wyYbavX_c3s0W4P/images/inboxes-create-3.png?
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.inboxes.create({
   emailAddress: 'support@example.com',
@@ -171,7 +171,7 @@ await resend.InboxCreateAsync( new InboxCreateData()
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/inboxes' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "email_address": "support@example.com",

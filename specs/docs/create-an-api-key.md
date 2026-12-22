@@ -16,9 +16,7 @@ agent:
 
 ## Resend API keys
 
-API Keys are secret tokens used to authenticate your requests. They are unique to your account and must be kept confidential.
-
-You must create at least one API key to use the Resend platform through code (e.g., SDKs, API, command-line interface (CLI), or AI tools).
+Your app uses an API key to authenticate requests to Resend. Keep the key private. If you're connecting an AI agent, you can [use OAuth instead](https://resend.com/docs/ai-onboarding.md#set-up-access).
 
 ## Create an API Key
 
@@ -58,43 +56,14 @@ If you selected **"Sending access"**, you can further choose the domain you want
 
 ## Use the API key in your code
 
-Authenticate your requests by adding your Resend API key to your project as an environment variable.
+Set `RESEND_API_KEY` as a server-side environment variable before you start your app.
 
-You can check the [quickstart guides](https://resend.com/docs/introduction.md) or [AI builder guides](https://resend.com/docs/ai-onboarding.md#ai-builder-guides) for specific examples of passing your API key to your project.
+* **In production:** Add the key to your hosting provider's secret settings or configure your secrets manager to supply it at startup.
+* **Locally:** Set the variable in your terminal or your editor's run configuration. If you use a `.env` file, add it to `.gitignore` and make sure your framework or runtime loads it.
 
-**1. Create and store an environment variable**
+Never put the key in source code, expose it to the browser, or paste it into chat.
 
-Store your API key as an environment variable in your project. This is commonly done inside a special file or configuration panel and will depend on your language, framework, or development platform.
-
-For example, Node.js projects commonly store both public and secret variables in a `.env` file at the root of your project:
-
-```sh .env theme={"theme":{"light":"github-light","dark":"vesper"}}
-RESEND_API_KEY=re_xxxxxxxxx
-```
-
-> [!TIP]
->
-> If you are storing your secrets in a project file, you may need to add this file to your `.gitignore` file to prevent it from being committed to version control.
->
-> Many frameworks add `.env` to the `.gitignore` file by default, so this may already exist.
->
-> ```ts .gitignore theme={"theme":{"light":"github-light","dark":"vesper"}}
-> .env
-> ```
-
-**2. Pass the environment variable to your code**
-
-Your project environment variables are not automatically available to Resend. You must explicitly pass your API key value to your Resend code.
-
-For example, whenever you create a new Resend instance in a Node.js project, you must pass the environment variable on `process.env`:
-
-```ts app.ts theme={"theme":{"light":"github-light","dark":"vesper"}}
-const resend = new Resend(process.env.RESEND_API_KEY);
-```
-
-> [!NOTE]
->
-> On Node.js `v20` and later, you can pass your `.env` file's variables to your script using the `--env-file=.env` flag. Alternatively, you can use the `dotenv` package to load the variables.
+See the [quickstart for your language or framework](https://resend.com/docs/introduction.md#quickstart) or the [AI builder guides](https://resend.com/docs/ai-onboarding.md#ai-builder-guides) for setup instructions.
 
 ## Learn more
 

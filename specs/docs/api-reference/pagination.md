@@ -148,7 +148,7 @@ An array containing the actual resources for the current page.
 To paginate forward through results (newer to older items), use the `after` parameter with the ID of the **last item** from the current page:
 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // First page
 const { data: firstPage } = await resend.contacts.list({ limit: 50 });
@@ -298,11 +298,11 @@ if (firstPage.Content.HasMore)
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # First page
 curl -X GET 'https://api.resend.com/contacts?limit=50' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 
 # Second page
 curl -X GET 'https://api.resend.com/contacts?limit=50&after=LAST_ID_FROM_PREVIOUS_PAGE' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ### Backward Pagination
@@ -310,7 +310,7 @@ curl -X GET 'https://api.resend.com/contacts?limit=50&after=LAST_ID_FROM_PREVIOU
 To paginate backward through results (older to newer items), use the `before` parameter with the ID of the **first item** from the current page (or the most recent ID you have in your system):
 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // Start from a specific point and go backward
 const page = await resend.contacts.list({
@@ -461,7 +461,7 @@ if (page.Content.HasMore)
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/contacts?limit=50&before=some-contact-id' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ### Paginate through all items
@@ -471,7 +471,7 @@ List endpoints return one page at a time. To fetch every item, pass the ID of th
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const domains = [];
 let after: string | undefined;
@@ -648,11 +648,11 @@ while ( true )
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # First page
 curl -X GET 'https://api.resend.com/domains?limit=100' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 
 # Repeat with the last ID while has_more is true
 curl -X GET 'https://api.resend.com/domains?limit=100&after=LAST_ID_FROM_PREVIOUS_PAGE' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ## Best Practices

@@ -56,7 +56,7 @@ be changed afterwards.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.domains.forge.enable({
   id: 'd91cd9bd-1176-453e-8fc1-35364d380206',
@@ -164,7 +164,7 @@ Console.WriteLine( "Domain Id={0}", resp.Content.Id );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/domains/d91cd9bd-1176-453e-8fc1-35364d380206/forge' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d '{"custom_return_path": "forge"}'
 ```

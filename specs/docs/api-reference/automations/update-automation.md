@@ -38,19 +38,31 @@ stops when it reaches its next step. To let the runs in progress finish, use
 [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md) with `drain` set
 to `true`.
 
-Setting `enabled` on a `disabled` or `draining` Automation checks each send
-email step against its template's current published version, including problems
-that existed before the Automation was turned off. If a step fails the check,
-the API returns `422` with the name `validation_error` and the Automation keeps
-its status. The `message` names the first failing step, as
-`Step "<key>": <message>`.
+Setting `enabled` on a `disabled` or `draining` Automation publishes its
+latest workflow (the unpublished draft, if any) and turns the Automation on. On
+an Automation that's already `enabled`, it does nothing, and an unpublished
+draft stays unpublished.
+
+If the workflow fails validation, the API returns `422` with the name
+`validation_error`. Nothing is published and the status doesn't change. The
+`message` is one of:
+
+* ``This automation has no steps to run. Send `steps` and `connections` in a PATCH request, then enable it.``
+* ``This automation has no trigger step. Send `steps` and `connections` with a trigger, then enable it.``
+* `Connect the trigger to at least one step.`
+* `Step "<key>": <message>` for the first invalid step, such as a send email
+  step whose template isn't published.
+
+If the Automation changes while it's being enabled, the API returns `409` with
+the name `resource_locked`. Retry the request.
 
 **steps** `Step[]`
 
 The steps that compose the Automation graph. Must be provided together with
-`connections`. The graph of an `enabled` Automation can't be updated:
-duplicate it and edit the copy, or disable the Automation first, which cancels
-its runs in progress. See [Step
+`connections`. Sending `steps` and `connections` replaces the workflow,
+including any unpublished draft. The graph of an `enabled` Automation can't be
+updated: duplicate it and edit the copy, or disable the Automation first,
+which cancels its runs in progress. See [Step
 Properties](https://resend.com/docs/dashboard/automations/steps.md#step-properties) for full object
 definition.
 
@@ -64,7 +76,7 @@ object definition.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.automations.update(
   'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -177,7 +189,7 @@ Console.WriteLine( "AutomationId={0}", resp.Content );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d '{
   "status": "enabled"

@@ -19,6 +19,8 @@ There are two ways to send attachments:
 1. [From a remote file](#send-attachments-from-a-remote-file)
 2. [From a local file](#send-attachments-from-a-local-file)
 
+Before running any cURL example on this page, [set `RESEND_API_KEY` in your shell](https://resend.com/docs/api-reference/introduction#authentication).
+
 > [!NOTE]
 >
 > We currently do not support sending attachments [when using our batch
@@ -33,7 +35,7 @@ Define the file name that will be attached using the `filename` parameter.
 ```ts Node.js {12-13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -224,7 +226,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {11-12} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",
@@ -250,7 +252,7 @@ Define the file name that will be attached using the `filename` parameter.
 import { Resend } from 'resend';
 import fs from 'fs';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const filepath = `${__dirname}/static/invoice.pdf`;
 const attachment = fs.readFileSync(filepath);
@@ -463,7 +465,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {11-12} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",
@@ -509,7 +511,7 @@ The content id is an arbitrary string set by you, and must be less than 128 char
 ```ts Node.js {9, 14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -712,7 +714,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {8,13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",

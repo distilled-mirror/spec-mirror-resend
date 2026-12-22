@@ -23,7 +23,7 @@ If creating an Automation via the API, define connections as an array of objects
 ```ts Node.js {10, 15, 22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.automations.create({
   name: 'Welcome series',
@@ -266,7 +266,7 @@ var resp = await resend.AutomationCreateAsync( new AutomationCreateData()
 
 ```bash cURL {8,13,20-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/automations' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d '{
   "name": "Welcome series",
@@ -359,7 +359,7 @@ Possible values:
 * `timeout`
 * `event_received`
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "from": "start",
   "to": "welcome",

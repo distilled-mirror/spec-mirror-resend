@@ -28,7 +28,7 @@ ISO 8601 format (e.g: `2026-08-05T11:52:01.858Z`).
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const oneMinuteFromNow = new Date(Date.now() + 1000 * 60).toISOString();
 
@@ -167,7 +167,7 @@ await resend.EmailRescheduleAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/emails/49a3999c-0ce1-4ea6-ab68-afcd6dc2e794' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "scheduled_at": "2026-08-05T11:52:01.858Z"

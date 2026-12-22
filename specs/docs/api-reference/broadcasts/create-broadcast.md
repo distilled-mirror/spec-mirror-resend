@@ -87,7 +87,7 @@ Schedule the Broadcast to be sent later. Use natural language (e.g.: `in 1 min`)
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // Create a draft broadcast
 const { data, error } = await resend.broadcasts.create({
@@ -387,7 +387,7 @@ Console.WriteLine( "Broadcast Id={0}", scheduled.Content );
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Create a draft broadcast
 curl -X POST 'https://api.resend.com/broadcasts' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'
 {
@@ -399,7 +399,7 @@ curl -X POST 'https://api.resend.com/broadcasts' \
 
 # Create and send immediately
 curl -X POST 'https://api.resend.com/broadcasts' \
- -H 'Authorization: Bearer re_xxxxxxxxx' \
+ -H "Authorization: Bearer $RESEND_API_KEY" \
  -H 'Content-Type: application/json' \
  -d $'
 {
@@ -412,7 +412,7 @@ curl -X POST 'https://api.resend.com/broadcasts' \
 
 # Create and schedule
 curl -X POST 'https://api.resend.com/broadcasts' \
- -H 'Authorization: Bearer re_xxxxxxxxx' \
+ -H "Authorization: Bearer $RESEND_API_KEY" \
  -H 'Content-Type: application/json' \
  -d $'
 {

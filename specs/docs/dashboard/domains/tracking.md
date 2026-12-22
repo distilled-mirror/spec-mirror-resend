@@ -63,7 +63,7 @@ When [adding a new domain](https://resend.com/docs/add-a-domain.md) to Resend, a
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.domains.create({
   name: 'example.com',
@@ -185,7 +185,7 @@ var resp = await resend.DomainAddAsync( new DomainAddData()
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/domains' \
-    -H 'Authorization: Bearer re_xxxxxxxxx' \
+    -H "Authorization: Bearer $RESEND_API_KEY" \
     -H 'Content-Type: application/json' \
     -d $'{
   "name": "example.com",
@@ -200,7 +200,7 @@ If you already have a verified domain, call the `update` endpoint to add a track
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.domains.update({
   id: 'd91cd9bd-1176-453e-8fc1-35364d380206',
@@ -324,7 +324,7 @@ await resend.DomainUpdateAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/domains/d91cd9bd-1176-453e-8fc1-35364d380206' \
-    -H 'Authorization: Bearer re_xxxxxxxxx' \
+    -H "Authorization: Bearer $RESEND_API_KEY" \
     -H 'Content-Type: application/json' \
     -d $'{
   "open_tracking": true,
@@ -386,7 +386,7 @@ Once you've added the required DNS record(s), call the `verify` endpoint to veri
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.domains.verify(
   'd91cd9bd-1176-453e-8fc1-35364d380206',
@@ -462,7 +462,7 @@ await resend.DomainVerifyAsync( new Guid( "d91cd9bd-1176-453e-8fc1-35364d380206"
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/domains/d91cd9bd-1176-453e-8fc1-35364d380206/verify' \
-    -H 'Authorization: Bearer re_xxxxxxxxx' \
+    -H "Authorization: Bearer $RESEND_API_KEY" \
     -H 'Content-Type: application/json'
 ```
 

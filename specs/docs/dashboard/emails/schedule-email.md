@@ -42,7 +42,7 @@ The date can be defined using natural language, such as `"in 1 hour"`, `"tomorro
 ```ts Node.js {10} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -191,7 +191,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {9} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",
@@ -218,7 +218,7 @@ You can also use a date in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) fo
 ```ts Node.js {5} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const oneMinuteFromNow = new Date(Date.now() + 1000 * 60).toISOString();
 
@@ -392,7 +392,7 @@ Console.WriteLine( "Email Id={0}", resp.Content );
 
 ```bash cURL {9} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "from": "Acme <onboarding@resend.dev>",
@@ -419,7 +419,7 @@ Each email in a batch request can be scheduled independently using natural langu
 ```ts Node.js {11,18} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.batch.send([
   {
@@ -647,7 +647,7 @@ Console.WriteLine( "Nr Emails={0}", resp.Content.Count );
 
 ```bash cURL {10,17} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails/batch' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'[
   {
@@ -687,7 +687,7 @@ You can do so with the following method:
 ```ts Node.js {7} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 resend.emails.update({
   id: '49a3999c-0ce1-4ea6-ab68-afcd6dc2e794',
@@ -802,7 +802,7 @@ await resend.EmailRescheduleAsync(
 
 ```bash cURL {5} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X PATCH 'https://api.resend.com/emails/49a3999c-0ce1-4ea6-ab68-afcd6dc2e794' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "scheduled_at": "in 1 min"
@@ -829,7 +829,7 @@ If you need to cancel a scheduled email, you can do so with the following code:
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 resend.emails.cancel('49a3999c-0ce1-4ea6-ab68-afcd6dc2e794');
 ```
@@ -913,7 +913,7 @@ await resend.EmailCancelAsync( new Guid( "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794" 
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails/49a3999c-0ce1-4ea6-ab68-afcd6dc2e794/cancel' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json'
 ```
 

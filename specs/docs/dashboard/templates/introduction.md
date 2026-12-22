@@ -58,7 +58,7 @@ Specify the Template ID and include any [Template variables](https://resend.com/
 ```ts Node.js {8-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 await resend.emails.send({
   from: 'Acme <onboarding@resend.dev>',
@@ -230,7 +230,7 @@ Console.WriteLine($"Email Id={resp.Content}");
 
 ```bash cURL {7-13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/emails' \
-  -H 'Authorization: Bearer re_xxxxxxxxx' \
+  -H "Authorization: Bearer $RESEND_API_KEY" \
   -H 'Content-Type: application/json' \
   -d $'{
     "from": "Acme <onboarding@resend.dev>",

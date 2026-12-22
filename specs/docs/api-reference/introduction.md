@@ -33,11 +33,15 @@ https://api.resend.com
 
 ## Authentication
 
-To authenticate you need to add an *Authorization* header with the contents of the header being `Bearer re_xxxxxxxxx` where `re_xxxxxxxxx` is your [API Key](https://resend.com/api-keys).
+Send your [API key](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) as a bearer token in the `Authorization` header.
 
+The cURL examples read `RESEND_API_KEY` from your shell. If you haven't set it yet, run this command in Bash or zsh, paste your key, and press Enter. Your input stays hidden and out of shell history.
+
+```bash theme={"theme":{"light":"github-light","dark":"vesper"}}
+read -rs RESEND_API_KEY
 ```
-Authorization: Bearer re_xxxxxxxxx
-```
+
+Run the example in the same shell. Keep the double quotes in `-H "Authorization: Bearer $RESEND_API_KEY"` so the shell expands the variable.
 
 ## User-Agent
 

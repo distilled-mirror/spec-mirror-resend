@@ -41,7 +41,7 @@ Fix the template and publish again, for example by adding a fallback value to th
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.templates.publish(
   '34a080c9-b17d-4187-ad80-5af20266e535',
@@ -129,7 +129,7 @@ await resend.TemplatePublishAsync( new Guid( "34a080c9-b17d-4187-ad80-5af20266e5
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/templates/34a080c9-b17d-4187-ad80-5af20266e535/publish' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json'
 ```
 

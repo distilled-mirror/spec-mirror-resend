@@ -97,7 +97,7 @@ You can optionally include a `payload` object containing custom data to pass to 
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // Trigger with a contact ID
 const { data, error } = await resend.events.send({
@@ -309,7 +309,7 @@ await resend.EventSendAsync( new EventSendData()
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Trigger with a contact ID
 curl -X POST 'https://api.resend.com/events/send' \
-    -H 'Authorization: Bearer re_xxxxxxxxx' \
+    -H "Authorization: Bearer $RESEND_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
   "event": "user.created",
@@ -321,7 +321,7 @@ curl -X POST 'https://api.resend.com/events/send' \
 
 # Trigger with an email address
 curl -X POST 'https://api.resend.com/events/send' \
-    -H 'Authorization: Bearer re_xxxxxxxxx' \
+    -H "Authorization: Bearer $RESEND_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
   "event": "user.created",
@@ -385,7 +385,7 @@ The Create Automation API accepts four parameters (status is optional and defaul
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.automations.create({
   name: 'Welcome series',
@@ -629,7 +629,7 @@ Console.WriteLine( "AutomationId={0}", resp.Content );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/automations' \
-    -H 'Authorization: Bearer re_xxxxxxxxx' \
+    -H "Authorization: Bearer $RESEND_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
   "name": "Welcome series",
@@ -666,7 +666,7 @@ Trigger the Automation by sending an event from your application.
 ```ts Node.js {8-9} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 // Trigger with a contact ID
 const { data, error } = await resend.events.send({
@@ -863,7 +863,7 @@ await resend.EventSendAsync( new EventSendData()
 ```bash cURL {7,19} theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Trigger with a contact ID
 curl -X POST 'https://api.resend.com/events/send' \
-    -H 'Authorization: Bearer re_xxxxxxxxx' \
+    -H "Authorization: Bearer $RESEND_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
   "event": "user.created",
@@ -875,7 +875,7 @@ curl -X POST 'https://api.resend.com/events/send' \
 
 # Trigger with an email address
 curl -X POST 'https://api.resend.com/events/send' \
-    -H 'Authorization: Bearer re_xxxxxxxxx' \
+    -H "Authorization: Bearer $RESEND_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
   "event": "user.created",
@@ -909,7 +909,7 @@ After sending events, track your Automation executions through Runs.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.automations.runs.list({
   automationId: 'c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd',
@@ -995,7 +995,7 @@ Console.WriteLine( "Count={0}", resp.Content.Data.Count );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/automations/c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd/runs' \
-    -H 'Authorization: Bearer re_xxxxxxxxx'
+    -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

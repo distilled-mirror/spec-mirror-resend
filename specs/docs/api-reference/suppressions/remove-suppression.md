@@ -23,7 +23,7 @@ The Suppression ID or email address.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.suppressions.remove(
   'e169aa45-1ecf-4183-9955-b1499d5701d3', // or: 'steve.wozniak@example.com'
@@ -139,11 +139,11 @@ await resend.SuppressionRemoveAsync( "steve.wozniak@example.com" );
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 # Remove by suppression id
 curl -X DELETE 'https://api.resend.com/suppressions/e169aa45-1ecf-4183-9955-b1499d5701d3' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 
 # Remove by email
 curl -X DELETE 'https://api.resend.com/suppressions/steve.wozniak@example.com' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}

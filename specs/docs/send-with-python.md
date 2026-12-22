@@ -14,7 +14,7 @@ agent:
 
 > Learn how to send your first email using the Resend Python SDK.
 
-Use this pre-built prompt to get started faster.
+Give your agent instructions for sending email with Python.
 
 # Send Email with Resend Python SDK
 
@@ -29,11 +29,7 @@ Use this pre-built prompt to get started faster.
 
 Human must first create an API key and verify their domain at [https://resend.com/domains](https://resend.com/domains).
 
-The API key must be stored in an environment variable called `RESEND_API_KEY`.
-
-```python theme={"theme":{"light":"github-light","dark":"vesper"}}
-resend.api_key = os.environ["RESEND_API_KEY"]
-```
+Read `RESEND_API_KEY` on the server. If it's missing, ask the user to set it in the project's secrets. Never ask for the key in chat, print it, or put it in source code or a client bundle.
 
 The domain should be verified at [https://resend.com/domains](https://resend.com/domains) and added to the `from` address.
 
@@ -169,6 +165,7 @@ A failed call raises a `resend.exceptions.ResendError` subclass — it does not 
 Every resource has both a sync and an async method. Use `send_async` (built on `httpx`) inside `async def` code such as FastAPI route handlers:
 
 ```python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 from resend.exceptions import ResendError
 
@@ -307,13 +304,13 @@ pip install resend
 
 **2. Set your API key**
 
-Store your API key in an environment variable in your `.env` file.
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code). If your framework loads a local `.env` file, you can add the key there. Keep the file out of Git.
 
 ```sh .env theme={"theme":{"light":"github-light","dark":"vesper"}}
 RESEND_API_KEY=re_xxxxxxxxx
 ```
 
-Access it with `os.environ["RESEND_API_KEY"]`. See [Create an API key](https://resend.com/docs/create-an-api-key.md) for the full setup.
+Read the key with `os.environ["RESEND_API_KEY"]` after loading the environment.
 
 **3. Send email using HTML**
 

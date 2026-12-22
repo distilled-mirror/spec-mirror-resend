@@ -30,7 +30,7 @@ ISO 8601 format (e.g: `2026-08-05T11:52:01.858Z`).
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.broadcasts.send(
   '559ac32e-9ef5-46fb-82a1-b76b840c0f7b',
@@ -136,7 +136,7 @@ await resend.BroadcastScheduleAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/broadcasts/559ac32e-9ef5-46fb-82a1-b76b840c0f7b/send' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -H 'Content-Type: application/json' \
      -d $'{
   "scheduled_at": "in 1 min"

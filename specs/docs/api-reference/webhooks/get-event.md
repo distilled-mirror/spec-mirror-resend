@@ -55,7 +55,7 @@ The event payload that was sent to your endpoint.
 ```ts Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.webhooks.events.get({
   eventId: 'msg_1srOrx2ZWZBpBUvZwXKQmoEYga2',
@@ -158,7 +158,7 @@ var resp = await resend.WebhookEventRetrieveAsync(
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/webhooks/4dd369bc-aa82-4ff3-97de-514ae3000ee0/events/msg_1srOrx2ZWZBpBUvZwXKQmoEYga2' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```json Response theme={"theme":{"light":"github-light","dark":"vesper"}}

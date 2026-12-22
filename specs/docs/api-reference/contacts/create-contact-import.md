@@ -99,7 +99,7 @@ The subscription status for this topic.
 import { readFile } from 'node:fs/promises';
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const file = new Blob([await readFile('contacts.csv')], {
   type: 'text/csv',
@@ -344,7 +344,7 @@ public class Main {
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X POST 'https://api.resend.com/contacts/imports' \
-     -H 'Authorization: Bearer re_xxxxxxxxx' \
+     -H "Authorization: Bearer $RESEND_API_KEY" \
      -F 'file=@contacts.csv;type=text/csv' \
      -F 'column_map={"email":"Email","first_name":"First Name","last_name":"Last Name","properties":{"plan":{"column":"Plan","type":"string"}}}' \
      -F 'on_conflict=upsert' \

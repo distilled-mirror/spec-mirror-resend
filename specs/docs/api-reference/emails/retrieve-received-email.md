@@ -64,8 +64,10 @@ domain doesn't match the `From` domain.
 
 **dmarc** `'pass' | 'fail' | 'gray' | 'processing_failed' | 'unknown'`
 
-DMARC result. `gray` means SPF or DKIM passed but the sending domain has no
-DMARC policy or uses `p=none`.
+DMARC result. `gray` means DMARC wasn't evaluated: the sending domain has no
+usable DMARC record, or the message doesn't have a single `From` address. It
+doesn't depend on the SPF or DKIM results. A domain with a DMARC record,
+including `p=none`, that doesn't pass SPF or DKIM with alignment gets `fail`.
 
 **raw** `object | null`
 
@@ -84,7 +86,7 @@ ISO 8601 timestamp indicating when the download URL expires.
 ```js Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { Resend } from 'resend';
 
-const resend = new Resend('re_xxxxxxxxx');
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 const { data, error } = await resend.emails.receiving.get(
   '37e4414c-5e25-4dbc-a071-43552a4bd53b',
@@ -176,7 +178,7 @@ Console.WriteLine( "Subject={0}", resp.Content.Subject );
 
 ```bash cURL theme={"theme":{"light":"github-light","dark":"vesper"}}
 curl -X GET 'https://api.resend.com/emails/receiving/4ef9a417-02e9-4d39-ad75-9611e0fcc33c' \
-     -H 'Authorization: Bearer re_xxxxxxxxx'
+     -H "Authorization: Bearer $RESEND_API_KEY"
 ```
 
 ```bash CLI theme={"theme":{"light":"github-light","dark":"vesper"}}
