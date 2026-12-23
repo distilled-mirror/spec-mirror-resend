@@ -164,7 +164,8 @@ import com.resend.services.contacts.model.AddContactToSegmentOptions;
 
 public class Main {
   public static void main(String[] args) throws ResendException {
-    Resend resend = new Resend("re_xxxxxxxxx");
+    Resend resend = new Resend(
+            System.getenv("RESEND_API_KEY"));
 
     // Add by contact id
     AddContactToSegmentOptions optionsById = AddContactToSegmentOptions.builder()

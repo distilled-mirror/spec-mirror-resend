@@ -95,6 +95,14 @@ the claim reaches `completed`.
 When a claim is `blocked`, `blocked_reason` explains why: `grace_period`,
 `recent_owner_activity`, or `pending_scheduled_emails`.
 
+## What the previous team sees
+
+When a claim completes, Resend tells the team that lost the domain. A
+**Claimed** event appears on the domain's page, the team gets an email notice,
+and any webhook endpoint subscribed to
+[`domain.claimed`](https://resend.com/docs/webhooks/domains/claimed) receives the event. Nothing is
+sent when a claim starts.
+
 ## Canceling a claim
 
 Cancel a pending claim initiated with the API by deleting its placeholder domain with

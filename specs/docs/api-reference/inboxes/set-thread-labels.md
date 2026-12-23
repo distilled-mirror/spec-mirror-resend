@@ -157,7 +157,8 @@ import com.resend.services.inboxes.model.SetInboxThreadLabelsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         SetInboxThreadLabelsOptions params = SetInboxThreadLabelsOptions.builder()
                 .labels("2a8b4c6d-1e3f-4a5b-9c7d-8e0f1a2b3c4d")

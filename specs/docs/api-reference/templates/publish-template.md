@@ -112,7 +112,8 @@ import com.resend.services.templates.model.PublishTemplateResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         PublishTemplateResponseSuccess data = resend.templates().publish("34a080c9-b17d-4187-ad80-5af20266e535");
     }

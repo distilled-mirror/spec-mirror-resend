@@ -148,7 +148,7 @@ The id of the published email template. Required if `template` is provided. Only
 
 Template variables object with key/value pairs.
 
-```ts theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```ts theme={"theme":{"light":"github-light","dark":"vesper"}}
 variables: {
 	CTA: 'Sign up now',
 	CTA_LINK: 'https://example.com/signup'
@@ -306,7 +306,8 @@ import com.resend.services.emails.model.CreateEmailResponse;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateEmailOptions params = CreateEmailOptions.builder()
                 .from("Acme <onboarding@resend.dev>")

@@ -147,7 +147,8 @@ import com.resend.services.inboxes.model.CreateInboxDraftResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateInboxDraftOptions params = CreateInboxDraftOptions.builder()
                 .to("ada@example.com")
@@ -310,7 +311,8 @@ import com.resend.services.inboxes.model.CreateInboxDraftResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateInboxDraftOptions params = CreateInboxDraftOptions.builder()
                 .threadId("4d8e2a1c-9b3f-4c6d-8a21-3e5f7c9c0d12")
@@ -445,7 +447,8 @@ import com.resend.services.inboxes.model.ListInboxDraftsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         ListInboxDraftsResponseSuccess data = resend.inboxes().drafts().list("b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1");
     }
@@ -580,7 +583,8 @@ import com.resend.services.inboxes.model.UpdateInboxDraftResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateInboxDraftOptions params = UpdateInboxDraftOptions.builder()
                 .subject("Refund issued for order 1041")
@@ -718,7 +722,8 @@ import com.resend.services.inboxes.model.SendInboxDraftResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         SendInboxDraftResponseSuccess data = resend.inboxes().drafts().send(
                 "b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1",
@@ -844,7 +849,8 @@ import com.resend.services.inboxes.model.RemoveInboxDraftResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         RemoveInboxDraftResponseSuccess data = resend.inboxes().drafts().remove(
                 "b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1",

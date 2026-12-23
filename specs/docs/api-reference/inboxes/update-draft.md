@@ -197,7 +197,8 @@ import com.resend.services.inboxes.model.UpdateInboxDraftResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateInboxDraftOptions params = UpdateInboxDraftOptions.builder()
                 .subject("Refund issued for order 1041")

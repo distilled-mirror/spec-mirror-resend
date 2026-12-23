@@ -111,7 +111,8 @@ import com.resend.services.inboxes.model.ListInboxThreadsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         ListInboxThreadsResponseSuccess data = resend.inboxes().threads().list("b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1");
     }
@@ -225,7 +226,8 @@ import com.resend.services.inboxes.model.ListInboxThreadEmailsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         ListInboxThreadEmailsResponseSuccess data = resend.inboxes().threads().emails().list(
                 "b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1",
@@ -366,7 +368,8 @@ import com.resend.services.inboxes.model.SearchInboxThreadsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         SearchInboxThreadsParams params = SearchInboxThreadsParams.builder()
                 .query("invoice -draft")
@@ -542,7 +545,8 @@ import com.resend.services.inboxes.model.UpdateInboxThreadResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateInboxThreadOptions params = UpdateInboxThreadOptions.builder()
                 .read(true)
@@ -682,7 +686,8 @@ import com.resend.services.inboxes.model.RemoveInboxThreadResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         RemoveInboxThreadResponseSuccess data = resend.inboxes().threads().remove(
                 "b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1",
@@ -834,7 +839,8 @@ import com.resend.services.inboxes.model.ReplyInboxThreadEmailResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         ReplyInboxThreadEmailOptions params = ReplyInboxThreadEmailOptions.builder()
                 .text("Refund issued for order 1041.")

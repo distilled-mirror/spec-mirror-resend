@@ -349,7 +349,8 @@ import com.resend.services.inboxes.model.SearchInboxThreadsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         SearchInboxThreadsParams params = SearchInboxThreadsParams.builder()
                 .query("invoice -draft")

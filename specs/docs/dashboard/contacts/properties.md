@@ -154,7 +154,8 @@ import com.resend.services.contactproperties.model.CreateContactPropertyOptions;
 
 public class Main {
   public static void main(String[] args) throws ResendException {
-    Resend resend = new Resend("re_xxxxxxxxx");
+    Resend resend = new Resend(
+            System.getenv("RESEND_API_KEY"));
 
     CreateContactPropertyOptions options = CreateContactPropertyOptions.builder()
       .key("company_name")
@@ -320,7 +321,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {15-16} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {16-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.contacts.model.CreateContactOptions;
@@ -328,7 +329,8 @@ import com.resend.services.contacts.model.CreateContactResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateContactOptions params = CreateContactOptions.builder()
                 .email("steve.wozniak@gmail.com")
@@ -527,7 +529,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {12} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.contacts.model.UpdateContactOptions;
@@ -535,7 +537,8 @@ import com.resend.services.contacts.model.UpdateContactResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateContactOptions params = UpdateContactOptions.builder()
                 .id("e169aa45-1ecf-4183-9955-b1499d5701d3") // or: .email("acme@example.com")

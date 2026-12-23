@@ -194,7 +194,8 @@ import com.resend.services.templates.model.UpdateTemplateResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateTemplateOptions params = UpdateTemplateOptions.builder()
                 .name("order-confirmation")

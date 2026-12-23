@@ -112,7 +112,8 @@ import com.resend.services.receiving.model.AttachmentDetails;
 
 public class Main {
   public static void main(String[] args) throws ResendException {
-    Resend resend = new Resend("re_xxxxxxxxx");
+    Resend resend = new Resend(
+            System.getenv("RESEND_API_KEY"));
 
     AttachmentDetails attachment = resend.receiving().getAttachment(
       "4ef9a417-02e9-4d39-ad75-9611e0fcc33c",

@@ -199,7 +199,7 @@ Common use cases:
 > }
 > ```
 >
-> ```java Java {20-23} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {21-24} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.automations.model.AutomationConnection;
@@ -210,7 +210,8 @@ Common use cases:
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         CreateAutomationOptions options = CreateAutomationOptions.builder()
 >                 .name("Remove churned users")
@@ -294,7 +295,7 @@ Common use cases:
 
 ## Configuration
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "remove_contact",
   "type": "contact_delete",

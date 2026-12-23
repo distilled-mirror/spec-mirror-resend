@@ -125,7 +125,7 @@ natural language (e.g. `"12 hours"`, `"7 days"`, `"4 weeks"`). Minimum: 1
 hour. Maximum: 90 days. A month counts as about 30 days, so `"3 months"` is
 over the maximum.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "skip_repeats",
   "type": "skip_repeats",

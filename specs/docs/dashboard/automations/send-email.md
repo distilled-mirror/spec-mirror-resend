@@ -223,7 +223,7 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 > }
 > ```
 >
-> ```java Java {21-29} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {22-30} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.automations.model.AutomationConnection;
@@ -234,7 +234,8 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         CreateAutomationOptions options = CreateAutomationOptions.builder()
 >                 .name("Welcome series")
@@ -488,7 +489,7 @@ The ID of the [Topic](https://resend.com/docs/dashboard/contacts/manage-topics.m
 to. Contacts not subscribed to the Topic skip this step. See [Send with a
 Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-topic).
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "welcome",
   "type": "send_email",

@@ -92,7 +92,8 @@ import com.resend.services.emails.model.Email;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         Email email = resend.emails().get("4ef9a417-02e9-4d39-ad75-9611e0fcc33c");
     }

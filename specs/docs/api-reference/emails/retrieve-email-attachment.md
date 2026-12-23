@@ -112,7 +112,8 @@ import com.resend.services.emails.model.AttachmentResponse;
 
 public class Main {
   public static void main(String[] args) throws ResendException {
-    Resend resend = new Resend("re_xxxxxxxxx");
+    Resend resend = new Resend(
+            System.getenv("RESEND_API_KEY"));
 
     AttachmentResponse attachment = resend.emails().getAttachment(
       "4ef9a417-02e9-4d39-ad75-9611e0fcc33c",
@@ -152,7 +153,7 @@ resend emails attachment 4ef9a417-02e9-4d39-ad75-9611e0fcc33c 2a0c9ce0-3112-4728
   "content_type": "image/png",
   "content_disposition": "inline",
   "content_id": "img001",
-  "download_url": "https://outbound-cdn.resend.com/4ef9a417-02e9-4d39-ad75-9611e0fcc33c/attachments/2a0c9ce0-3112-4728-976e-47ddcd16a318?some-params=example&signature=sig-123",
+  "download_url": "https://cdn.resend.app/sending-iep/4ef9a417-02e9-4d39-ad75-9611e0fcc33c/attachments/2a0c9ce0-3112-4728-976e-47ddcd16a318?some-params=example&signature=sig-123",
   "expires_at": "2026-10-17T14:29:41.521Z"
 }
 ```

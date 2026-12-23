@@ -236,7 +236,8 @@ import com.resend.services.templates.model.VariableType;
 import java.util.Arrays;
 import java.util.List;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 // Create template
 List<Variable> variables = Arrays.asList(

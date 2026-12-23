@@ -114,7 +114,7 @@ The topic ID. The step updates one topic.
 `opt_in` or `opt_out`. `opt_in` subscribes the contact. `opt_out` unsubscribes
 them from that topic.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "topic_update",
   "type": "topic_update",

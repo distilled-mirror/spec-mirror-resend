@@ -218,7 +218,7 @@ Common use cases:
 > }
 > ```
 >
-> ```java Java {20-25} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {21-26} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.automations.model.AutomationConnection;
@@ -229,7 +229,8 @@ Common use cases:
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         CreateAutomationOptions options = CreateAutomationOptions.builder()
 >                 .name("Verification Reminder")
@@ -498,7 +499,7 @@ Must contain at least one item.
 
 This waits for `order.paid` only when it is the order that started the Automation. `field` reads `order_id` on the incoming event. `value` reads `order_id` on the triggering event.
 
-```json Example {9-11} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example {9-11} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "wait_for_payment",
   "type": "wait_for_event",

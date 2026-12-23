@@ -240,7 +240,8 @@ import com.resend.*;
 import com.resend.services.broadcasts.model.CreateBroadcastOptions;
 import com.resend.services.broadcasts.model.CreateBroadcastResponseSuccess;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 // Create a draft broadcast
 CreateBroadcastOptions params = CreateBroadcastOptions.builder()
@@ -478,7 +479,8 @@ import com.resend.*;
 import com.resend.services.broadcasts.model.SendBroadcastOptions;
 import com.resend.services.broadcasts.model.SendBroadcastResponseSuccess;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 SendBroadcastOptions params = SendBroadcastOptions.builder()
     .scheduledAt("in 1 min")

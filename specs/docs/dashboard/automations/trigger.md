@@ -161,7 +161,7 @@ When your application sends an event to Resend, every active Automation with a m
 > }
 > ```
 >
-> ```java Java {13-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {14-18} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.automations.model.AutomationStep;
@@ -170,7 +170,8 @@ When your application sends an event to Resend, every active Automation with a m
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         CreateAutomationOptions options = CreateAutomationOptions.builder()
 >                 .name("Welcome series")
@@ -333,14 +334,15 @@ When sending an event to trigger an Automation, you must identify the contact us
 > }
 > ```
 >
-> ```java Java {10} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.events.model.*;
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         SendEventOptions params = SendEventOptions.builder()
 >                 .event("user.created")
@@ -487,14 +489,15 @@ When sending an event to trigger an Automation, you must identify the contact us
 > }
 > ```
 >
-> ```java Java {10} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.events.model.*;
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         SendEventOptions params = SendEventOptions.builder()
 >                 .event("user.created")
@@ -663,14 +666,15 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {11-13} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {12-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.events.model.*;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         SendEventOptions params = SendEventOptions.builder()
                 .event("payment.failed")
@@ -787,7 +791,7 @@ To let each contact through once, or once per window, no matter how many events 
 
 The name of the event that triggers the automation.
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "start",
   "type": "trigger",

@@ -316,7 +316,7 @@ Common use cases:
 > }
 > ```
 >
-> ```java Java {22-29} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {23-30} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.automations.model.AutomationConnection;
@@ -329,7 +329,8 @@ Common use cases:
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         CreateAutomationOptions options = CreateAutomationOptions.builder()
 >                 .name("Plan-based Welcome")
@@ -552,7 +553,7 @@ An array of nested condition config objects. Must contain at least one item.
 
 Single rule example:
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "check_plan",
   "type": "condition",
@@ -567,7 +568,7 @@ Single rule example:
 
 Use `and` or `or` to combine multiple rules into a single branch:
 
-```json {5-19} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json {5-19} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "check_plan_and_amount",
   "type": "condition",

@@ -190,7 +190,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {14, 21} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {15, 22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.emails.model.Attachment;
@@ -199,7 +199,8 @@ import com.resend.services.emails.model.CreateEmailResponse;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         Attachment att = Attachment.builder()
                 .path("https://resend.com/static/sample/logo.png")
@@ -436,7 +437,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {14, 21} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {15, 22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.emails.model.Attachment;
@@ -445,7 +446,8 @@ import com.resend.services.emails.model.CreateEmailResponse;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         Attachment att = Attachment.builder()
                 .fileName("logo.png")

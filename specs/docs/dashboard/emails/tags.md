@@ -153,7 +153,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {21} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.emails.model.CreateEmailOptions;
@@ -162,7 +162,8 @@ import com.resend.services.emails.model.Tag;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         Tag tag = Tag.builder()
                 .name("category")
@@ -436,7 +437,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {17-20,28-31} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {18-21,29-32} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.batch.model.CreateBatchEmailsResponse;
@@ -446,7 +447,8 @@ import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateEmailOptions firstEmail = CreateEmailOptions.builder()
             .from("Acme <onboarding@resend.dev>")

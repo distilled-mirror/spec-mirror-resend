@@ -92,7 +92,8 @@ import com.resend.core.exception.ResendException;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         resend.logs().get("37e4414c-5e25-4dbc-a071-43552a4bd53b");
     }

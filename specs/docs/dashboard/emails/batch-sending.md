@@ -198,7 +198,8 @@ import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateEmailOptions firstEmail = CreateEmailOptions.builder()
             .from("Acme <onboarding@resend.dev>")

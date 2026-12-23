@@ -157,7 +157,8 @@ async fn main() -> Result<()> {
 import com.resend.*;
 import com.resend.services.domains.model.CreateDomainOptions;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 CreateDomainOptions params = CreateDomainOptions.builder()
         .name("example.com")
@@ -294,7 +295,8 @@ async fn main() -> Result<()> {
 import com.resend.*;
 import com.resend.services.domains.model.UpdateDomainOptions;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 UpdateDomainOptions params = UpdateDomainOptions.builder()
         .id("d91cd9bd-1176-453e-8fc1-35364d380206")
@@ -447,7 +449,8 @@ async fn main() -> Result<()> {
 import com.resend.*;
 import com.resend.services.domains.model.VerifyDomainResponse;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 VerifyDomainResponse verified = resend.domains().verify("d91cd9bd-1176-453e-8fc1-35364d380206");
 ```

@@ -113,7 +113,8 @@ import com.resend.core.exception.ResendException;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         // Remove by suppression id
         resend.suppressions().remove("e169aa45-1ecf-4183-9955-b1499d5701d3");

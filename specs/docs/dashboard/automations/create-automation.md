@@ -257,7 +257,8 @@ import com.resend.services.events.model.SendEventResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         // Trigger with a contact ID
         SendEventOptions params = SendEventOptions.builder()
@@ -575,7 +576,8 @@ import com.resend.services.automations.model.CreateAutomationResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateAutomationOptions options = CreateAutomationOptions.builder()
                 .name("Welcome series")
@@ -821,7 +823,8 @@ import com.resend.services.events.model.SendEventResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         SendEventOptions params = SendEventOptions.builder()
                 .event("user.created")
@@ -977,7 +980,8 @@ import com.resend.services.automations.model.ListAutomationRunsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         ListAutomationRunsResponseSuccess data = resend.automations().listRuns("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd");
     }

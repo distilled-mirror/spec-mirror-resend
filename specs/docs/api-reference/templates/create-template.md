@@ -257,7 +257,8 @@ import com.resend.services.templates.model.VariableType;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateTemplateOptions params = CreateTemplateOptions.builder()
                 .name("order-confirmation")

@@ -139,7 +139,8 @@ async fn main() -> Result<()> {
 import com.resend.Resend;
 import com.resend.services.broadcasts.model.ListBroadcastClickedLinksResponseSuccess;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 ListBroadcastClickedLinksResponseSuccess data = resend.broadcasts().clickedLinks("559ac32e-9ef5-46fb-82a1-b76b840c0f7b");
 ```

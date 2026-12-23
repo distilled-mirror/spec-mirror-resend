@@ -244,7 +244,8 @@ import com.resend.services.emails.model.*;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         GetEmailsMetricsOptions options = GetEmailsMetricsOptions.builder()
                 .startDate("2026-07-01")

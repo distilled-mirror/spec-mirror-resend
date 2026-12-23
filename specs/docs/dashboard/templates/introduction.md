@@ -174,7 +174,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {11-13,18-21} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {12-14,19-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.services.emails.model.CreateEmailOptions;
 import com.resend.services.emails.model.CreateEmailResponse;
@@ -183,7 +183,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 Map<String, Object> variables = new HashMap<>();
 variables.put("PRODUCT", "Vintage Macintosh");

@@ -138,6 +138,7 @@ The **Resend Trigger** node lets you start workflows automatically when events o
 | `domain.created` | New domain added |
 | `domain.updated` | Domain modified |
 | `domain.deleted` | Domain removed |
+| `domain.claimed` | Domain claimed by another team |
 | `suppression.added` | Email address added to your suppression list |
 | `suppression.removed` | Email address removed from your suppression list |
 | `topic.created` | New topic added |

@@ -114,7 +114,8 @@ import com.resend.services.inboxes.model.ListInboxLabelsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         ListInboxLabelsResponseSuccess data = resend.inboxes().labels()
                 .list("b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1");

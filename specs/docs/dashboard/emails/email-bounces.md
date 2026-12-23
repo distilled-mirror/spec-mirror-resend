@@ -47,11 +47,17 @@ There are three types of bounces:
 
 ## Viewing Bounce Details in Resend
 
-You can see the bounce details by clicking on the email, and hovering over the `Bounced` label.
+To see why an email bounced, open it from the [Emails page](https://resend.com/emails) and click **See details** in the banner at the top of the email. You can also click **See details** on the bounced event in the email's timeline.
 
 ![Email Bounce Notification](https://mintcdn.com/resend/OWNnQaVDyqcGyhhN/images/email-bounce-details-1.png?fit=max\&auto=format\&n=OWNnQaVDyqcGyhhN\&q=85\&s=f0f99293137b8de4a9862b05cfd87d74)
 
-Once you click **See Details**, the drawer will open on the right side of your screen with the bounce type, subtype, along with suggestions on how to proceed.
+The drawer opens on the right side of your screen with:
+
+* The bounce type and subtype.
+* Suggestions on how to proceed.
+* The **SMTP Response**: the exact reply from the recipient's mail server. It is the most specific explanation of why the email bounced, and you can copy it to search for the provider's guidance on that error.
+
+When an email is delayed rather than bounced, **See details** opens the same drawer with the recipient server's **Diagnostic code**.
 
 If the email is on the suppression list, you can click **Remove from Suppression List** to remove it.
 

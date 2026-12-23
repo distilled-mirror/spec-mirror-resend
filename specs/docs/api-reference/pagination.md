@@ -255,19 +255,25 @@ async fn main() -> Result<()> {
 ```
 
 ```java Java theme={"theme":{"light":"github-light","dark":"vesper"}}
-import com.resend.*;
+import com.resend.Resend;
+import com.resend.core.exception.ResendException;
+import com.resend.core.net.ListParams;
+import com.resend.services.contacts.model.ListContactsResponseSuccess;
 
 public class Main {
-    public static void main(String[] args) {
-        Resend resend = new Resend("re_xxxxxxxxx");
+    public static void main(String[] args) throws ResendException {
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         // First page
-        ListEmailsResponse firstPage = resend.emails().list(10);
+        ListContactsResponseSuccess firstPage = resend.contacts().list(
+                ListParams.builder().limit(50).build());
 
         // Second page (if has_more is true)
-        if (firstPage.getHasMore()) {
+        if (firstPage.hasMore()) {
             String lastId = firstPage.getData().get(firstPage.getData().size() - 1).getId();
-            ListContactsResponse secondPage = resend.contacts().list(50, lastId, null);
+            ListContactsResponseSuccess secondPage = resend.contacts().list(
+                    ListParams.builder().limit(50).after(lastId).build());
         }
     }
 }
@@ -420,18 +426,24 @@ async fn main() -> Result<()> {
 ```
 
 ```java Java theme={"theme":{"light":"github-light","dark":"vesper"}}
-import com.resend.*;
+import com.resend.Resend;
+import com.resend.core.exception.ResendException;
+import com.resend.core.net.ListParams;
+import com.resend.services.contacts.model.ListContactsResponseSuccess;
 
 public class Main {
-    public static void main(String[] args) {
-        Resend resend = new Resend("re_xxxxxxxxx");
+    public static void main(String[] args) throws ResendException {
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         // Start from a specific point and go backward
-        ListContactsResponse page = resend.contacts().list(50, null, "some-contact-id");
+        ListContactsResponseSuccess page = resend.contacts().list(
+                ListParams.builder().limit(50).before("some-contact-id").build());
 
-        if (page.getHasMore()) {
+        if (page.hasMore()) {
             String firstId = page.getData().get(0).getId();
-            ListContactsResponse previousPage = resend.contacts().list(50, null, firstId);
+            ListContactsResponseSuccess previousPage = resend.contacts().list(
+                    ListParams.builder().limit(50).before(firstId).build());
         }
     }
 }
@@ -605,7 +617,8 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         List<DomainDTO> domains = new ArrayList<>();
         String after = null;

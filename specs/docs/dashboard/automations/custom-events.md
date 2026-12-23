@@ -150,7 +150,8 @@ import com.resend.services.events.model.CreateEventResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateEventOptions params = CreateEventOptions.builder()
                 .name("user.created")
@@ -218,7 +219,7 @@ The name of the custom event to create. Used to match events to automation trigg
 An optional schema definition for the event payload. Must be an object with
 flat key/type pairs. Supported types: `string`, `number`, `boolean`, `date`.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "schema": {
     "plan": "string",

@@ -300,7 +300,8 @@ import com.resend.Resend;
 import com.resend.services.broadcasts.model.CreateBroadcastOptions;
 import com.resend.services.broadcasts.model.CreateBroadcastResponseSuccess;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 // Create a draft broadcast
 CreateBroadcastOptions params = CreateBroadcastOptions.builder()

@@ -154,7 +154,8 @@ import com.resend.core.exception.ResendException;
 
 public class Main {
   public static void main(String[] args) throws ResendException {
-    Resend resend = new Resend("re_xxxxxxxxx");
+    Resend resend = new Resend(
+            System.getenv("RESEND_API_KEY"));
 
     // Get by contact id
     resend.contacts().topics().list("e169aa45-1ecf-4183-9955-b1499d5701d3");

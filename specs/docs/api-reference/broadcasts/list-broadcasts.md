@@ -118,7 +118,8 @@ import com.resend.Resend;
 import com.resend.core.net.ListParams;
 import com.resend.services.broadcasts.model.ListBroadcastsResponseSuccess;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 ListBroadcastsResponseSuccess data = resend.broadcasts().list(ListParams.builder().limit(20).build());
 ```

@@ -83,13 +83,17 @@ Best practice: Add an idempotency key to prevent duplicated emails, which is use
 * Example: `welcome-user/123456789`
 
 ```typescript theme={"theme":{"light":"github-light","dark":"vesper"}}
-const { data, error } = await resend.emails.send({
-  from: 'Acme <onboarding@resend.dev>',
-  to: ['delivered@resend.dev'],
-  subject: 'Hello World',
-  html: '<strong>It works!</strong>',
-  idempotencyKey: 'unique-id',
-});
+const { data, error } = await resend.emails.send(
+  {
+    from: 'Acme <onboarding@resend.dev>',
+    to: ['delivered@resend.dev'],
+    subject: 'Hello World',
+    html: '<strong>It works!</strong>',
+  },
+  {
+    idempotencyKey: 'unique-id',
+  },
+);
 ```
 
 ***

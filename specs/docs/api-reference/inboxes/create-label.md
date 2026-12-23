@@ -138,7 +138,8 @@ import com.resend.services.inboxes.model.CreateInboxLabelResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateInboxLabelOptions params = CreateInboxLabelOptions.builder()
                 .name("Urgent")

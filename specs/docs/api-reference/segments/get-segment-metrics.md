@@ -24,7 +24,7 @@ agent:
 > Once you have access, upgrade your Resend SDK to use the methods on this
 > page:
 >
-> ```bash Node.js theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```bash Node.js theme={"theme":{"light":"github-light","dark":"vesper"}}
 > npm install resend@6.31.1-preview-headless-dashboard.0
 > ```
 

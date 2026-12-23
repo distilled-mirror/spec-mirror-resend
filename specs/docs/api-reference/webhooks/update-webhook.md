@@ -145,7 +145,8 @@ import static com.resend.services.webhooks.model.WebhookEvent.*;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateWebhookOptions options = UpdateWebhookOptions.builder()
             .endpoint("https://new-webhook.example.com/handler")

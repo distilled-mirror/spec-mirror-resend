@@ -37,14 +37,22 @@ implementation 'com.resend:resend-java:+'
 </dependency>
 ```
 
-**2. Send emails using HTML**
+**2. Set your API key**
+
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting your app. If you run the example in an IDE, set it in the run configuration.
+
+**3. Send emails using HTML**
 
 ```java Main.java theme={"theme":{"light":"github-light","dark":"vesper"}}
-import com.resend.*;
+import com.resend.Resend;
+import com.resend.core.exception.ResendException;
+import com.resend.services.emails.model.CreateEmailOptions;
+import com.resend.services.emails.model.CreateEmailResponse;
 
 public class Main {
     public static void main(String[] args) {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateEmailOptions params = CreateEmailOptions.builder()
                 .from("Acme <onboarding@resend.dev>")
@@ -53,7 +61,7 @@ public class Main {
                 .html("<strong>hello world</strong>")
                 .build();
 
-         try {
+        try {
             CreateEmailResponse data = resend.emails().send(params);
             System.out.println(data.getId());
         } catch (ResendException e) {

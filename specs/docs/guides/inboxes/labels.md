@@ -134,7 +134,8 @@ import com.resend.services.inboxes.model.CreateInboxLabelResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateInboxLabelOptions params = CreateInboxLabelOptions.builder()
                 .name("Urgent")
@@ -298,7 +299,8 @@ import com.resend.services.inboxes.model.AddInboxThreadLabelsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         AddInboxThreadLabelsOptions params = AddInboxThreadLabelsOptions.builder()
                 .labels("7f9c1d2e-4a6b-4c3d-8e15-9b0a7c6d5e34")
@@ -440,7 +442,8 @@ import com.resend.services.inboxes.model.ListInboxThreadsResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         ListInboxThreadsParams params = ListInboxThreadsParams.builder()
                 .labels("7f9c1d2e-4a6b-4c3d-8e15-9b0a7c6d5e34")
@@ -594,7 +597,8 @@ import com.resend.services.inboxes.model.UpdateInboxLabelResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateInboxLabelOptions params = UpdateInboxLabelOptions.builder()
                 .name("Priority")
@@ -736,7 +740,8 @@ import com.resend.services.inboxes.model.RemoveInboxLabelResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         RemoveInboxLabelResponseSuccess data = resend.inboxes().labels().remove(
                 "b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1",

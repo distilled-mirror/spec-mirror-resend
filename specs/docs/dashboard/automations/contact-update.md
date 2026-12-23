@@ -239,7 +239,7 @@ Common use cases:
 > }
 > ```
 >
-> ```java Java {21-29} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {22-30} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.automations.model.AutomationConnection;
@@ -251,7 +251,8 @@ Common use cases:
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         CreateAutomationOptions options = CreateAutomationOptions.builder()
 >                 .name("Enrich contact on signup")
@@ -391,7 +392,7 @@ A map of custom contact properties to update. Keys correspond to your [Contact
 Custom Properties](https://resend.com/docs/dashboard/audiences/properties.md). Each value can be a
 hardcoded value (string, number, boolean) or a variable reference.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "update_contact",
   "type": "contact_update",

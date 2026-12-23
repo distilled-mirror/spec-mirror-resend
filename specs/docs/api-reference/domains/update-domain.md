@@ -179,7 +179,8 @@ import com.resend.Resend;
 import com.resend.services.domains.model.Tls;
 import com.resend.services.domains.model.UpdateDomainOptions;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 UpdateDomainOptions params = UpdateDomainOptions.builder()
                 .id("b8617ad3-b712-41d9-81a0-f7c3d879314e")

@@ -171,7 +171,8 @@ import com.resend.services.inboxes.model.UpdateInboxAgentResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateInboxAgentOptions params = UpdateInboxAgentOptions.builder()
                 .instructions("Answer refund questions yourself. Escalate legal threats.")

@@ -283,7 +283,8 @@ import com.resend.services.inboxes.model.ForwardInboxThreadEmailResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         ForwardInboxThreadEmailOptions params = ForwardInboxThreadEmailOptions.builder()
                 .to("colleague@example.org")

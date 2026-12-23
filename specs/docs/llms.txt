@@ -149,6 +149,7 @@
 - [domain.created](https://resend.com/docs/webhooks/domains/created.md): Received when a domain is created.
 - [domain.updated](https://resend.com/docs/webhooks/domains/updated.md): Received when a domain is updated.
 - [domain.deleted](https://resend.com/docs/webhooks/domains/deleted.md): Received when a domain is deleted.
+- [domain.claimed](https://resend.com/docs/webhooks/domains/claimed.md): Received when another team claims one of your domains.
 - [contact.created](https://resend.com/docs/webhooks/contacts/created.md): Received when a contact is created.
 - [contact.updated](https://resend.com/docs/webhooks/contacts/updated.md): Received when a contact is updated.
 - [contact.deleted](https://resend.com/docs/webhooks/contacts/deleted.md): Received when a contact is deleted.
@@ -269,11 +270,12 @@
 - [Custom Unsubscribe Page](https://resend.com/docs/dashboard/settings/unsubscribe-page.md): Customize your unsubscribe page
 - [Managing your Profile](https://resend.com/docs/dashboard/settings/profile.md): Open your profile, log out of Resend, and sign out of other devices
 - [Managing Teams](https://resend.com/docs/dashboard/settings/team.md): Manage your account across multiple teams
+- [Security checks](https://resend.com/docs/dashboard/settings/security.md): Review your team's security in the Dashboard, with the API, or with your AI agent.
 - [Can I merge accounts or teams?](https://resend.com/docs/guides/account/can-i-merge-accounts-or-teams.md): Teams cannot be merged, but you can move people, domains and your plan onto the one team you want to keep.
 - [How to recover access to a team you can no longer sign in to](https://resend.com/docs/guides/account/how-to-recover-access-to-a-team.md): How to get back into a Resend team when the email you signed in with no longer works or no admin is left on the team.
 - [Single Sign-On](https://resend.com/docs/dashboard/settings/sso.md): Let your team sign in to Resend with your identity provider
 - [Setting up Resend for Multi-Tenant Applications](https://resend.com/docs/knowledge-base/setting-up-resend-for-multi-tenants.md): Learn how to configure Resend for SaaS platforms where tenants send emails from their own domains.
-- [Where to find Resend documents like DPA or W-9](https://resend.com/docs/knowledge-base/downloading-documents.md): How to download compliance and tax documents from your Resend account.
+- [Compliance and privacy questions](https://resend.com/docs/knowledge-base/downloading-documents.md): Where to download the signed DPA, SOC 2 report, and other Resend documents, plus answers to common GDPR, data storage, and subprocessor questions.
 - [How to ensure sensitive data isn't stored on Resend](https://resend.com/docs/knowledge-base/how-do-i-ensure-sensitive-data-isnt-stored-on-resend.md): Information on how you can protect your customer's information.
 - [How to delete your Resend account](https://resend.com/docs/knowledge-base/how-can-i-delete-my-resend-account.md): How to request your Resend account and data to be deleted.
 - [Introduction](https://resend.com/docs/api-reference/introduction.md): Understand general concepts, response codes, and authentication strategies.
@@ -420,6 +422,10 @@
 - [Delete API key](https://resend.com/docs/api-reference/api-keys/delete-api-key.md): Remove an existing API key.
 - [Retrieve Log](https://resend.com/docs/api-reference/logs/retrieve-log.md): Retrieve a single API request log.
 - [List Logs](https://resend.com/docs/api-reference/logs/list-logs.md): Retrieve a list of API request logs.
+- [List security checks](https://resend.com/docs/api-reference/security-checks/list-security-checks.md): Retrieve your team's security checks, with each check's status and number of findings.
+- [Retrieve security check](https://resend.com/docs/api-reference/security-checks/retrieve-security-check.md): Retrieve one security check, with its status and number of findings.
+- [List security check findings](https://resend.com/docs/api-reference/security-checks/list-security-check-findings.md): Retrieve the API keys, apps, or client versions that a security check flags.
+- [Run security checks](https://resend.com/docs/api-reference/security-checks/run-security-checks.md): Run your team's security checks again.
 - [Submit Feedback](https://resend.com/docs/api-reference/feedback/submit-feedback.md): Send feedback about Resend to the Resend team.
 - [Register Client](https://resend.com/docs/api-reference/oauth/register.md): Dynamically register an OAuth client for the authorization code + PKCE flow (RFC 7591).
 - [Authorize](https://resend.com/docs/api-reference/oauth/authorize.md): Start the OAuth authorization code + PKCE flow.

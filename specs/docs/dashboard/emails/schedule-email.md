@@ -150,7 +150,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {16} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.emails.model.CreateEmailOptions;
@@ -158,7 +158,8 @@ import com.resend.services.emails.model.CreateEmailResponse;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateEmailOptions params = CreateEmailOptions.builder()
                 .from("Acme <onboarding@resend.dev>")
@@ -344,7 +345,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {12-15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {13-16} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.emails.model.CreateEmailOptions;
@@ -354,7 +355,8 @@ import java.time.temporal.ChronoUnit;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         String oneMinuteFromNow = Instant
           .now()
@@ -584,7 +586,7 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {16,24} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {17,25} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.batch.model.CreateBatchEmailsResponse;
@@ -593,7 +595,8 @@ import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateEmailOptions firstEmail = CreateEmailOptions.builder()
             .from("Acme <onboarding@resend.dev>")
@@ -775,12 +778,13 @@ async fn main() -> Result<()> {
 }
 ```
 
-```java Java {8} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {9} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.services.emails.model.UpdateEmailOptions;
 import com.resend.services.emails.model.UpdateEmailResponse;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 UpdateEmailOptions updateParams = UpdateEmailOptions.builder()
   .scheduledAt("in 1 min")
@@ -896,7 +900,8 @@ async fn main() -> Result<()> {
 import com.resend.*;
 import com.resend.services.emails.model.CancelEmailResponse;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 CancelEmailResponse canceled = resend
     .emails()

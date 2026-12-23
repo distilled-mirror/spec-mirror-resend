@@ -114,7 +114,8 @@ import com.resend.services.webhooks.model.RotateWebhookSigningSecretResponseSucc
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         RotateWebhookSigningSecretResponseSuccess webhook = resend.webhooks().rotateSigningSecret(
             "4dd369bc-aa82-4ff3-97de-514ae3000ee0"

@@ -199,7 +199,8 @@ import com.resend.services.contacts.model.UpdateContactResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateContactOptions params = UpdateContactOptions.builder()
                 .id("e169aa45-1ecf-4183-9955-b1499d5701d3") // or: .email("acme@example.com")
@@ -384,7 +385,8 @@ import com.resend.services.contacts.model.RemoveContactOptions;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         // Delete by contact id
         resend.contacts().remove(RemoveContactOptions.builder()

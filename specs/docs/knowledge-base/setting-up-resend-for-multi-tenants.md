@@ -46,7 +46,9 @@ In this approach, you manage everything from a single Resend account. You add ea
 When a tenant signs up and wants to send from their own domain, you create and verify the domain via the API.
 
 ```ts theme={"theme":{"light":"github-light","dark":"vesper"}}
-const domain = await resend.domains.create({ name: 'tenant-domain.com' });
+const { data: domain, error } = await resend.domains.create({
+  name: 'tenant-domain.com',
+});
 
 // After the tenant adds DNS records, trigger verification
 await resend.domains.verify(domain.id);

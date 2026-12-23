@@ -241,7 +241,8 @@ import com.resend.services.contacts.model.UpdateContactTopicsOptions;
 
 public class Main {
   public static void main(String[] args) throws ResendException {
-    Resend resend = new Resend("re_xxxxxxxxx");
+    Resend resend = new Resend(
+            System.getenv("RESEND_API_KEY"));
 
     // Update by contact id
     UpdateContactTopicsOptions optionsById = UpdateContactTopicsOptions.builder()

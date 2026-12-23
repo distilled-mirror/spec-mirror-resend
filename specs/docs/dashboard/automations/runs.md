@@ -178,7 +178,8 @@ In the **Send Email** cases, other step types, such as **Delay**, **Condition**,
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         ListAutomationRunsResponseSuccess data = resend.automations().listRuns("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd");
 >     }
@@ -330,7 +331,8 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         ListAutomationRunsParams params = ListAutomationRunsParams.builder()
 >                 .status(RunStatus.RUNNING, RunStatus.COMPLETED)
@@ -453,7 +455,8 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 > import com.resend.services.automations.model.AutomationRun;
 > import com.resend.services.automations.model.GetAutomationRunOptions;
 >
-> Resend resend = new Resend("re_xxxxxxxxx");
+> Resend resend = new Resend(
+>         System.getenv("RESEND_API_KEY"));
 >
 > AutomationRun data = resend.automations().getRun(
 >         GetAutomationRunOptions.builder()
@@ -631,7 +634,8 @@ View the [Retrieve Automation Run API reference](https://resend.com/docs/api-ref
 > import com.resend.services.automations.model.AutomationRun;
 > import com.resend.services.automations.model.GetAutomationRunOptions;
 >
-> Resend resend = new Resend("re_xxxxxxxxx");
+> Resend resend = new Resend(
+>         System.getenv("RESEND_API_KEY"));
 >
 > AutomationRun data = resend.automations().getRun(
 >         GetAutomationRunOptions.builder()
@@ -818,7 +822,8 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 > import com.resend.*;
 > import com.resend.services.automations.model.StopAutomationResponseSuccess;
 >
-> Resend resend = new Resend("re_xxxxxxxxx");
+> Resend resend = new Resend(
+>         System.getenv("RESEND_API_KEY"));
 >
 > StopAutomationResponseSuccess data = resend.automations().stop("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd");
 > ```

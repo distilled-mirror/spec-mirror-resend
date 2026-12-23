@@ -209,7 +209,7 @@ Common use cases:
 > }
 > ```
 >
-> ```java Java {20-24} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```java Java {21-25} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > import com.resend.*;
 > import com.resend.core.exception.ResendException;
 > import com.resend.services.automations.model.AutomationConnection;
@@ -220,7 +220,8 @@ Common use cases:
 >
 > public class Main {
 >     public static void main(String[] args) throws ResendException {
->         Resend resend = new Resend("re_xxxxxxxxx");
+>         Resend resend = new Resend(
+>                 System.getenv("RESEND_API_KEY"));
 >
 >         CreateAutomationOptions options = CreateAutomationOptions.builder()
 >                 .name("Tag VIP Users")
@@ -301,7 +302,7 @@ Common use cases:
 
 The ID of the segment to add the contact to.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "add_to_vip",
   "type": "add_to_segment",

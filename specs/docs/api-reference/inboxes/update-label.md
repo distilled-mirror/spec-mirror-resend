@@ -146,7 +146,8 @@ import com.resend.services.inboxes.model.UpdateInboxLabelResponseSuccess;
 
 public class Main {
     public static void main(String[] args) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         UpdateInboxLabelOptions params = UpdateInboxLabelOptions.builder()
                 .color("#F76B15")

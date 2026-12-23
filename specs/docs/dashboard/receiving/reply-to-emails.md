@@ -187,7 +187,7 @@ async fn reply(event: EmailEvent) -> Result<()> {
 }
 ```
 
-```java Java {20} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {21} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.emails.model.CreateEmailOptions;
@@ -197,7 +197,8 @@ import java.util.Map;
 
 public class Main {
     public static void reply(ReceivedEmail event) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         String messageId = event.getMessageId();
 
@@ -469,7 +470,7 @@ async fn reply(resend: &Resend, event: EmailEvent) -> Result<()> {
 }
 ```
 
-```java Java {25-26} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```java Java {26-27} theme={"theme":{"light":"github-light","dark":"vesper"}}
 import com.resend.*;
 import com.resend.core.exception.ResendException;
 import com.resend.services.emails.model.CreateEmailOptions;
@@ -481,7 +482,8 @@ import java.util.Map;
 
 public class Main {
     public static void reply(ReceivedEmail event) throws ResendException {
-        Resend resend = new Resend("re_xxxxxxxxx");
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         List<String> previousReferences = List.of("<msg_id1@domain.com>", "<msg_id2@domain.com>");
 

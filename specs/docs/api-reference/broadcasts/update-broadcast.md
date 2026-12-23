@@ -159,7 +159,8 @@ import com.resend.Resend;
 import com.resend.services.broadcasts.model.UpdateBroadcastOptions;
 import com.resend.services.broadcasts.model.UpdateBroadcastResponseSuccess;
 
-Resend resend = new Resend("re_xxxxxxxxx");
+Resend resend = new Resend(
+        System.getenv("RESEND_API_KEY"));
 
 UpdateBroadcastOptions params = UpdateBroadcastOptions.builder()
     .id("49a3999c-0ce1-4ea6-ab68-afcd6dc2e794")

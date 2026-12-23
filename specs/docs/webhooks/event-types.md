@@ -112,6 +112,13 @@ Occurs when a **domain was successfully updated**.
 
 Occurs when a **domain was successfully deleted**.
 
+&#x20;
+
+[`domain.claimed`](https://resend.com/docs/webhooks/domains/claimed)
+
+Occurs when **another team claimed one of your domains**. Sent to the team
+that lost the domain.
+
 ## Contact Events
 
 &#x20;

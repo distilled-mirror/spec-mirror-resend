@@ -140,11 +140,15 @@ async fn main() -> Result<()> {
 ```
 
 ```java Java theme={"theme":{"light":"github-light","dark":"vesper"}}
-import com.resend.*;
+import com.resend.Resend;
+import com.resend.core.exception.ResendException;
+import com.resend.services.emails.model.CreateEmailOptions;
+import com.resend.services.emails.model.CreateEmailResponse;
 
 public class Main {
-    public static void main(String[] args) {
-        Resend resend = new Resend("re_xxxxxxxxx");
+    public static void main(String[] args) throws ResendException {
+        Resend resend = new Resend(
+                System.getenv("RESEND_API_KEY"));
 
         CreateEmailOptions params = CreateEmailOptions.builder()
                 .from("Acme <onboarding@example.com>")
