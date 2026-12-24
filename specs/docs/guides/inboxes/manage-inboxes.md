@@ -102,7 +102,8 @@ use resend_rs::{types::UpdateInboxOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let update = UpdateInboxOptions::new()
     .with_name("Customer Support")
@@ -242,7 +243,8 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _deleted = resend
     .inboxes

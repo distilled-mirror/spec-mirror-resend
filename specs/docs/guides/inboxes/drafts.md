@@ -122,7 +122,8 @@ use resend_rs::{types::CreateInboxDraftOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let draft = CreateInboxDraftOptions::new()
     .with_to(["ada@example.com"])
@@ -285,7 +286,8 @@ use resend_rs::{types::CreateInboxDraftOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let draft = CreateInboxDraftOptions::reply(
     "4d8e2a1c-9b3f-4c6d-8a21-3e5f7c9c0d12",
@@ -429,7 +431,8 @@ use resend_rs::{list_opts::ListOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _drafts = resend
     .inboxes
@@ -558,7 +561,8 @@ use resend_rs::{types::UpdateInboxDraftOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let update = UpdateInboxDraftOptions::new().with_subject("Refund issued for order 1041");
 
@@ -700,7 +704,8 @@ use resend_rs::{types::SendInboxDraftOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _email = resend
     .inboxes
@@ -828,7 +833,8 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _deleted = resend
     .inboxes

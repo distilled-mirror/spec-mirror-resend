@@ -127,13 +127,14 @@ func main() {
 }
 ```
 
-```rust Rust {14} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {15} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::types::{Attachment, CreateEmailBaseOptions, Tag};
 use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let from = "Acme <onboarding@resend.dev>";
   let to = ["delivered@resend.dev"];

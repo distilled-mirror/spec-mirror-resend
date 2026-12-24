@@ -103,7 +103,8 @@ use resend_rs::{types::ContactPropertyChanges, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let update = ContactPropertyChanges::default().with_fallback("Example Company");
   let _contact_property = resend

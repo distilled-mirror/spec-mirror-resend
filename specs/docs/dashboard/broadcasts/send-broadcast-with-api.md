@@ -207,7 +207,8 @@ use resend_rs::{types::CreateBroadcastOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let segment_id = "78261eea-8f8b-4381-83c6-79fa7120f1cf";
   let from = "Acme <onboarding@resend.dev>";
@@ -463,7 +464,8 @@ use resend_rs::{types::SendBroadcastOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let opts =
     SendBroadcastOptions::new("559ac32e-9ef5-46fb-82a1-b76b840c0f7b").with_scheduled_at("in 1 min");

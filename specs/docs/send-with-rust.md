@@ -25,67 +25,39 @@ Before you start, you'll need:
 
 **1. Install**
 
-First, create a rust project with cargo and `cd` into it.
+Create a Rust project with Cargo:
 
 ```bash theme={"theme":{"light":"github-light","dark":"vesper"}}
 cargo init resend-rust-example
 cd resend-rust-example
 ```
 
-Next, add add the Rust Resend SDK as well as [Tokio](https://tokio.rs):
+Add the Resend Rust SDK and the [Tokio](https://tokio.rs) runtime:
 
 ```bash theme={"theme":{"light":"github-light","dark":"vesper"}}
 cargo add resend-rs
 cargo add tokio -F macros,rt-multi-thread
 ```
 
-The Rust SDK is Async-first so Tokio is needed.
+**2. Set your API key**
 
-**2. Send email**
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting your app. `Resend::default()` reads it automatically and panics if it's missing.
+
+If you set `RESEND_API_KEY` in a local `.env` file, add `.env` to `.gitignore`. Run `cargo add dotenvy`, then uncomment the [dotenvy](https://crates.io/crates/dotenvy) line below.
+
+**3. Send email**
+
+Add this code to `src/main.rs`:
 
 ```rust theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::types::CreateEmailBaseOptions;
 use resend_rs::{Resend, Result};
 
-#[tokio::main]
+#[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // dotenvy::dotenv().ok();
 
-  let from = "Acme <onboarding@resend.dev>";
-  let to = ["delivered@resend.dev"];
-  let subject = "Hello World";
-
-  let email = CreateEmailBaseOptions::new(from, to, subject)
-    .with_html("<strong>It works!</strong>");
-
-  let _email = resend.emails.send(email).await?;
-
-  Ok(())
-}
-```
-
-**3. Reading the API key**
-
-Instead of using `Resend::new` and hardcoding the API key, the `RESEND_API_KEY` environment variable
-can be used instead. Use `Resend::default()` in that scenario instead.
-
-Another popular option is to use a `.env` file for environment variables. You can use the
-[`dotenvy`](https://crates.io/crates/dotenvy) crate for that:
-
-```bash theme={"theme":{"light":"github-light","dark":"vesper"}}
-cargo add dotenvy
-```
-
-```rust theme={"theme":{"light":"github-light","dark":"vesper"}}
-// main.rs
-use dotenvy::dotenv;
-use resend_rs::types::CreateEmailBaseOptions;
-use resend_rs::{Resend, Result};
-
-#[tokio::main]
-async fn main() -> Result<()> {
-  let _env = dotenv().unwrap();
-
+  // Reads RESEND_API_KEY from the environment
   let resend = Resend::default();
 
   let from = "Acme <onboarding@resend.dev>";
@@ -99,11 +71,6 @@ async fn main() -> Result<()> {
 
   Ok(())
 }
-```
-
-```toml theme={"theme":{"light":"github-light","dark":"vesper"}}
-# .env
-RESEND_API_KEY=re_xxxxxxxxx
 ```
 
 ## Examples

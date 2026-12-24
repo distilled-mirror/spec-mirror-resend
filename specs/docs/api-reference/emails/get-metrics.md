@@ -221,7 +221,8 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let options = GetEmailMetricsOptions::default()
     .with_start_date("2026-07-01")

@@ -162,13 +162,14 @@ func main() {
 }
 ```
 
-```rust Rust {17} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {18} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::events::EmailEvent;
 use resend_rs::types::CreateEmailBaseOptions;
 use resend_rs::{Resend, Result};
 
 async fn reply(event: EmailEvent) -> Result<()> {
-    let resend = Resend::new("re_xxxxxxxxx");
+    // Reads RESEND_API_KEY from the environment
+    let resend = Resend::default();
 
     let message_id = &event.data.message_id;
     let subject = format!("Re: {}", event.data.subject);

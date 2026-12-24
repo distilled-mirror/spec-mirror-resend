@@ -113,7 +113,8 @@ use resend_rs::{list_opts::ListOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let list_opts = ListOptions::default()
     .with_limit(2)

@@ -163,7 +163,7 @@ The Dashboard, API, and MCP server share [limits of 10 rechecks per hour and 50 
 
 ## Security alerts
 
-Manage **Security alerts** in [**Profile → Email preferences**](https://resend.com/profile#email-preferences). Unsubscribing from marketing emails doesn't turn off alerts.
+Manage **Security alerts** in [**Profile → Email preferences**](https://resend.com/profile#email-preferences). Unsubscribing from all Resend emails also turns off alerts.
 
 Admins who signed in within the last 90 days can receive:
 
@@ -172,4 +172,4 @@ Admins who signed in within the last 90 days can receive:
 
 Each email lists up to three checks, highest severity first.
 
-![First report email listing two failing checks and a Review security checks button](https://mintcdn.com/resend/t0Wj8cgl0hZ8E5rB/images/security-checks-email.png?fit=max\&auto=format\&n=t0Wj8cgl0hZ8E5rB\&q=85\&s=2a216847f6062ce432d78214938c7639)
+![First report email listing two failing checks and a Review security checks button](https://mintcdn.com/resend/h6LNHlQPuX8YnynI/images/security-checks-email.png?fit=max\&auto=format\&n=h6LNHlQPuX8YnynI\&q=85\&s=8253aefd70b91e910c61bcc529158bac)

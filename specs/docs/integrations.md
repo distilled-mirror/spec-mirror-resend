@@ -118,6 +118,10 @@ agent:
 >
 > Send and retrieve Resend emails with an AI employee
 
+> [card] [Tasklet](https://tasklet.ai/integrations/resend)
+>
+> Send, schedule, and track email with Tasklet AI agents
+
 ## No-code
 
 > [card] [n8n](https://n8n.io/integrations/resend)

@@ -118,7 +118,8 @@ use resend_rs::{Resend, Result, types::CreateDomainClaimOptions};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let domain_claim = CreateDomainClaimOptions::new("example.com");
   let _data = resend.domains.claim(domain_claim).await?;

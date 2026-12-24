@@ -159,7 +159,8 @@ use resend_rs::{
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let name = "order-confirmation";
   let html = "<p>Name: {{{PRODUCT}}}</p><p>Total: {{{PRICE}}}</p>";
@@ -413,7 +414,8 @@ use std::collections::HashMap;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-	let resend = Resend::new("re_xxxxxxxxx");
+	// Reads RESEND_API_KEY from the environment
+	let resend = Resend::default();
 
 	let from = "Acme <onboarding@resend.dev>";
 	let to = ["delivered@resend.dev"];

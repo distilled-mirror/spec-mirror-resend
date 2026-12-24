@@ -160,7 +160,8 @@ use resend_rs::{types::{BroadcastRecipientEventType, ListRecipientsOptions}, Res
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let list_opts = ListRecipientsOptions::new(BroadcastRecipientEventType::Clicked).with_limit(20);
 

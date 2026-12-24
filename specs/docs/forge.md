@@ -75,10 +75,9 @@ DNS records stay untouched. Don't remove them.
 **4. Verify**
 
 Once the record verifies, the Forge section of your domain's page shows a
-**Ready** tag. From there, Resend gradually moves your sending onto Forge to
-keep deliverability high, and the share of your email going through Forge
-grows over time. Once your email is routing through Forge, the tag changes to
-**Active**.
+**Ready** tag. Resend then turns Forge on for your domain and the tag changes to
+**Active**. Your email moves onto Forge as your domain builds a good sending
+record, and some of it can still go out the usual way.
 
 ## Checking your Forge status
 
@@ -92,13 +91,13 @@ Below you can see what each status means.
 | - | - | - |
 | **Disabled** | The domain sends through the current infrastructure and Forge hasn't been activated. | [Activate Forge](#activate-resend-forge) from the **Configuration** tab. |
 | **Pending** | Forge is activated, but the Forge DNS record and the DKIM record haven't both verified yet. For a receiving-only domain, the MX record doesn't point at Forge yet. | Add the records shown on your domain's page. See [Troubleshooting](#troubleshooting) if they don't verify. |
-| **Ready** | The Forge record and DKIM are verified. Your email is moving onto Forge gradually, so for a while some of it still goes out the usual way. | Nothing. The move is automatic. |
-| **Active** | Your email is routing through Forge. | Nothing. |
+| **Ready** | The Forge record and DKIM are verified. Your email still goes out the usual way until Resend moves it onto Forge. | Nothing. The move is automatic. |
+| **Active** | Forge is turned on for your domain. Some of your email can still go out the usual way. | Nothing. |
 
 There's no fixed timeline for moving from **Ready** to **Active**, and the move
 can't be sped up, paused or limited for a domain. A domain with open or click
-tracking turned on stays **Ready** and keeps sending through the current
-infrastructure until tracking is supported on Forge. See
+tracking turned on keeps sending through the current infrastructure while
+tracking is on, even when it shows **Active**. See
 [Requirements](#requirements).
 
 ## Receiving on Forge
@@ -176,7 +175,7 @@ If the Forge record doesn't verify, these are some common troubleshooting method
 
 ## Requirements
 
-* Domains on a Dedicated IP can't activate Forge. Contact [support@resend.com](mailto:support@resend.com).
+* Domains on a Dedicated IP can't activate Forge.
 * Open and click tracking aren't supported on Forge yet. You can activate Forge on a domain that has tracking turned on, but its email keeps going through the current infrastructure until you turn tracking off.
 
 ## FAQ
@@ -271,6 +270,6 @@ If the Forge record doesn't verify, these are some common troubleshooting method
 
 > [accordion] I have activated Forge but I'm still seeing the old headers
 >
-> The **Ready** tag means your domain is ready for Forge. Resend moves your
-> sending onto Forge gradually, so for a while part of your email still goes
-> out the usual way. You don't need to do anything.
+> While your domain shows **Ready**, your email still goes out the usual way.
+> Once it shows **Active**, some of your email can still go out the usual way.
+> You don't need to do anything.

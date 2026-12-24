@@ -136,7 +136,8 @@ use resend_rs::{
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let contact_property = CreateContactPropertyOptions::new("company_name", PropertyType::String)
     .with_fallback("Acme Corp");
@@ -298,13 +299,14 @@ params := &resend.CreateContactRequest{
 client.Contacts.Create(params)
 ```
 
-```rust Rust {12-15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {13-16} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::{types::CreateContactOptions, Resend, Result};
 use std::collections::HashMap;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let contact = CreateContactOptions::new("steve.wozniak@gmail.com")
     .with_first_name("Steve")
@@ -500,13 +502,14 @@ params.SetUnsubscribed(true)
 client.Contacts.Update(params)
 ```
 
-```rust Rust {8-11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {9-12} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::{types::ContactChanges, Resend, Result};
 use std::collections::HashMap;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let changes = ContactChanges::new().with_properties(HashMap::from([(
     "company_name".to_string(),

@@ -121,7 +121,8 @@ use resend_rs::{
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let opts = UpdateInboxLabelOptions::new().with_color("#F76B15");
 

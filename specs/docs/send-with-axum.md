@@ -32,7 +32,11 @@ cargo add resend-rs
 cargo add tokio -F macros,rt-multi-thread
 ```
 
-**2. Send an Email**
+**2. Set your API key**
+
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting Axum. `Resend::default()` reads it when you create the shared state.
+
+**3. Send an email**
 
 ```rust theme={"theme":{"light":"github-light","dark":"vesper"}}
 use std::sync::Arc;
@@ -51,7 +55,8 @@ struct AppState {
 #[tokio::main]
 async fn main() {
   let shared_state = Arc::new(AppState {
-    resend: Resend::new("re_xxxxxxxxx"),
+    // Reads RESEND_API_KEY from the environment
+    resend: Resend::default(),
   });
 
   // build our application with a single route

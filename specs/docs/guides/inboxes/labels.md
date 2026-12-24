@@ -113,7 +113,8 @@ use resend_rs::{types::CreateInboxLabelOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let label = CreateInboxLabelOptions::new("Urgent").with_color("#E93D82");
 
@@ -276,7 +277,8 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _labels = resend
     .inboxes
@@ -417,7 +419,8 @@ use resend_rs::{list_opts::ListOptions, types::ListInboxThreadsOptions, Resend, 
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let filters = ListInboxThreadsOptions::new().with_labels(["7f9c1d2e-4a6b-4c3d-8e15-9b0a7c6d5e34"]);
 
@@ -570,7 +573,8 @@ use resend_rs::{types::UpdateInboxLabelOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let update = UpdateInboxLabelOptions::new()
     .with_name("Priority")
@@ -719,7 +723,8 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _deleted = resend
     .inboxes

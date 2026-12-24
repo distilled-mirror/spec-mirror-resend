@@ -123,7 +123,8 @@ use resend_rs::{types::CreateInboxOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let inbox = CreateInboxOptions::new("support@example.com")
     .with_name("Customer Support")

@@ -114,9 +114,10 @@ const { data, error } = await resend.securityChecks.findings.list({
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.SecurityChecks.list_findings("api_keys.recently_used")
 ```
@@ -124,7 +125,7 @@ resend.SecurityChecks.list_findings("api_keys.recently_used")
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::SecurityChecks.list_findings("api_keys.recently_used")
 ```
@@ -132,10 +133,14 @@ Resend::SecurityChecks.list_findings("api_keys.recently_used")
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.SecurityChecks.ListFindings("api_keys.recently_used")
 }
@@ -144,7 +149,7 @@ func main() {
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+IResend resend = ResendClient.Create( Environment.GetEnvironmentVariable( "RESEND_API_KEY" )! ); // Or from DI
 
 var resp = await resend.SecurityCheckFindingListAsync( "api_keys.recently_used" );
 Console.WriteLine( "Nr findings={0}", resp.Content.Count );

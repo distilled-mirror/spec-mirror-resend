@@ -181,7 +181,8 @@ Logs are a powerful tool for monitoring activity and troubleshooting issues.
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _logs = resend
 >     .logs
@@ -275,7 +276,8 @@ Logs are a powerful tool for monitoring activity and troubleshooting issues.
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _logs = resend
 >     .logs

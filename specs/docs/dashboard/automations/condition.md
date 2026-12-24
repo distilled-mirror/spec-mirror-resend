@@ -262,7 +262,7 @@ Common use cases:
 > }
 > ```
 >
-> ```rust Rust {23-31} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {24-32} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   json,
 >   types::{
@@ -274,7 +274,8 @@ Common use cases:
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Plan-based Welcome".to_owned(),

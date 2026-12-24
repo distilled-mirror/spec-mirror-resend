@@ -157,7 +157,8 @@ use resend_rs::{types::{DomainChanges, Tls}, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let changes = DomainChanges::new()
     .with_open_tracking(false)

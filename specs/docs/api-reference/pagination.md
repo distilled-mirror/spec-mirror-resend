@@ -231,23 +231,24 @@ func main() {
 ```
 
 ```rust Rust theme={"theme":{"light":"github-light","dark":"vesper"}}
-use resend_rs::{Resend, Result, types::ListContactOptions};
+use resend_rs::{Resend, Result, list_opts::ListOptions};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let resend = Resend::new("re_xxxxxxxxx");
+    // Reads RESEND_API_KEY from the environment
+    let resend = Resend::default();
 
     // First page
-    let list_opts = ListContactOptions::default().with_limit(50);
-    let first_page = resend.emails.list(list_opts).await?;
+    let list_opts = ListOptions::default().with_limit(50);
+    let first_page = resend.contacts.list(list_opts).await?;
 
     // Second page (if has_more is true)
     if first_page.has_more {
         let last_id = &first_page.data.last().unwrap().id;
-        let list_opts = ListContactOptions::default()
-            .with_limit(10)
+        let list_opts = ListOptions::default()
+            .with_limit(50)
             .list_after(last_id);
-        let second_page = resend.contacts.list(list_opts).await?;
+        let _second_page = resend.contacts.list(list_opts).await?;
     }
 
     Ok(())
@@ -401,24 +402,25 @@ func main() {
 ```
 
 ```rust Rust theme={"theme":{"light":"github-light","dark":"vesper"}}
-use resend_rs::{Resend, Result, types::ListContactOptions};
+use resend_rs::{Resend, Result, list_opts::ListOptions};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    let resend = Resend::new("re_xxxxxxxxx");
+    // Reads RESEND_API_KEY from the environment
+    let resend = Resend::default();
 
     // Start from a specific point and go backward
-    let list_opts = ListContactOptions::default()
+    let list_opts = ListOptions::default()
         .with_limit(50)
-        .list_before("some-email-id");
+        .list_before("some-contact-id");
     let page = resend.contacts.list(list_opts).await?;
 
     if page.has_more {
         let first_id = &page.data.first().unwrap().id;
-        let list_opts = ListContactOptions::default()
-            .with_limit(10)
+        let list_opts = ListOptions::default()
+            .with_limit(50)
             .list_before(first_id);
-        let previous_page = resend.contacts.list(list_opts).await?;
+        let _previous_page = resend.contacts.list(list_opts).await?;
     }
 
     Ok(())
@@ -581,7 +583,8 @@ use resend_rs::{Resend, Result, list_opts::ListOptions};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let mut domains = Vec::new();
   let mut after: Option<String> = None;

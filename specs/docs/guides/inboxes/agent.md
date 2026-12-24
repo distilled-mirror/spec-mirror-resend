@@ -139,7 +139,8 @@ use resend_rs::{types::{InboxAgentAction, InboxAgentTone, UpdateInboxAgentOption
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let update = UpdateInboxAgentOptions::new()
     .with_instructions("Answer refund questions yourself. Escalate legal threats.")
@@ -269,7 +270,8 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _agent = resend
     .inboxes

@@ -146,7 +146,7 @@ params := &resend.SendEmailRequest{
 client.Emails.Send(params)
 ```
 
-```rust Rust {11-13,20} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {12-14,21} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::{
   json,
   types::{CreateEmailBaseOptions, EmailTemplate},
@@ -155,7 +155,8 @@ use resend_rs::{
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let template = EmailTemplate::new("order-confirmation")
     .with_variable("PRODUCT", json!("Vintage Macintosh"))

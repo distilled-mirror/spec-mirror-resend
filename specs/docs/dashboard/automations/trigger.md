@@ -134,7 +134,7 @@ When your application sends an event to Resend, every active Automation with a m
 > }
 > ```
 >
-> ```rust Rust {11-16} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {12-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   types::{AutomationStatus, CreateAutomationOptions, Step, TriggerStepConfig},
 >   Resend, Result,
@@ -142,7 +142,8 @@ When your application sends an event to Resend, every active Automation with a m
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Welcome series".to_owned(),
@@ -308,7 +309,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 > }
 > ```
 >
-> ```rust Rust {15-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {16-18} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   json,
 >   types::{ContactIdOrEmail, SendEventOptions},
@@ -317,7 +318,8 @@ When sending an event to trigger an Automation, you must identify the contact us
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _event = resend
 >     .events
@@ -465,7 +467,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 > }
 > ```
 >
-> ```rust Rust {15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {16} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   json,
 >   types::{ContactIdOrEmail, SendEventOptions},
@@ -474,7 +476,8 @@ When sending an event to trigger an Automation, you must identify the contact us
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _event = resend
 >     .events
@@ -636,7 +639,7 @@ func main() {
 }
 ```
 
-```rust Rust {18-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {19-23} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::{
   json,
   types::{ContactIdOrEmail, SendEventOptions},
@@ -645,7 +648,8 @@ use resend_rs::{
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _event = resend
     .events

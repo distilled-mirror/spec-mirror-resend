@@ -89,7 +89,8 @@ use resend_rs::{list_opts::ListOptions, types::ListInboxThreadsOptions, Resend, 
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _threads = resend
     .inboxes
@@ -204,7 +205,8 @@ use resend_rs::{list_opts::ListOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _emails = resend
     .inboxes
@@ -340,7 +342,8 @@ use resend_rs::{list_opts::ListOptions, types::SearchInboxThreadsOptions, Resend
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let search = SearchInboxThreadsOptions::new()
     .with_query("invoice -draft")
@@ -517,7 +520,8 @@ use resend_rs::{types::{UpdateInboxThreadFolder, UpdateInboxThreadOptions}, Rese
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let update = UpdateInboxThreadOptions::new()
     .with_read(true)
@@ -665,7 +669,8 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let _deleted = resend
     .inboxes
@@ -813,7 +818,8 @@ use resend_rs::{types::ReplyInboxThreadEmailOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let reply = ReplyInboxThreadEmailOptions::new().with_text("Refund issued for order 1041.");
 

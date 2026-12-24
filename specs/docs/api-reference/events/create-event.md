@@ -113,7 +113,8 @@ use resend_rs::{json, types::CreateEventOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let opts = CreateEventOptions {
     name: "user.created".to_owned(),

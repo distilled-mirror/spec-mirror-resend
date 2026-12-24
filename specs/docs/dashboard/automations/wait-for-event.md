@@ -178,7 +178,7 @@ Common use cases:
 > }
 > ```
 >
-> ```rust Rust {22-29} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {23-30} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   types::{
 >     AutomationStatus, Connection, ConnectionType, CreateAutomationOptions, Step, TriggerStepConfig,
@@ -189,7 +189,8 @@ Common use cases:
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Verification Reminder".to_owned(),

@@ -282,7 +282,8 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let from = "Acme <onboarding@resend.dev>";
   let to = ["delivered@resend.dev"];

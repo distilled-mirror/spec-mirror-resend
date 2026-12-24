@@ -163,7 +163,7 @@ Common use cases:
 > }
 > ```
 >
-> ```rust Rust {22-27} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {23-28} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   types::{
 >     AutomationStatus, Connection, ConnectionType, CreateAutomationOptions, DelayStepConfig, Step,
@@ -174,7 +174,8 @@ Common use cases:
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Welcome Series".to_owned(),

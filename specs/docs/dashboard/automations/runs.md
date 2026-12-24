@@ -156,7 +156,8 @@ In the **Send Email** cases, other step types, such as **Delay**, **Condition**,
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _runs = resend
 >     .automations
@@ -307,7 +308,8 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _runs = resend
 >     .automations
@@ -436,7 +438,8 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _run = resend
 >     .automations
@@ -615,7 +618,8 @@ View the [Retrieve Automation Run API reference](https://resend.com/docs/api-ref
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _run = resend
 >     .automations
@@ -807,7 +811,8 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   let resend = Resend::new("re_xxxxxxxxx");
+>   // Reads RESEND_API_KEY from the environment
+>   let resend = Resend::default();
 >
 >   let _automation = resend
 >     .automations

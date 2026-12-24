@@ -141,7 +141,8 @@ use resend_rs::{types::UpdateBroadcastOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  let resend = Resend::new("re_xxxxxxxxx");
+  // Reads RESEND_API_KEY from the environment
+  let resend = Resend::default();
 
   let id = "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794";
   let html = "Hi {{{contact.first_name|there}}}, you can unsubscribe here: {{{RESEND_UNSUBSCRIBE_URL}}}";
