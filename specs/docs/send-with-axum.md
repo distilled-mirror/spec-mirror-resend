@@ -34,7 +34,7 @@ cargo add tokio -F macros,rt-multi-thread
 
 **2. Set your API key**
 
-Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting Axum. `Resend::default()` reads it when you create the shared state.
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting Axum. Read it once when you create the shared state.
 
 **3. Send an email**
 
@@ -54,9 +54,12 @@ struct AppState {
 
 #[tokio::main]
 async fn main() {
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .expect("Set RESEND_API_KEY");
   let shared_state = Arc::new(AppState {
-    // Reads RESEND_API_KEY from the environment
-    resend: Resend::default(),
+    resend: Resend::new(api_key.trim()),
   });
 
   // build our application with a single route

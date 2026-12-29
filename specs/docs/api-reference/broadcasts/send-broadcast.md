@@ -10,7 +10,7 @@ agent:
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Send Broadcast
+# Send broadcast
 
 > Start sending broadcasts to your audience through the Resend API.
 
@@ -94,8 +94,11 @@ use resend_rs::{types::SendBroadcastOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let opts =
     SendBroadcastOptions::new("559ac32e-9ef5-46fb-82a1-b76b840c0f7b").with_scheduled_at("in 1 min");
@@ -125,7 +128,9 @@ SendBroadcastResponseSuccess data = resend.broadcasts().send(params,
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 // Send now
 await resend.BroadcastSendAsync( new Guid( "559ac32e-9ef5-46fb-82a1-b76b840c0f7b" ) );

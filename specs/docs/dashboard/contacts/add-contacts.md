@@ -109,8 +109,11 @@ use resend_rs::{types::CreateContactOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let contact = CreateContactOptions::new("steve.wozniak@gmail.com")
     .with_first_name("Steve")

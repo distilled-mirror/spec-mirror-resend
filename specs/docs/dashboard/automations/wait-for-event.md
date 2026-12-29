@@ -178,7 +178,7 @@ Common use cases:
 > }
 > ```
 >
-> ```rust Rust {23-30} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {26-33} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   types::{
 >     AutomationStatus, Connection, ConnectionType, CreateAutomationOptions, Step, TriggerStepConfig,
@@ -189,8 +189,11 @@ Common use cases:
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Verification Reminder".to_owned(),
@@ -258,11 +261,13 @@ Common use cases:
 > }
 > ```
 >
-> ```csharp .NET {7-11,19} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```csharp .NET {9-13,21} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 > using System.Text.Json;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var startConfig = JsonSerializer.SerializeToElement( new { event_name = "user.created" } );
 > var waitConfig = JsonSerializer.SerializeToElement( new
@@ -500,7 +505,7 @@ Must contain at least one item.
 
 This waits for `order.paid` only when it is the order that started the Automation. `field` reads `order_id` on the incoming event. `value` reads `order_id` on the triggering event.
 
-```json Example {9-11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example {9-11} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "wait_for_payment",
   "type": "wait_for_event",

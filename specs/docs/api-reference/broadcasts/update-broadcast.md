@@ -10,7 +10,7 @@ agent:
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Update Broadcast
+# Update broadcast
 
 > Update a broadcast to send to your contacts.
 
@@ -141,8 +141,11 @@ use resend_rs::{types::UpdateBroadcastOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let id = "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794";
   let html = "Hi {{{contact.first_name|there}}}, you can unsubscribe here: {{{RESEND_UNSUBSCRIBE_URL}}}";
@@ -174,7 +177,9 @@ UpdateBroadcastResponseSuccess data = resend.broadcasts().update(params);
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var resp = await resend.BroadcastUpdateAsync(
     new Guid( "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794" ),

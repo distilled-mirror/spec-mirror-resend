@@ -127,8 +127,11 @@ use resend_rs::{json, types::CreateEventOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let opts = CreateEventOptions {
     name: "user.created".to_owned(),
@@ -168,7 +171,9 @@ public class Main {
 using Resend;
 using System.Text.Json;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var schema = JsonSerializer.SerializeToElement( new { plan = "string" } );
 
@@ -220,7 +225,7 @@ The name of the custom event to create. Used to match events to automation trigg
 An optional schema definition for the event payload. Must be an object with
 flat key/type pairs. Supported types: `string`, `number`, `boolean`, `date`.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "schema": {
     "plan": "string",

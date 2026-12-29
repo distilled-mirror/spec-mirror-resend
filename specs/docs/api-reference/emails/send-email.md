@@ -10,7 +10,7 @@ agent:
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Send Email
+# Send email
 
 > Start sending emails through the Resend Email API.
 
@@ -148,7 +148,7 @@ The id of the published email template. Required if `template` is provided. Only
 
 Template variables object with key/value pairs.
 
-```ts theme={"theme":{"light":"github-light","dark":"vesper"}}
+```ts theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 variables: {
 	CTA: 'Sign up now',
 	CTA_LINK: 'https://example.com/signup'
@@ -282,8 +282,11 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let from = "Acme <onboarding@resend.dev>";
   let to = ["delivered@resend.dev"];
@@ -325,7 +328,9 @@ public class Main {
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var resp = await resend.EmailSendAsync( new EmailMessage()
 {

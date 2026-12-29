@@ -10,7 +10,7 @@ agent:
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Create Automation
+# Create automation
 
 > Create a new automation to automate email sequences.
 
@@ -194,8 +194,11 @@ use resend_rs::{
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let opts = CreateAutomationOptions {
     name: "Welcome series".to_owned(),
@@ -264,7 +267,9 @@ public class Main {
 using Resend;
 using System.Text.Json;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var startConfig = JsonSerializer.SerializeToElement( new { event_name = "user.created" } );
 var welcomeConfig = JsonSerializer.SerializeToElement( new { template = new { id = "34a080c9-b17d-4187-ad80-5af20266e535" } } );

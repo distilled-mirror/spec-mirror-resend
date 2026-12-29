@@ -37,20 +37,40 @@ dotnet add package Resend
 PM> Install-Package Resend
 ```
 
-**2. Send emails using HTML**
+**2. Set your API key**
 
-In the startup of your application, configure the DI container as follows:
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting your app. Keep the key out of source code.
+
+**3. Send an email**
+
+In a console app, add this code to `Program.cs`:
 
 ```csharp theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-builder.Services.AddOptions();
-builder.Services.AddHttpClient<ResendClient>();
-builder.Services.Configure<ResendClientOptions>( o =>
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
+
+await resend.EmailSendAsync( new EmailMessage()
 {
-    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
+    From = "Acme <onboarding@resend.dev>",
+    To = "delivered@resend.dev",
+    Subject = "hello world",
+    HtmlBody = "<strong>it works!</strong>",
 } );
-builder.Services.AddTransient<IResend, ResendClient>();
+```
+
+**4. Use dependency injection (optional)**
+
+In ASP.NET Core, register `IResend` in `Program.cs` instead of creating the client directly:
+
+```csharp theme={"theme":{"light":"github-light","dark":"vesper"}}
+using Resend;
+
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+builder.Services.AddResend( apiKey );
 ```
 
 Send an email using the injected `IResend` instance:
@@ -69,7 +89,7 @@ public class FeatureImplementation
     }
 
 
-    public Task Execute()
+    public async Task Execute()
     {
         var message = new EmailMessage();
         message.From = "Acme <onboarding@resend.dev>";

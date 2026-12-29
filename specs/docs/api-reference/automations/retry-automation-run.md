@@ -10,7 +10,7 @@ agent:
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Retry Automation Run
+# Retry automation run
 
 > Retry an automation run.
 

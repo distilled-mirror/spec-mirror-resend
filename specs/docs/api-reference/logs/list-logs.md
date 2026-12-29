@@ -10,7 +10,7 @@ agent:
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# List Logs
+# List logs
 
 > Retrieve a list of API request logs.
 
@@ -105,8 +105,11 @@ use resend_rs::{Resend, Result, list_opts::ListOptions};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let _logs = resend
     .logs
@@ -135,7 +138,9 @@ public class Main {
 using Resend;
 using System.Linq;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var resp = await resend.LogListAsync();
 Console.WriteLine( "Count={0}", resp.Content.Data.Count );

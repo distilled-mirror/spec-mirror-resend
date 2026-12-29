@@ -137,8 +137,11 @@ use resend_rs::{types::CreateDomainOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+      .ok()
+      .filter(|key| !key.trim().is_empty())
+      .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let _domain = resend
     .domains
@@ -174,7 +177,9 @@ resend.domains().create(params);
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var resp = await resend.DomainAddAsync( new DomainAddData()
 {
@@ -276,8 +281,11 @@ use resend_rs::{types::DomainChanges, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+      .ok()
+      .filter(|key| !key.trim().is_empty())
+      .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let changes = DomainChanges::new()
     .with_open_tracking(true)
@@ -313,7 +321,9 @@ resend.domains().update(params);
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 await resend.DomainUpdateAsync(
     new Guid( "d91cd9bd-1176-453e-8fc1-35364d380206" ),
@@ -436,8 +446,11 @@ use resend_rs::{types::VerifyDomainOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+      .ok()
+      .filter(|key| !key.trim().is_empty())
+      .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   resend
     .domains
@@ -461,7 +474,9 @@ VerifyDomainResponse verified = resend.domains().verify("d91cd9bd-1176-453e-8fc1
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 await resend.DomainVerifyAsync( new Guid( "d91cd9bd-1176-453e-8fc1-35364d380206" ) );
 ```

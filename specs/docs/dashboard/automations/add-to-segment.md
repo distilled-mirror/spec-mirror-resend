@@ -171,7 +171,7 @@ Common use cases:
 > }
 > ```
 >
-> ```rust Rust {23-28} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {26-31} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   types::{
 >     AddToSegmentStepConfig, AutomationStatus, Connection, ConnectionType, CreateAutomationOptions,
@@ -182,8 +182,11 @@ Common use cases:
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Tag VIP Users".to_owned(),
@@ -248,11 +251,13 @@ Common use cases:
 > }
 > ```
 >
-> ```csharp .NET {7,15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```csharp .NET {9,17} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 > using System.Text.Json;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var startConfig = JsonSerializer.SerializeToElement( new { event_name = "purchase.completed" } );
 > var segmentConfig = JsonSerializer.SerializeToElement( new { segment_id = "83a1e324-26dc-47eb-9b28-ba8b6d1fe808" } );
@@ -303,7 +308,7 @@ Common use cases:
 
 The ID of the segment to add the contact to.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "add_to_vip",
   "type": "add_to_segment",

@@ -185,7 +185,7 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 > }
 > ```
 >
-> ```rust Rust {23-28} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {26-31} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   types::{
 >     AutomationStatus, AutomationTemplate, Connection, CreateAutomationOptions, SendEmailStepConfig,
@@ -196,8 +196,11 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Welcome series".to_owned(),
@@ -262,11 +265,13 @@ This automation step triggers a [Template](https://resend.com/docs/dashboard/tem
 > }
 > ```
 >
-> ```csharp .NET {7-14,22} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```csharp .NET {9-16,24} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 > using System.Text.Json;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var startConfig = JsonSerializer.SerializeToElement( new { event_name = "user.created" } );
 > var welcomeConfig = JsonSerializer.SerializeToElement( new
@@ -490,7 +495,7 @@ The ID of the [Topic](https://resend.com/docs/dashboard/contacts/manage-topics.m
 to. Contacts not subscribed to the Topic skip this step. See [Send with a
 Topic](https://resend.com/docs/dashboard/automations/send-email.md#send-with-a-topic).
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "welcome",
   "type": "send_email",

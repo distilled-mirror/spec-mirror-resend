@@ -41,7 +41,7 @@ cargo add tokio -F macros,rt-multi-thread
 
 **2. Set your API key**
 
-Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting your app. `Resend::default()` reads it automatically and panics if it's missing.
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting your app. Keep the key out of source code.
 
 If you set `RESEND_API_KEY` in a local `.env` file, add `.env` to `.gitignore`. Run `cargo add dotenvy`, then uncomment the [dotenvy](https://crates.io/crates/dotenvy) line below.
 
@@ -57,8 +57,11 @@ use resend_rs::{Resend, Result};
 async fn main() -> Result<()> {
   // dotenvy::dotenv().ok();
 
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let from = "Acme <onboarding@resend.dev>";
   let to = ["delivered@resend.dev"];

@@ -10,7 +10,7 @@ agent:
 > Fetch the complete documentation index at: https://resend.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Create Event
+# Create event
 
 > Create a new event that can be used to trigger automations.
 
@@ -113,8 +113,11 @@ use resend_rs::{json, types::CreateEventOptions, Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let opts = CreateEventOptions {
     name: "user.created".to_owned(),
@@ -154,7 +157,9 @@ public class Main {
 using Resend;
 using System.Text.Json;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var schema = JsonSerializer.SerializeToElement( new { plan = "string" } );
 

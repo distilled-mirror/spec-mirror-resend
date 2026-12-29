@@ -128,14 +128,17 @@ func main() {
 }
 ```
 
-```rust Rust {15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {18} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::types::CreateEmailBaseOptions;
 use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let from = "Acme <onboarding@resend.dev>";
   let to = ["delivered@resend.dev"];
@@ -175,10 +178,12 @@ public class Main {
 }
 ```
 
-```csharp .NET {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var resp = await resend.EmailSendAsync( new EmailMessage()
 {
@@ -319,15 +324,18 @@ func main() {
 }
 ```
 
-```rust Rust {13-16} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {16-19} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use chrono::{Local, TimeDelta};
 use resend_rs::types::CreateEmailBaseOptions;
 use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let from = "Acme <onboarding@resend.dev>";
   let to = ["delivered@resend.dev"];
@@ -378,10 +386,12 @@ public class Main {
 }
 ```
 
-```csharp .NET {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var resp = await resend.EmailSendAsync( new EmailMessage()
 {
@@ -557,14 +567,17 @@ func main() {
 }
 ```
 
-```rust Rust {16,23} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {19,26} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::types::CreateEmailBaseOptions;
 use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let emails = vec![
     CreateEmailBaseOptions::new(
@@ -624,10 +637,12 @@ public class Main {
 }
 ```
 
-```csharp .NET {11,20} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {13,22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var mail1 = new EmailMessage()
 {
@@ -761,14 +776,17 @@ func main() {
 }
 ```
 
-```rust Rust {10} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::types::UpdateEmailOptions;
 use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let update = UpdateEmailOptions::new()
     .with_scheduled_at("in 1 min");
@@ -797,10 +815,12 @@ UpdateEmailOptions updateParams = UpdateEmailOptions.builder()
 UpdateEmailResponse data = resend.emails().update("49a3999c-0ce1-4ea6-ab68-afcd6dc2e794", updateParams);
 ```
 
-```csharp .NET {7} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {9} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 await resend.EmailRescheduleAsync(
   new Guid( "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794" ),
@@ -889,8 +909,11 @@ use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let _canceled = resend
     .emails
@@ -916,7 +939,9 @@ CancelEmailResponse canceled = resend
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 await resend.EmailCancelAsync( new Guid( "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794" ) );
 ```

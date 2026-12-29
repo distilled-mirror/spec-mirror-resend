@@ -141,14 +141,17 @@ func main() {
 }
 ```
 
-```rust Rust {15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {18} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::types::CreateEmailBaseOptions;
 use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let from = "Acme <onboarding@resend.dev>";
   let to = ["delivered@resend.dev"];
@@ -186,10 +189,12 @@ RequestOptions options = RequestOptions.builder()
 CreateEmailResponse data = resend.emails().send(params, options);
 ```
 
-```csharp C# {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp C# {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var key = IdempotencyKey.New<int>( "welcome-user", 123456789 );
 var resp = await resend.EmailSendAsync(key, new EmailMessage()
@@ -388,14 +393,17 @@ func main() {
 }
 ```
 
-```rust Rust {23} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {26} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::{idempotent::IdempotentTrait, types::CreateEmailBaseOptions};
 use resend_rs::{Resend, Result};
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let emails = vec![
     CreateEmailBaseOptions::new(
@@ -454,10 +462,12 @@ public class Main {
 }
 ```
 
-```csharp .NET {5} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {7} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var key = IdempotencyKey.New<int>( "team-quota", 123456789 );
 

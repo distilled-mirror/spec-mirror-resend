@@ -280,159 +280,159 @@
 - [How to delete your Resend account](https://resend.com/docs/knowledge-base/how-can-i-delete-my-resend-account.md): How to request your Resend account and data to be deleted.
 - [Introduction](https://resend.com/docs/api-reference/introduction.md): Understand general concepts, response codes, and authentication strategies.
 - [Pagination](https://resend.com/docs/api-reference/pagination.md): Learn how pagination works in the Resend API.
-- [Usage Limits](https://resend.com/docs/api-reference/rate-limit.md): Learn about API rate limits, email sending quotas, and contact quotas.
+- [Usage limits](https://resend.com/docs/api-reference/rate-limit.md): Learn about API rate limits, email sending quotas, and contact quotas.
 - [Errors](https://resend.com/docs/api-reference/errors.md): Troubleshoot problems with this comprehensive breakdown of all error codes.
-- [Send Email](https://resend.com/docs/api-reference/emails/send-email.md): Start sending emails through the Resend Email API.
-- [Send Batch Emails](https://resend.com/docs/api-reference/emails/send-batch-emails.md): Trigger up to 100 batch emails at once.
-- [Retrieve Sent Email](https://resend.com/docs/api-reference/emails/retrieve-email.md): Retrieve a single sent email.
-- [List Sent Emails](https://resend.com/docs/api-reference/emails/list-emails.md): Retrieve a list of emails sent by your team.
-- [Update Email](https://resend.com/docs/api-reference/emails/update-email.md): Update a scheduled email.
-- [Cancel Email](https://resend.com/docs/api-reference/emails/cancel-email.md): Cancel a scheduled email.
-- [Share Email](https://resend.com/docs/api-reference/emails/share-email.md): Create a shareable link to view a sent or received email.
-- [Retrieve Attachment](https://resend.com/docs/api-reference/emails/retrieve-email-attachment.md): Retrieve a single attachment from a sent email.
-- [List Attachments](https://resend.com/docs/api-reference/emails/list-email-attachments.md): Retrieve a list of attachments from a sent email.
-- [Retrieve Metrics](https://resend.com/docs/api-reference/emails/get-metrics.md): Retrieve account-level email metrics.
-- [Retrieve Received Email](https://resend.com/docs/api-reference/emails/retrieve-received-email.md): Retrieve a single received email.
-- [List Received Emails](https://resend.com/docs/api-reference/emails/list-received-emails.md): Retrieve a list of received emails for the authenticated user.
-- [Retrieve Attachment](https://resend.com/docs/api-reference/emails/retrieve-received-email-attachment.md): Retrieve a single attachment from a received email.
-- [List Attachments](https://resend.com/docs/api-reference/emails/list-received-email-attachments.md): Retrieve a list of attachments from a received email.
-- [Create Template](https://resend.com/docs/api-reference/templates/create-template.md): Create a new template with optional variables.
-- [Retrieve Template](https://resend.com/docs/api-reference/templates/get-template.md): Retrieve a template by ID.
-- [List Templates](https://resend.com/docs/api-reference/templates/list-templates.md): List all templates.
-- [Update Template](https://resend.com/docs/api-reference/templates/update-template.md): Update a template.
-- [Delete Template](https://resend.com/docs/api-reference/templates/delete-template.md): Delete a template.
-- [Publish Template](https://resend.com/docs/api-reference/templates/publish-template.md): Publish a template.
-- [Duplicate Template](https://resend.com/docs/api-reference/templates/duplicate-template.md): Duplicate a template.
-- [Create Broadcast](https://resend.com/docs/api-reference/broadcasts/create-broadcast.md): Create a new broadcast to send to your contacts.
-- [Send Broadcast](https://resend.com/docs/api-reference/broadcasts/send-broadcast.md): Start sending broadcasts to your audience through the Resend API.
-- [Cancel Broadcast](https://resend.com/docs/api-reference/broadcasts/cancel-broadcast.md): Cancel a queued or scheduled broadcast.
-- [Duplicate Broadcast](https://resend.com/docs/api-reference/broadcasts/duplicate-broadcast.md): Duplicate a broadcast.
-- [Retrieve Broadcast](https://resend.com/docs/api-reference/broadcasts/get-broadcast.md): Retrieve a single broadcast.
-- [List Broadcasts](https://resend.com/docs/api-reference/broadcasts/list-broadcasts.md): Retrieve a list of broadcast.
-- [Update Broadcast](https://resend.com/docs/api-reference/broadcasts/update-broadcast.md): Update a broadcast to send to your contacts.
-- [Delete Broadcast](https://resend.com/docs/api-reference/broadcasts/delete-broadcast.md): Remove an existing broadcast.
-- [List Recipients](https://resend.com/docs/api-reference/broadcasts/list-broadcast-recipients.md): Retrieve the recipients of a broadcast for a given event type.
-- [List Clicked Links](https://resend.com/docs/api-reference/broadcasts/list-broadcast-clicked-links.md): Retrieve the links clicked in a broadcast.
-- [Create Automation](https://resend.com/docs/api-reference/automations/create-automation.md): Create a new automation to automate email sequences.
-- [Update Automation](https://resend.com/docs/api-reference/automations/update-automation.md): Update an existing automation.
-- [Retrieve Automation](https://resend.com/docs/api-reference/automations/get-automation.md): Retrieve a single automation.
-- [List Automations](https://resend.com/docs/api-reference/automations/list-automations.md): Retrieve a list of automations.
-- [Duplicate Automation](https://resend.com/docs/api-reference/automations/duplicate-automation.md): Duplicate an existing automation.
-- [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md): Stop an Automation and cancel its runs in progress or let them finish.
-- [Delete Automation](https://resend.com/docs/api-reference/automations/delete-automation.md): Remove an existing automation.
-- [List Automation Runs](https://resend.com/docs/api-reference/automations/list-automation-runs.md): Retrieve a list of automation runs.
-- [Retrieve Automation Run](https://resend.com/docs/api-reference/automations/get-automation-run.md): Retrieve a single automation run.
-- [Cancel Automation Run](https://resend.com/docs/api-reference/automations/cancel-automation-run.md): Cancel a single automation run.
-- [Retry Automation Run](https://resend.com/docs/api-reference/automations/retry-automation-run.md): Retry an automation run.
-- [Create Event](https://resend.com/docs/api-reference/events/create-event.md): Create a new event that can be used to trigger automations.
-- [Send Event](https://resend.com/docs/api-reference/events/send-event.md): Send a named event to trigger matching automations.
-- [Retrieve Event](https://resend.com/docs/api-reference/events/get-event.md): Retrieve a single event by ID or name.
-- [List Events](https://resend.com/docs/api-reference/events/list-events.md): Retrieve a list of events.
-- [Update Event](https://resend.com/docs/api-reference/events/update-event.md): Update an existing event schema.
-- [Delete Event](https://resend.com/docs/api-reference/events/delete-event.md): Remove an existing event.
-- [Create Contact](https://resend.com/docs/api-reference/contacts/create-contact.md): Create a contact.
-- [Retrieve Contact](https://resend.com/docs/api-reference/contacts/get-contact.md): Retrieve a single contact.
-- [List Contacts](https://resend.com/docs/api-reference/contacts/list-contacts.md): Show all contacts.
-- [Update Contact](https://resend.com/docs/api-reference/contacts/update-contact.md): Update an existing contact.
-- [Delete Contact](https://resend.com/docs/api-reference/contacts/delete-contact.md): Remove an existing contact.
-- [Add Contact to Segment](https://resend.com/docs/api-reference/contacts/add-contact-to-segment.md): Add an existing contact to a segment.
-- [List Contact Segments](https://resend.com/docs/api-reference/contacts/list-contact-segments.md): Retrieve a list of segments that a contact is part of.
-- [Delete Contact Segment](https://resend.com/docs/api-reference/contacts/delete-contact-segment.md): Remove an existing contact from a segment.
-- [Retrieve Contact Topics](https://resend.com/docs/api-reference/contacts/get-contact-topics.md): Retrieve a list of topics subscriptions for a contact.
-- [Update Contact Topics](https://resend.com/docs/api-reference/contacts/update-contact-topics.md): Update topic subscriptions for a contact.
-- [Create Contact Property](https://resend.com/docs/api-reference/contact-properties/create-contact-property.md): Create a custom property for your contacts.
-- [Retrieve Contact Property](https://resend.com/docs/api-reference/contact-properties/get-contact-property.md): Retrieve a contact property by its ID.
-- [List Contact Properties](https://resend.com/docs/api-reference/contact-properties/list-contact-properties.md): Retrieve a list of contact properties.
-- [Update Contact Property](https://resend.com/docs/api-reference/contact-properties/update-contact-property.md): Update an existing contact property.
-- [Delete Contact Property](https://resend.com/docs/api-reference/contact-properties/delete-contact-property.md): Remove an existing contact property.
-- [Create Contact Import](https://resend.com/docs/api-reference/contacts/create-contact-import.md): Create a contact import.
-- [Retrieve Contact Import](https://resend.com/docs/api-reference/contacts/get-contact-import.md): Retrieve a single contact import.
-- [List Contact Imports](https://resend.com/docs/api-reference/contacts/list-contact-imports.md): Retrieve a list of contact imports.
-- [Create Segment](https://resend.com/docs/api-reference/segments/create-segment.md): Create a new segment for contacts to be added to.
-- [Retrieve Segment](https://resend.com/docs/api-reference/segments/get-segment.md): Retrieve a single segment.
-- [List Segments](https://resend.com/docs/api-reference/segments/list-segments.md): Retrieve a list of segments.
-- [Update Segment](https://resend.com/docs/api-reference/segments/update-segment.md): Update an existing segment.
-- [Delete Segment](https://resend.com/docs/api-reference/segments/delete-segment.md): Remove an existing segment.
-- [List Segment Contacts](https://resend.com/docs/api-reference/segments/list-segment-contacts.md): Retrieve a list of contacts in a segment.
-- [Retrieve Metrics](https://resend.com/docs/api-reference/segments/get-segment-metrics.md): Retrieve segment metrics.
-- [Create Topic](https://resend.com/docs/api-reference/topics/create-topic.md): Create and email topics to segment your audience.
-- [Retrieve Topic](https://resend.com/docs/api-reference/topics/get-topic.md): Retrieve a topic by its ID.
-- [List Topics](https://resend.com/docs/api-reference/topics/list-topics.md): Retrieve a list of topics for the authenticated user.
-- [Update Topic](https://resend.com/docs/api-reference/topics/update-topic.md): Update an existing topic.
-- [Delete Topic](https://resend.com/docs/api-reference/topics/delete-topic.md): Remove an existing topic.
-- [Add Suppression](https://resend.com/docs/api-reference/suppressions/add-suppression.md): Add an email address to the suppression list.
-- [Retrieve Suppression](https://resend.com/docs/api-reference/suppressions/get-suppression.md): Retrieve a single suppression by ID or email.
-- [List Suppressions](https://resend.com/docs/api-reference/suppressions/list-suppressions.md): Show all suppressions.
-- [Remove Suppression](https://resend.com/docs/api-reference/suppressions/remove-suppression.md): Remove a single suppression by ID or email.
-- [Add Batch Suppressions](https://resend.com/docs/api-reference/suppressions/add-batch-suppressions.md): Add up to 100 email addresses to the suppression list at once.
-- [Remove Batch Suppressions](https://resend.com/docs/api-reference/suppressions/remove-batch-suppressions.md): Remove up to 100 suppressions from the suppression list at once.
-- [Create Inbox](https://resend.com/docs/api-reference/inboxes/create-inbox.md): Create an inbox to send, receive and organize email.
-- [Retrieve Inbox](https://resend.com/docs/api-reference/inboxes/get-inbox.md): Retrieve a single inbox by its ID or email address.
-- [List Inboxes](https://resend.com/docs/api-reference/inboxes/list-inboxes.md): Retrieve a list of inboxes for the team.
-- [Update Inbox](https://resend.com/docs/api-reference/inboxes/update-inbox.md): Update the internal inbox name or the name recipients see when sending.
-- [Delete Inbox](https://resend.com/docs/api-reference/inboxes/delete-inbox.md): Remove an existing inbox.
-- [List Threads](https://resend.com/docs/api-reference/inboxes/list-threads.md): Retrieve the threads in an inbox, filtered by folder, label, and read status.
-- [Search Threads](https://resend.com/docs/api-reference/inboxes/search-threads.md): Find threads in an inbox by text, people, attachments, and dates.
-- [Retrieve Thread](https://resend.com/docs/api-reference/inboxes/get-thread.md): Retrieve a thread summary.
-- [Update Thread](https://resend.com/docs/api-reference/inboxes/update-thread.md): Mark a thread read or unread, or move it to another folder.
-- [Delete Thread](https://resend.com/docs/api-reference/inboxes/delete-thread.md): Move a thread to the trash folder.
-- [List Thread Emails](https://resend.com/docs/api-reference/inboxes/list-thread-emails.md): Retrieve the messages in a thread.
-- [Retrieve Thread Email](https://resend.com/docs/api-reference/inboxes/get-thread-email.md): Retrieve a single message from a thread.
-- [Reply to Thread Email](https://resend.com/docs/api-reference/inboxes/reply-thread-email.md): Send a reply to a message in an inbox thread.
-- [Forward Thread Email](https://resend.com/docs/api-reference/inboxes/forward-thread-email.md): Forward a message in an inbox thread to new recipients.
-- [Add Thread Labels](https://resend.com/docs/api-reference/inboxes/add-thread-labels.md): Apply one or more labels to a thread.
-- [Set Thread Labels](https://resend.com/docs/api-reference/inboxes/set-thread-labels.md): Replace every label on a thread.
-- [Remove Thread Label](https://resend.com/docs/api-reference/inboxes/remove-thread-label.md): Take one label off a thread.
-- [Create Label](https://resend.com/docs/api-reference/inboxes/create-label.md): Create a label on an inbox.
-- [List Labels](https://resend.com/docs/api-reference/inboxes/list-labels.md): Retrieve the labels on an inbox.
-- [Update Label](https://resend.com/docs/api-reference/inboxes/update-label.md): Rename or recolor an existing label.
-- [Delete Label](https://resend.com/docs/api-reference/inboxes/delete-label.md): Remove an existing label from an inbox.
-- [Create Draft](https://resend.com/docs/api-reference/inboxes/create-draft.md): Create a draft in an inbox, either to start a new thread or reply to an existing thread.
-- [List Drafts](https://resend.com/docs/api-reference/inboxes/list-drafts.md): Retrieve the unsent drafts in an inbox.
-- [Retrieve Draft](https://resend.com/docs/api-reference/inboxes/get-draft.md): Retrieve a single draft by its ID.
-- [Update Draft](https://resend.com/docs/api-reference/inboxes/update-draft.md): Update an unsent draft.
-- [Delete Draft](https://resend.com/docs/api-reference/inboxes/delete-draft.md): Discard an unsent draft.
-- [Send Draft](https://resend.com/docs/api-reference/inboxes/send-draft.md): Send an existing draft from the inbox address.
-- [Retrieve Agent Settings](https://resend.com/docs/api-reference/inboxes/get-agent.md): Retrieve the agent settings for an inbox.
-- [Update Agent Settings](https://resend.com/docs/api-reference/inboxes/update-agent.md): Update the agent settings for an inbox.
-- [Create Domain](https://resend.com/docs/api-reference/domains/create-domain.md): Create a domain through the Resend Email API.
-- [Claim Domain](https://resend.com/docs/api-reference/domains/claim-domain.md): Claim a domain that is already verified by another team.
-- [Retrieve Domain Claim](https://resend.com/docs/api-reference/domains/get-domain-claim.md): Retrieve the latest claim for a domain.
-- [Verify Domain Claim](https://resend.com/docs/api-reference/domains/verify-domain-claim.md): Trigger DNS verification for a domain claim.
-- [Verify Domain](https://resend.com/docs/api-reference/domains/verify-domain.md): Verify an existing domain.
-- [Retrieve Domain](https://resend.com/docs/api-reference/domains/get-domain.md): Retrieve a single domain for the authenticated user.
-- [List Domains](https://resend.com/docs/api-reference/domains/list-domains.md): Retrieve a list of domains for the authenticated user.
-- [Update Domain](https://resend.com/docs/api-reference/domains/update-domain.md): Update an existing domain.
-- [Delete Domain](https://resend.com/docs/api-reference/domains/delete-domain.md): Remove an existing domain.
+- [Send email](https://resend.com/docs/api-reference/emails/send-email.md): Start sending emails through the Resend Email API.
+- [Send batch emails](https://resend.com/docs/api-reference/emails/send-batch-emails.md): Trigger up to 100 batch emails at once.
+- [Retrieve sent email](https://resend.com/docs/api-reference/emails/retrieve-email.md): Retrieve a single sent email.
+- [List sent emails](https://resend.com/docs/api-reference/emails/list-emails.md): Retrieve a list of emails sent by your team.
+- [Update email](https://resend.com/docs/api-reference/emails/update-email.md): Update a scheduled email.
+- [Cancel email](https://resend.com/docs/api-reference/emails/cancel-email.md): Cancel a scheduled email.
+- [Share email](https://resend.com/docs/api-reference/emails/share-email.md): Create a shareable link to view a sent or received email.
+- [Retrieve attachment](https://resend.com/docs/api-reference/emails/retrieve-email-attachment.md): Retrieve a single attachment from a sent email.
+- [List attachments](https://resend.com/docs/api-reference/emails/list-email-attachments.md): Retrieve a list of attachments from a sent email.
+- [Retrieve metrics](https://resend.com/docs/api-reference/emails/get-metrics.md): Retrieve account-level email metrics.
+- [Retrieve received email](https://resend.com/docs/api-reference/emails/retrieve-received-email.md): Retrieve a single received email.
+- [List received emails](https://resend.com/docs/api-reference/emails/list-received-emails.md): Retrieve a list of received emails for the authenticated user.
+- [Retrieve attachment](https://resend.com/docs/api-reference/emails/retrieve-received-email-attachment.md): Retrieve a single attachment from a received email.
+- [List attachments](https://resend.com/docs/api-reference/emails/list-received-email-attachments.md): Retrieve a list of attachments from a received email.
+- [Create template](https://resend.com/docs/api-reference/templates/create-template.md): Create a new template with optional variables.
+- [Retrieve template](https://resend.com/docs/api-reference/templates/get-template.md): Retrieve a template by ID.
+- [List templates](https://resend.com/docs/api-reference/templates/list-templates.md): List all templates.
+- [Update template](https://resend.com/docs/api-reference/templates/update-template.md): Update a template.
+- [Delete template](https://resend.com/docs/api-reference/templates/delete-template.md): Delete a template.
+- [Publish template](https://resend.com/docs/api-reference/templates/publish-template.md): Publish a template.
+- [Duplicate template](https://resend.com/docs/api-reference/templates/duplicate-template.md): Duplicate a template.
+- [Create broadcast](https://resend.com/docs/api-reference/broadcasts/create-broadcast.md): Create a new broadcast to send to your contacts.
+- [Send broadcast](https://resend.com/docs/api-reference/broadcasts/send-broadcast.md): Start sending broadcasts to your audience through the Resend API.
+- [Cancel broadcast](https://resend.com/docs/api-reference/broadcasts/cancel-broadcast.md): Cancel a queued or scheduled broadcast.
+- [Duplicate broadcast](https://resend.com/docs/api-reference/broadcasts/duplicate-broadcast.md): Duplicate a broadcast.
+- [Retrieve broadcast](https://resend.com/docs/api-reference/broadcasts/get-broadcast.md): Retrieve a single broadcast.
+- [List broadcasts](https://resend.com/docs/api-reference/broadcasts/list-broadcasts.md): Retrieve a list of broadcast.
+- [Update broadcast](https://resend.com/docs/api-reference/broadcasts/update-broadcast.md): Update a broadcast to send to your contacts.
+- [Delete broadcast](https://resend.com/docs/api-reference/broadcasts/delete-broadcast.md): Remove an existing broadcast.
+- [List recipients](https://resend.com/docs/api-reference/broadcasts/list-broadcast-recipients.md): Retrieve the recipients of a broadcast for a given event type.
+- [List clicked links](https://resend.com/docs/api-reference/broadcasts/list-broadcast-clicked-links.md): Retrieve the links clicked in a broadcast.
+- [Create automation](https://resend.com/docs/api-reference/automations/create-automation.md): Create a new automation to automate email sequences.
+- [Update automation](https://resend.com/docs/api-reference/automations/update-automation.md): Update an existing automation.
+- [Retrieve automation](https://resend.com/docs/api-reference/automations/get-automation.md): Retrieve a single automation.
+- [List automations](https://resend.com/docs/api-reference/automations/list-automations.md): Retrieve a list of automations.
+- [Duplicate automation](https://resend.com/docs/api-reference/automations/duplicate-automation.md): Duplicate an existing automation.
+- [Stop automation](https://resend.com/docs/api-reference/automations/stop-automation.md): Stop an Automation and cancel its runs in progress or let them finish.
+- [Delete automation](https://resend.com/docs/api-reference/automations/delete-automation.md): Remove an existing automation.
+- [List automation runs](https://resend.com/docs/api-reference/automations/list-automation-runs.md): Retrieve a list of automation runs.
+- [Retrieve automation run](https://resend.com/docs/api-reference/automations/get-automation-run.md): Retrieve a single automation run.
+- [Cancel automation run](https://resend.com/docs/api-reference/automations/cancel-automation-run.md): Cancel a single automation run.
+- [Retry automation run](https://resend.com/docs/api-reference/automations/retry-automation-run.md): Retry an automation run.
+- [Create event](https://resend.com/docs/api-reference/events/create-event.md): Create a new event that can be used to trigger automations.
+- [Send event](https://resend.com/docs/api-reference/events/send-event.md): Send a named event to trigger matching automations.
+- [Retrieve event](https://resend.com/docs/api-reference/events/get-event.md): Retrieve a single event by ID or name.
+- [List events](https://resend.com/docs/api-reference/events/list-events.md): Retrieve a list of events.
+- [Update event](https://resend.com/docs/api-reference/events/update-event.md): Update an existing event schema.
+- [Delete event](https://resend.com/docs/api-reference/events/delete-event.md): Remove an existing event.
+- [Create contact](https://resend.com/docs/api-reference/contacts/create-contact.md): Create a contact.
+- [Retrieve contact](https://resend.com/docs/api-reference/contacts/get-contact.md): Retrieve a single contact.
+- [List contacts](https://resend.com/docs/api-reference/contacts/list-contacts.md): Show all contacts.
+- [Update contact](https://resend.com/docs/api-reference/contacts/update-contact.md): Update an existing contact.
+- [Delete contact](https://resend.com/docs/api-reference/contacts/delete-contact.md): Remove an existing contact.
+- [Add contact to segment](https://resend.com/docs/api-reference/contacts/add-contact-to-segment.md): Add an existing contact to a segment.
+- [List contact segments](https://resend.com/docs/api-reference/contacts/list-contact-segments.md): Retrieve a list of segments that a contact is part of.
+- [Delete contact segment](https://resend.com/docs/api-reference/contacts/delete-contact-segment.md): Remove an existing contact from a segment.
+- [Retrieve contact topics](https://resend.com/docs/api-reference/contacts/get-contact-topics.md): Retrieve a list of topics subscriptions for a contact.
+- [Update contact topics](https://resend.com/docs/api-reference/contacts/update-contact-topics.md): Update topic subscriptions for a contact.
+- [Create contact property](https://resend.com/docs/api-reference/contact-properties/create-contact-property.md): Create a custom property for your contacts.
+- [Retrieve contact property](https://resend.com/docs/api-reference/contact-properties/get-contact-property.md): Retrieve a contact property by its ID.
+- [List contact properties](https://resend.com/docs/api-reference/contact-properties/list-contact-properties.md): Retrieve a list of contact properties.
+- [Update contact property](https://resend.com/docs/api-reference/contact-properties/update-contact-property.md): Update an existing contact property.
+- [Delete contact property](https://resend.com/docs/api-reference/contact-properties/delete-contact-property.md): Remove an existing contact property.
+- [Create contact import](https://resend.com/docs/api-reference/contacts/create-contact-import.md): Create a contact import.
+- [Retrieve contact import](https://resend.com/docs/api-reference/contacts/get-contact-import.md): Retrieve a single contact import.
+- [List contact imports](https://resend.com/docs/api-reference/contacts/list-contact-imports.md): Retrieve a list of contact imports.
+- [Create segment](https://resend.com/docs/api-reference/segments/create-segment.md): Create a new segment for contacts to be added to.
+- [Retrieve segment](https://resend.com/docs/api-reference/segments/get-segment.md): Retrieve a single segment.
+- [List segments](https://resend.com/docs/api-reference/segments/list-segments.md): Retrieve a list of segments.
+- [Update segment](https://resend.com/docs/api-reference/segments/update-segment.md): Update an existing segment.
+- [Delete segment](https://resend.com/docs/api-reference/segments/delete-segment.md): Remove an existing segment.
+- [List segment contacts](https://resend.com/docs/api-reference/segments/list-segment-contacts.md): Retrieve a list of contacts in a segment.
+- [Retrieve metrics](https://resend.com/docs/api-reference/segments/get-segment-metrics.md): Retrieve segment metrics.
+- [Create topic](https://resend.com/docs/api-reference/topics/create-topic.md): Create and email topics to segment your audience.
+- [Retrieve topic](https://resend.com/docs/api-reference/topics/get-topic.md): Retrieve a topic by its ID.
+- [List topics](https://resend.com/docs/api-reference/topics/list-topics.md): Retrieve a list of topics for the authenticated user.
+- [Update topic](https://resend.com/docs/api-reference/topics/update-topic.md): Update an existing topic.
+- [Delete topic](https://resend.com/docs/api-reference/topics/delete-topic.md): Remove an existing topic.
+- [Add suppression](https://resend.com/docs/api-reference/suppressions/add-suppression.md): Add an email address to the suppression list.
+- [Retrieve suppression](https://resend.com/docs/api-reference/suppressions/get-suppression.md): Retrieve a single suppression by ID or email.
+- [List suppressions](https://resend.com/docs/api-reference/suppressions/list-suppressions.md): Show all suppressions.
+- [Remove suppression](https://resend.com/docs/api-reference/suppressions/remove-suppression.md): Remove a single suppression by ID or email.
+- [Add batch suppressions](https://resend.com/docs/api-reference/suppressions/add-batch-suppressions.md): Add up to 100 email addresses to the suppression list at once.
+- [Remove batch suppressions](https://resend.com/docs/api-reference/suppressions/remove-batch-suppressions.md): Remove up to 100 suppressions from the suppression list at once.
+- [Create inbox](https://resend.com/docs/api-reference/inboxes/create-inbox.md): Create an inbox to send, receive and organize email.
+- [Retrieve inbox](https://resend.com/docs/api-reference/inboxes/get-inbox.md): Retrieve a single inbox by its ID or email address.
+- [List inboxes](https://resend.com/docs/api-reference/inboxes/list-inboxes.md): Retrieve a list of inboxes for the team.
+- [Update inbox](https://resend.com/docs/api-reference/inboxes/update-inbox.md): Update the internal inbox name or the name recipients see when sending.
+- [Delete inbox](https://resend.com/docs/api-reference/inboxes/delete-inbox.md): Remove an existing inbox.
+- [List threads](https://resend.com/docs/api-reference/inboxes/list-threads.md): Retrieve the threads in an inbox, filtered by folder, label, and read status.
+- [Search threads](https://resend.com/docs/api-reference/inboxes/search-threads.md): Find threads in an inbox by text, people, attachments, and dates.
+- [Retrieve thread](https://resend.com/docs/api-reference/inboxes/get-thread.md): Retrieve a thread summary.
+- [Update thread](https://resend.com/docs/api-reference/inboxes/update-thread.md): Mark a thread read or unread, or move it to another folder.
+- [Delete thread](https://resend.com/docs/api-reference/inboxes/delete-thread.md): Move a thread to the trash folder.
+- [List thread emails](https://resend.com/docs/api-reference/inboxes/list-thread-emails.md): Retrieve the messages in a thread.
+- [Retrieve thread email](https://resend.com/docs/api-reference/inboxes/get-thread-email.md): Retrieve a single message from a thread.
+- [Reply to thread email](https://resend.com/docs/api-reference/inboxes/reply-thread-email.md): Send a reply to a message in an inbox thread.
+- [Forward thread email](https://resend.com/docs/api-reference/inboxes/forward-thread-email.md): Forward a message in an inbox thread to new recipients.
+- [Add thread labels](https://resend.com/docs/api-reference/inboxes/add-thread-labels.md): Apply one or more labels to a thread.
+- [Set thread labels](https://resend.com/docs/api-reference/inboxes/set-thread-labels.md): Replace every label on a thread.
+- [Remove thread label](https://resend.com/docs/api-reference/inboxes/remove-thread-label.md): Take one label off a thread.
+- [Create label](https://resend.com/docs/api-reference/inboxes/create-label.md): Create a label on an inbox.
+- [List labels](https://resend.com/docs/api-reference/inboxes/list-labels.md): Retrieve the labels on an inbox.
+- [Update label](https://resend.com/docs/api-reference/inboxes/update-label.md): Rename or recolor an existing label.
+- [Delete label](https://resend.com/docs/api-reference/inboxes/delete-label.md): Remove an existing label from an inbox.
+- [Create draft](https://resend.com/docs/api-reference/inboxes/create-draft.md): Create a draft in an inbox, either to start a new thread or reply to an existing thread.
+- [List drafts](https://resend.com/docs/api-reference/inboxes/list-drafts.md): Retrieve the unsent drafts in an inbox.
+- [Retrieve draft](https://resend.com/docs/api-reference/inboxes/get-draft.md): Retrieve a single draft by its ID.
+- [Update draft](https://resend.com/docs/api-reference/inboxes/update-draft.md): Update an unsent draft.
+- [Delete draft](https://resend.com/docs/api-reference/inboxes/delete-draft.md): Discard an unsent draft.
+- [Send draft](https://resend.com/docs/api-reference/inboxes/send-draft.md): Send an existing draft from the inbox address.
+- [Retrieve agent settings](https://resend.com/docs/api-reference/inboxes/get-agent.md): Retrieve the agent settings for an inbox.
+- [Update agent settings](https://resend.com/docs/api-reference/inboxes/update-agent.md): Update the agent settings for an inbox.
+- [Create domain](https://resend.com/docs/api-reference/domains/create-domain.md): Create a domain through the Resend Email API.
+- [Claim domain](https://resend.com/docs/api-reference/domains/claim-domain.md): Claim a domain that is already verified by another team.
+- [Retrieve domain claim](https://resend.com/docs/api-reference/domains/get-domain-claim.md): Retrieve the latest claim for a domain.
+- [Verify domain claim](https://resend.com/docs/api-reference/domains/verify-domain-claim.md): Trigger DNS verification for a domain claim.
+- [Verify domain](https://resend.com/docs/api-reference/domains/verify-domain.md): Verify an existing domain.
+- [Retrieve domain](https://resend.com/docs/api-reference/domains/get-domain.md): Retrieve a single domain for the authenticated user.
+- [List domains](https://resend.com/docs/api-reference/domains/list-domains.md): Retrieve a list of domains for the authenticated user.
+- [Update domain](https://resend.com/docs/api-reference/domains/update-domain.md): Update an existing domain.
+- [Delete domain](https://resend.com/docs/api-reference/domains/delete-domain.md): Remove an existing domain.
 - [Enable Forge](https://resend.com/docs/api-reference/domains/enable-forge.md): Put a domain's sending and receiving on Resend Forge.
-- [Retrieve Domain Connect Link](https://resend.com/docs/api-reference/domains/get-domain-connect-link.md): Retrieve one-click DNS setup links for a domain.
-- [Create Webhook](https://resend.com/docs/api-reference/webhooks/create-webhook.md): Create a webhook to receive real-time notifications about email events.
-- [Retrieve Webhook](https://resend.com/docs/api-reference/webhooks/get-webhook.md): Retrieve a single webhook for the authenticated user.
-- [List Webhooks](https://resend.com/docs/api-reference/webhooks/list-webhooks.md): Retrieve a list of webhooks for the authenticated user.
-- [Update Webhook](https://resend.com/docs/api-reference/webhooks/update-webhook.md): Update an existing webhook configuration.
-- [Delete Webhook](https://resend.com/docs/api-reference/webhooks/delete-webhook.md): Remove an existing webhook.
-- [Rotate Signing Secret](https://resend.com/docs/api-reference/webhooks/rotate-signing-secret.md): Generate a new signing secret for a webhook.
-- [List Events](https://resend.com/docs/api-reference/webhooks/list-events.md): Retrieve a list of events delivered to a webhook.
-- [Retrieve Event](https://resend.com/docs/api-reference/webhooks/get-event.md): Retrieve the details of a single event delivered to a webhook.
-- [Replay Event](https://resend.com/docs/api-reference/webhooks/replay-event.md): Queue an additional delivery attempt for a webhook event.
-- [List Attempts](https://resend.com/docs/api-reference/webhooks/list-event-attempts.md): Retrieve the delivery attempts for a single webhook event.
+- [Retrieve Domain Connect link](https://resend.com/docs/api-reference/domains/get-domain-connect-link.md): Retrieve one-click DNS setup links for a domain.
+- [Create webhook](https://resend.com/docs/api-reference/webhooks/create-webhook.md): Create a webhook to receive real-time notifications about email events.
+- [Retrieve webhook](https://resend.com/docs/api-reference/webhooks/get-webhook.md): Retrieve a single webhook for the authenticated user.
+- [List webhooks](https://resend.com/docs/api-reference/webhooks/list-webhooks.md): Retrieve a list of webhooks for the authenticated user.
+- [Update webhook](https://resend.com/docs/api-reference/webhooks/update-webhook.md): Update an existing webhook configuration.
+- [Delete webhook](https://resend.com/docs/api-reference/webhooks/delete-webhook.md): Remove an existing webhook.
+- [Rotate signing secret](https://resend.com/docs/api-reference/webhooks/rotate-signing-secret.md): Generate a new signing secret for a webhook.
+- [List events](https://resend.com/docs/api-reference/webhooks/list-events.md): Retrieve a list of events delivered to a webhook.
+- [Retrieve event](https://resend.com/docs/api-reference/webhooks/get-event.md): Retrieve the details of a single event delivered to a webhook.
+- [Replay event](https://resend.com/docs/api-reference/webhooks/replay-event.md): Queue an additional delivery attempt for a webhook event.
+- [List attempts](https://resend.com/docs/api-reference/webhooks/list-event-attempts.md): Retrieve the delivery attempts for a single webhook event.
 - [Create API key](https://resend.com/docs/api-reference/api-keys/create-api-key.md): Add a new API key to authenticate communications with Resend.
 - [List API keys](https://resend.com/docs/api-reference/api-keys/list-api-keys.md): Retrieve a list of API keys for the authenticated user.
 - [Update API key](https://resend.com/docs/api-reference/api-keys/update-api-key.md): Update the name of an existing API key.
 - [Delete API key](https://resend.com/docs/api-reference/api-keys/delete-api-key.md): Remove an existing API key.
-- [Retrieve Log](https://resend.com/docs/api-reference/logs/retrieve-log.md): Retrieve a single API request log.
-- [List Logs](https://resend.com/docs/api-reference/logs/list-logs.md): Retrieve a list of API request logs.
+- [Retrieve log](https://resend.com/docs/api-reference/logs/retrieve-log.md): Retrieve a single API request log.
+- [List logs](https://resend.com/docs/api-reference/logs/list-logs.md): Retrieve a list of API request logs.
 - [List security checks](https://resend.com/docs/api-reference/security-checks/list-security-checks.md): Retrieve your team's security checks, with each check's status and number of findings.
 - [Retrieve security check](https://resend.com/docs/api-reference/security-checks/retrieve-security-check.md): Retrieve one security check, with its status and number of findings.
 - [List security check findings](https://resend.com/docs/api-reference/security-checks/list-security-check-findings.md): Retrieve the API keys, apps, or client versions that a security check flags.
 - [Run security checks](https://resend.com/docs/api-reference/security-checks/run-security-checks.md): Run your team's security checks again.
-- [Submit Feedback](https://resend.com/docs/api-reference/feedback/submit-feedback.md): Send feedback about Resend to the Resend team.
-- [Register Client](https://resend.com/docs/api-reference/oauth/register.md): Dynamically register an OAuth client for the authorization code + PKCE flow (RFC 7591).
+- [Submit feedback](https://resend.com/docs/api-reference/feedback/submit-feedback.md): Send feedback about Resend to the Resend team.
+- [Register client](https://resend.com/docs/api-reference/oauth/register.md): Dynamically register an OAuth client for the authorization code + PKCE flow (RFC 7591).
 - [Authorize](https://resend.com/docs/api-reference/oauth/authorize.md): Start the OAuth authorization code + PKCE flow.
 - [Token](https://resend.com/docs/api-reference/oauth/token.md): Exchange an authorization code for tokens, or refresh an access token.
-- [Revoke Token](https://resend.com/docs/api-reference/oauth/revoke.md): Disconnect a client by revoking its refresh token.
-- [List Grants](https://resend.com/docs/api-reference/oauth/list-grants.md): Retrieve a list of OAuth grants for the authenticated team.
-- [Revoke Grant](https://resend.com/docs/api-reference/oauth/revoke-grant.md): Revoke an OAuth grant for the authenticated team.
+- [Revoke token](https://resend.com/docs/api-reference/oauth/revoke.md): Disconnect a client by revoking its refresh token.
+- [List grants](https://resend.com/docs/api-reference/oauth/list-grants.md): Retrieve a list of OAuth grants for the authenticated team.
+- [Revoke grant](https://resend.com/docs/api-reference/oauth/revoke-grant.md): Revoke an OAuth grant for the authenticated team.
 - [Resend API vs SDK](https://resend.com/docs/api-vs-sdk.md): For most use cases, the Resend SDK offers a better developer experience.
 - [403 Error Using Verified Domain](https://resend.com/docs/knowledge-base/403-error-domain-mismatch.md): Learn how to resolve a 403 error caused by using a domain in your API request that doesn't match your verified domain.
 - [Domain Already Registered by Another Account](https://resend.com/docs/knowledge-base/domain-already-registered.md): Resolve the 403 domain already registered error by verifying domain ownership or starting a self-serve claim.

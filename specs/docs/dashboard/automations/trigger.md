@@ -134,7 +134,7 @@ When your application sends an event to Resend, every active Automation with a m
 > }
 > ```
 >
-> ```rust Rust {12-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {15-20} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   types::{AutomationStatus, CreateAutomationOptions, Step, TriggerStepConfig},
 >   Resend, Result,
@@ -142,8 +142,11 @@ When your application sends an event to Resend, every active Automation with a m
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Welcome series".to_owned(),
@@ -188,11 +191,13 @@ When your application sends an event to Resend, every active Automation with a m
 > }
 > ```
 >
-> ```csharp .NET {6,13} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```csharp .NET {8,15} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 > using System.Text.Json;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var startConfig = JsonSerializer.SerializeToElement( new { event_name = "user.created" } );
 >
@@ -309,7 +314,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 > }
 > ```
 >
-> ```rust Rust {16-18} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {19-21} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   json,
 >   types::{ContactIdOrEmail, SendEventOptions},
@@ -318,8 +323,11 @@ When sending an event to trigger an Automation, you must identify the contact us
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let _event = resend
 >     .events
@@ -357,11 +365,13 @@ When sending an event to trigger an Automation, you must identify the contact us
 > }
 > ```
 >
-> ```csharp .NET {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```csharp .NET {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 > using System.Text.Json;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var payload = JsonSerializer.SerializeToElement( new { plan = "pro" } );
 >
@@ -467,7 +477,7 @@ When sending an event to trigger an Automation, you must identify the contact us
 > }
 > ```
 >
-> ```rust Rust {16} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {19} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   json,
 >   types::{ContactIdOrEmail, SendEventOptions},
@@ -476,8 +486,11 @@ When sending an event to trigger an Automation, you must identify the contact us
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let _event = resend
 >     .events
@@ -513,11 +526,13 @@ When sending an event to trigger an Automation, you must identify the contact us
 > }
 > ```
 >
-> ```csharp .NET {11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```csharp .NET {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 > using System.Text.Json;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var payload = JsonSerializer.SerializeToElement( new { plan = "pro" } );
 >
@@ -639,7 +654,7 @@ func main() {
 }
 ```
 
-```rust Rust {19-23} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {22-26} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::{
   json,
   types::{ContactIdOrEmail, SendEventOptions},
@@ -648,8 +663,11 @@ use resend_rs::{
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let _event = resend
     .events
@@ -693,11 +711,13 @@ public class Main {
 }
 ```
 
-```csharp .NET {6-11} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {8-13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 using System.Text.Json;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var payload = JsonSerializer.SerializeToElement( new
 {
@@ -795,7 +815,7 @@ To let each contact through once, or once per window, no matter how many events 
 
 The name of the event that triggers the automation.
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "start",
   "type": "trigger",

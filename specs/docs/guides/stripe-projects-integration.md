@@ -232,8 +232,10 @@ use resend_rs::{Resend, Result};
 #[tokio::main]
 async fn main() -> Result<()> {
     let api_key = std::env::var("RESEND_API_KEY")
-        .expect("RESEND_API_KEY not set");
-    let resend = Resend::new(&api_key);
+        .ok()
+        .filter(|key| !key.trim().is_empty())
+        .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+    let resend = Resend::new(api_key.trim());
 
     let email = CreateEmailBaseOptions::new(
         "onboarding@resend.dev",
@@ -279,7 +281,9 @@ public class Main {
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( Environment.GetEnvironmentVariable( "RESEND_API_KEY" )! );
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 try
 {

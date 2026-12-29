@@ -156,8 +156,11 @@ In the **Send Email** cases, other step types, such as **Delay**, **Condition**,
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let _runs = resend
 >     .automations
@@ -190,7 +193,9 @@ In the **Send Email** cases, other step types, such as **Delay**, **Condition**,
 > ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var resp = await resend.AutomationRunListAsync( new Guid( "c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd" ) );
 > Console.WriteLine( "Count={0}", resp.Content.Data.Count );
@@ -308,8 +313,11 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let _runs = resend
 >     .automations
@@ -347,7 +355,9 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 > ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var resp = await resend.AutomationRunListAsync(
 >     new Guid( "c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd" ),
@@ -438,8 +448,11 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let _run = resend
 >     .automations
@@ -472,7 +485,9 @@ View the [List Automation Runs API reference](https://resend.com/docs/api-refere
 > ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var resp = await resend.AutomationRunRetrieveAsync(
 >     new Guid( "c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd" ),
@@ -618,8 +633,11 @@ View the [Retrieve Automation Run API reference](https://resend.com/docs/api-ref
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let _run = resend
 >     .automations
@@ -652,7 +670,9 @@ View the [Retrieve Automation Run API reference](https://resend.com/docs/api-ref
 > ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var resp = await resend.AutomationRunRetrieveAsync(
 >     new Guid( "c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd" ),
@@ -811,8 +831,11 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let _automation = resend
 >     .automations
@@ -836,7 +859,9 @@ Retry a `quota_exceeded` run, or a run that failed with an `internal_error` in t
 > ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var resp = await resend.AutomationStopAsync( new Guid( "c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd" ) );
 > Console.WriteLine( "Status={0}", resp.Content.Status );

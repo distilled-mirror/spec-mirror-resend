@@ -140,7 +140,9 @@ func main() {
 ```csharp .NET theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( Environment.GetEnvironmentVariable( "RESEND_API_KEY" )! ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var resp = await resend.SecurityCheckRetrieveAsync( "api_keys.recently_used" );
 Console.WriteLine( "Status={0}", resp.Content.Status );

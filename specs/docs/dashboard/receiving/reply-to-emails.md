@@ -162,14 +162,17 @@ func main() {
 }
 ```
 
-```rust Rust {18} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {21} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::events::EmailEvent;
 use resend_rs::types::CreateEmailBaseOptions;
 use resend_rs::{Resend, Result};
 
 async fn reply(event: EmailEvent) -> Result<()> {
-    // Reads RESEND_API_KEY from the environment
-    let resend = Resend::default();
+    let api_key = std::env::var("RESEND_API_KEY")
+        .ok()
+        .filter(|key| !key.trim().is_empty())
+        .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+    let resend = Resend::new(api_key.trim());
 
     let message_id = &event.data.message_id;
     let subject = format!("Re: {}", event.data.subject);
@@ -218,11 +221,13 @@ public class Main {
 }
 ```
 
-```csharp .NET {18} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {20} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 using System.Collections.Generic;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 async Task ReplyAsync(ReceivedEmail eventData)
 {
@@ -507,10 +512,12 @@ public class Main {
 }
 ```
 
-```csharp .NET {18-19} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {20-21} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create( "re_xxxxxxxxx" ); // Or from DI
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 async Task ReplyAsync(ReceivedEmail eventData)
 {

@@ -196,7 +196,7 @@ Common use cases:
 > }
 > ```
 >
-> ```rust Rust {23-33} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```rust Rust {26-36} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > use resend_rs::{
 >   json,
 >   types::{
@@ -207,8 +207,11 @@ Common use cases:
 >
 > #[tokio::main]
 > async fn main() -> Result<()> {
->   // Reads RESEND_API_KEY from the environment
->   let resend = Resend::default();
+>   let api_key = std::env::var("RESEND_API_KEY")
+>     .ok()
+>     .filter(|key| !key.trim().is_empty())
+>     .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+>   let resend = Resend::new(api_key.trim());
 >
 >   let opts = CreateAutomationOptions {
 >     name: "Enrich contact on signup".to_owned(),
@@ -283,11 +286,13 @@ Common use cases:
 > }
 > ```
 >
-> ```csharp .NET {7-16,24} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```csharp .NET {9-18,26} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > using Resend;
 > using System.Text.Json;
 >
-> IResend resend = ResendClient.Create( "re_xxxxxxxxx" );
+> var apiKey = Environment.GetEnvironmentVariable(
+>     "RESEND_API_KEY" );
+> IResend resend = ResendClient.Create( apiKey );
 >
 > var startConfig = JsonSerializer.SerializeToElement( new { event_name = "user.created" } );
 > var updateConfig = JsonSerializer.SerializeToElement( new
@@ -393,7 +398,7 @@ A map of custom contact properties to update. Keys correspond to your [Contact
 Custom Properties](https://resend.com/docs/dashboard/audiences/properties.md). Each value can be a
 hardcoded value (string, number, boolean) or a variable reference.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "update_contact",
   "type": "contact_update",

@@ -146,7 +146,7 @@ params := &resend.SendEmailRequest{
 client.Emails.Send(params)
 ```
 
-```rust Rust {12-14,21} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```rust Rust {15-17,24} theme={"theme":{"light":"github-light","dark":"vesper"}}
 use resend_rs::{
   json,
   types::{CreateEmailBaseOptions, EmailTemplate},
@@ -155,8 +155,11 @@ use resend_rs::{
 
 #[tokio::main]
 async fn main() -> Result<()> {
-  // Reads RESEND_API_KEY from the environment
-  let resend = Resend::default();
+  let api_key = std::env::var("RESEND_API_KEY")
+    .ok()
+    .filter(|key| !key.trim().is_empty())
+    .ok_or_else(|| resend_rs::Error::Other("Set RESEND_API_KEY".into()))?;
+  let resend = Resend::new(api_key.trim());
 
   let template = EmailTemplate::new("order-confirmation")
     .with_variable("PRODUCT", json!("Vintage Macintosh"))
@@ -203,10 +206,12 @@ CreateEmailOptions params = CreateEmailOptions.builder()
 CreateEmailResponse data = resend.emails().send(params);
 ```
 
-```csharp .NET {5-9,17-20} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```csharp .NET {7-11,19-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 using Resend;
 
-IResend resend = ResendClient.Create("re_xxxxxxxxx");
+var apiKey = Environment.GetEnvironmentVariable(
+    "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
 
 var variables = new Dictionary<string, object>
 {
