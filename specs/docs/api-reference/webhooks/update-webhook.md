@@ -50,7 +50,7 @@ const { data, error } = await resend.webhooks.update(
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->webhooks->update('430eed87-632a-4ea6-90db-0aace67ec228', [
   'endpoint' => 'https://new-webhook.example.com/handler',
@@ -60,9 +60,10 @@ $resend->webhooks->update('430eed87-632a-4ea6-90db-0aace67ec228', [
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Webhooks.UpdateParams = {
     "webhook_id": "430eed87-632a-4ea6-90db-0aace67ec228",
@@ -77,7 +78,7 @@ webhook = resend.Webhooks.update(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require 'resend'
 
-Resend.api_key = 're_xxxxxxxxx'
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   webhook_id: '430eed87-632a-4ea6-90db-0aace67ec228',
@@ -92,10 +93,14 @@ webhook = Resend::Webhooks.update(params)
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	endpoint := "https://new-webhook.example.com/handler"
 	status := "enabled"

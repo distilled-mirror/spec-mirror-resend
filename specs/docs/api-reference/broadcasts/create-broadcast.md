@@ -119,7 +119,7 @@ const { data: scheduled, error: scheduleError } =
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // Create a draft broadcast
 $resend->broadcasts->create([
@@ -150,9 +150,10 @@ $resend->broadcasts->create([
 ```
 
 ```py Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # Create a draft broadcast
 params: resend.Broadcasts.CreateParams = {
@@ -188,7 +189,7 @@ resend.Broadcasts.create(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Create a draft broadcast
 params = {
@@ -225,10 +226,14 @@ Resend::Broadcasts.create(params)
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	// Create a draft broadcast
 	params := &resend.CreateBroadcastRequest{

@@ -62,7 +62,7 @@ await resend.emails.send({
 ```
 
 ```php PHP {7,12} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->emails->send([
   'from' => 'Acme <onboarding@resend.dev>',
@@ -79,10 +79,11 @@ $resend->emails->send([
 ]);
 ```
 
-```python Python {8,15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```python Python {9,16} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 attachment: resend.RemoteAttachment = {
   "path": "https://resend.com/static/sample/logo.png",
@@ -104,7 +105,7 @@ resend.Emails.send(params)
 ```rb Ruby {9, 14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   "from": "Acme <onboarding@resend.dev>",
@@ -123,19 +124,20 @@ params = {
 Resend::Emails.send(params)
 ```
 
-```go Go {17, 24} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```go Go {18, 25} theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
   ctx := context.TODO()
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   attachment := &resend.Attachment{
     Path:  "https://resend.com/static/sample/logo.png",
@@ -298,7 +300,7 @@ await resend.emails.send({
 ```
 
 ```php PHP {9, 14} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $attachment = base64_encode(file_get_contents(__DIR__ . '/static/logo.png'));
 
@@ -321,7 +323,7 @@ $resend->emails->send([
 import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 f: bytes = open(
   os.path.join(os.path.dirname(__file__), "../static/logo.png"), "rb"
@@ -343,7 +345,7 @@ resend.Emails.send(params)
 ```rb Ruby {11,16} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 file = IO.read("logo.png")
 
@@ -377,7 +379,7 @@ import (
 
 func main() {
   ctx := context.TODO()
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   pwd, _ := os.Getwd()
   f, err := os.ReadFile(pwd + "/static/logo.png")

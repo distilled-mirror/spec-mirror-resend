@@ -64,15 +64,16 @@ const { data, error } = await resend.automations.runs.list({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->automations->runs->list('c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd');
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.Automations.Runs.list("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 ```
@@ -80,7 +81,7 @@ resend.Automations.Runs.list("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Automations::Runs.list("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 ```
@@ -88,10 +89,14 @@ Resend::Automations::Runs.list("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Automations.ListRuns("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 }

@@ -60,7 +60,7 @@ Common use cases:
 > ```
 >
 > ```php PHP {11-15} theme={"theme":{"light":"github-light","dark":"vesper"}}
-> $resend = Resend::client('re_xxxxxxxxx');
+> $resend = Resend::client(getenv('RESEND_API_KEY'));
 >
 > $resend->automations->create([
 >   'name' => 'Remove churned users',
@@ -80,10 +80,11 @@ Common use cases:
 > ]);
 > ```
 >
-> ```python Python {13-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```python Python {14-18} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> import os
 > import resend
 >
-> resend.api_key = "re_xxxxxxxxx"
+> resend.api_key = os.environ["RESEND_API_KEY"]
 >
 > params: resend.Automations.CreateParams = {
 >   "name": "Remove churned users",
@@ -108,7 +109,7 @@ Common use cases:
 > ```ruby Ruby {13-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > require "resend"
 >
-> Resend.api_key = "re_xxxxxxxxx"
+> Resend.api_key = ENV.fetch("RESEND_API_KEY")
 >
 > params = {
 >   name: "Remove churned users",
@@ -130,13 +131,17 @@ Common use cases:
 > Resend::Automations.create(params)
 > ```
 >
-> ```go Go {18-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```go Go {22-26} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > package main
 >
-> import "github.com/resend/resend-go/v4"
+> import (
+> 	"os"
+>
+> 	"github.com/resend/resend-go/v4"
+> )
 >
 > func main() {
-> 	client := resend.NewClient("re_xxxxxxxxx")
+> 	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 >
 > 	params := &resend.CreateAutomationRequest{
 > 		Name: "Remove churned users",
@@ -301,7 +306,7 @@ Common use cases:
 
 ## Configuration
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "remove_contact",
   "type": "contact_delete",

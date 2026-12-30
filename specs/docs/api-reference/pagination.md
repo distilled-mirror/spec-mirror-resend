@@ -164,7 +164,7 @@ if (firstPage.has_more) {
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // First page
 $firstPage = $resend->contacts->list(['limit' => 50]);
@@ -180,9 +180,10 @@ if ($firstPage['has_more']) {
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # First page
 first_page = resend.Contacts.list(limit=50)
@@ -194,7 +195,9 @@ if first_page['has_more']:
 ```
 
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
-Resend.api_key = "re_xxxxxxxxx"
+require "resend"
+
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # First page
 first_page = Resend::Contacts.list(limit: 50)
@@ -209,10 +212,14 @@ end
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	// First page
 	firstPage, err := client.Contacts.List(&resend.ListContactsRequest{
@@ -340,7 +347,7 @@ if (page.data.has_more) {
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // Start from a specific point and go backward
 $page = $resend->contacts->list([
@@ -358,9 +365,10 @@ if ($page['has_more']) {
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # Start from a specific point and go backward
 page = resend.Contacts.list(limit=50, before="some-contact-id")
@@ -371,7 +379,9 @@ if page["has_more"]:
 ```
 
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
-Resend.api_key = "re_xxxxxxxxx"
+require "resend"
+
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Start from a specific point and go backward
 page = Resend::Contacts.list(limit: 50, before: 'some-contact-id')
@@ -385,10 +395,14 @@ end
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	// Start from a specific point and go backward
 	page, err := client.Contacts.List(&resend.ListContactsRequest{
@@ -511,7 +525,7 @@ while (true) {
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $domains = [];
 $params = ['limit' => 100];
@@ -524,9 +538,10 @@ do {
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 domains = []
 params = {"limit": 100}
@@ -542,7 +557,7 @@ while True:
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 domains = []
 params = { limit: 100 }
@@ -561,12 +576,13 @@ package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 	ctx := context.TODO()
 
 	var domains []resend.Domain

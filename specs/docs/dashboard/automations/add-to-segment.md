@@ -60,7 +60,7 @@ Common use cases:
 > ```
 >
 > ```php PHP {11-17} theme={"theme":{"light":"github-light","dark":"vesper"}}
-> $resend = Resend::client('re_xxxxxxxxx');
+> $resend = Resend::client(getenv('RESEND_API_KEY'));
 >
 > $resend->automations->create([
 >   'name' => 'Tag VIP Users',
@@ -82,10 +82,11 @@ Common use cases:
 > ]);
 > ```
 >
-> ```python Python {13-19} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```python Python {14-20} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> import os
 > import resend
 >
-> resend.api_key = "re_xxxxxxxxx"
+> resend.api_key = os.environ["RESEND_API_KEY"]
 >
 > params: resend.Automations.CreateParams = {
 >   "name": "Tag VIP Users",
@@ -112,7 +113,7 @@ Common use cases:
 > ```ruby Ruby {13-19} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > require "resend"
 >
-> Resend.api_key = "re_xxxxxxxxx"
+> Resend.api_key = ENV.fetch("RESEND_API_KEY")
 >
 > params = {
 >   name: "Tag VIP Users",
@@ -136,13 +137,17 @@ Common use cases:
 > Resend::Automations.create(params)
 > ```
 >
-> ```go Go {18-24} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```go Go {22-28} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > package main
 >
-> import "github.com/resend/resend-go/v4"
+> import (
+> 	"os"
+>
+> 	"github.com/resend/resend-go/v4"
+> )
 >
 > func main() {
-> 	client := resend.NewClient("re_xxxxxxxxx")
+> 	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 >
 > 	params := &resend.CreateAutomationRequest{
 > 		Name: "Tag VIP Users",
@@ -308,7 +313,7 @@ Common use cases:
 
 The ID of the segment to add the contact to.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "add_to_vip",
   "type": "add_to_segment",

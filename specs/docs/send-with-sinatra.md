@@ -35,7 +35,11 @@ gem install resend
 gem 'resend'
 ```
 
-**2. Send email using HTML**
+**2. Set your API key**
+
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting your app.
+
+**3. Send email using HTML**
 
 The easiest way to send an email is by using the `html` parameter.
 
@@ -46,7 +50,7 @@ require "resend"
 set :port, 5000
 set :bind, "0.0.0.0"
 
-Resend.api_key = ENV["RESEND_API_KEY"]
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 get "/" do
 

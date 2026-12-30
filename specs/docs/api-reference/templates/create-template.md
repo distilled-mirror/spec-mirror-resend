@@ -123,7 +123,7 @@ const { data: published, error: publishError } = await resend.templates
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->templates->create([
   'name' => 'order-confirmation',
@@ -144,9 +144,10 @@ $resend->templates->create([
 ```
 
 ```py Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.Templates.create({
     "name": "order-confirmation",
@@ -169,7 +170,7 @@ resend.Templates.create({
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Templates.create(
   name: "order-confirmation",
@@ -194,12 +195,13 @@ package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Templates.CreateWithContext(context.TODO(), &resend.CreateTemplateRequest{
 		Name: "order-confirmation",

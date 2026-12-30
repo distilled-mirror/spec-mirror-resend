@@ -31,14 +31,18 @@ Get the [PHPMailer](https://github.com/PHPMailer/PHPMailer) package.
 composer require phpmailer/phpmailer
 ```
 
-**2. Send email using SMTP**
+**2. Set your API key**
+
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before running your app. The example reads it with `getenv('RESEND_API_KEY')`.
+
+**3. Send email using SMTP**
 
 When configuring your SMTP integration, you'll need to use the following credentials:
 
 * **Host**: `smtp.resend.com`
 * **Port**: `587`
 * **Username**: `resend`
-* **Password**: `YOUR_API_KEY`
+* **Password**: your API key, read from `RESEND_API_KEY`
 
 Then use these credentials to send with PHPMailer:
 
@@ -58,7 +62,7 @@ try {
     $mail->Host = 'smtp.resend.com';
     $mail->SMTPAuth = true;
     $mail->Username = 'resend';
-    $mail->Password = 're_xxxxxxxxx';
+    $mail->Password = getenv('RESEND_API_KEY');
     $mail->SMTPSecure = 'tls';
     $mail->Port = 587;
 

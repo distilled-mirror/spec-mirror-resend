@@ -147,15 +147,17 @@ All team members see results. Only admins see affected members and authorized ap
 
 ## How often checks run
 
-Checks run immediately for new teams, then weekly by default. Only admins can change **Frequency**.
+On paid plans, checks run weekly by default. Only admins can change **Frequency**.
+
+On the Free plan, **Frequency** is **Off**. Checks run once, for your [first report](#security-alerts). Click **Run checks** whenever you want new results.
 
 | Frequency | Available on |
 | - | - |
-| Monthly or weekly | All plans |
+| Monthly or weekly | Pro, Scale, and Enterprise |
 | Daily | Scale and Enterprise |
 | Hourly | Enterprise |
 
-If a downgrade removes the frequency you chose, checks run at the fastest one your plan includes. Your choice applies again if you upgrade.
+If a downgrade removes the frequency you chose, checks run at the fastest one your plan includes, or stop on Free. Your choice applies again if you upgrade.
 
 Click **Run checks** for fresh results, usually within a minute.
 

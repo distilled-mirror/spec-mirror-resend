@@ -109,7 +109,7 @@ If you have potential sending spikes or sustained high-volume workloads, conside
 
 All accounts must maintain a bounce rate of under **4%**. The [**Metrics page**](https://resend.com/metrics) within an account and/or [webhooks](https://resend.com/docs/webhooks/event-types.md#email-bounced) allow you to monitor your account bounce rates.
 
-Maintaining a bounce rate above 4% may result in a temporary pause in sending until the bounce rate is reduced.
+Maintaining a bounce rate above 4% may result in a temporary pause in sending until the bounce rate is reduced. To understand an email from Resend about your account's sending, see [Emails about your sending](#emails-about-your-sending).
 
 Tips to keep a bounce rate low:
 
@@ -129,6 +129,18 @@ Tips to keep a spam rate low:
 * Give recipients a clear way to opt out of emails.
 * Send relevant and timely emails.
 * Only send to recipients who have [explicitly opted in](https://resend.com/guides/email/email-consent).
+
+## Emails about your sending
+
+When recent sending from your account may break the [Terms of Service](https://resend.com/legal/terms-of-service) or [Acceptable Use Policy](https://resend.com/legal/acceptable-use), Resend may email you. The subject line tells you where your account stands.
+
+| Subject | What it means | What to do |
+| - | - | - |
+| Your sending needs attention | Nothing is restricted yet, and you can keep sending. If the problem continues, Resend pauses sending for the account. | Check where your lists came from. Remove addresses that bounce and recipients who didn't sign up. |
+| We paused your sending | Emails you send from the account are rejected. The pause doesn't lift on its own. | Select **Request a review** in the email and fill out the account review form. Replying to the email doesn't start a review. |
+| Your sending is back to normal | The pause is lifted. You can send again. | Nothing. Keep sending only to people who asked to hear from you. |
+
+The most common cause is sending to addresses that no longer exist or to people who didn't sign up. Each email includes the next steps for your account, so follow the instructions in it.
 
 ## Data Retention
 

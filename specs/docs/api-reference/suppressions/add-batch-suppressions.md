@@ -32,7 +32,7 @@ const { data, error } = await resend.suppressions.batch.add({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->suppressions->batch->add([
   'emails' => ['steve.wozniak@example.com', 'susan.kare@example.com'],
@@ -40,9 +40,10 @@ $resend->suppressions->batch->add([
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Suppressions.Batch.AddParams = {
   "emails": ["steve.wozniak@example.com", "susan.kare@example.com"],
@@ -54,7 +55,7 @@ resend.Suppressions.Batch.add(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Suppressions::Batch.add(
   emails: ["steve.wozniak@example.com", "susan.kare@example.com"]
@@ -64,10 +65,14 @@ Resend::Suppressions::Batch.add(
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.BatchAddSuppressionsRequest{
 		Emails: []string{"steve.wozniak@example.com", "susan.kare@example.com"},

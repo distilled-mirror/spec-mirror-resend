@@ -84,15 +84,16 @@ const { data, error } = await resend.emails.receiving.list({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->emails->receiving->list();
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.Emails.Receiving.list()
 ```
@@ -100,7 +101,7 @@ resend.Emails.Receiving.list()
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Emails::Receiving.list()
 ```
@@ -110,12 +111,13 @@ package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Emails.Receiving.ListWithContext(context.TODO())
 }

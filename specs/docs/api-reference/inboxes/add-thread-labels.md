@@ -69,7 +69,7 @@ const { data, error } = await resend.inboxes.threads.labels.add({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->inboxes->threads->labels->add(
   'b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1',
@@ -81,9 +81,10 @@ $resend->inboxes->threads->labels->add(
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Inboxes.Threads.Labels.AddParams = {
     "inbox_id": "b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1",
@@ -97,7 +98,7 @@ resend.Inboxes.Threads.Labels.add(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   inbox_id: "b3e2b2b6-3f0e-4c8e-9ad3-2f43a1e2c7f1",
@@ -111,10 +112,14 @@ Resend::Inboxes::Threads::Labels.add(params)
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.AddInboxThreadLabelsRequest{
 		Labels: []string{"7f9c1d2e-4a6b-4c3d-8e15-9b0a7c6d5e34"},

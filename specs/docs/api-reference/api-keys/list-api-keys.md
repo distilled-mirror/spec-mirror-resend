@@ -57,22 +57,23 @@ const { data, error } = await resend.apiKeys.list({ limit: 20 });
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->apiKeys->list(['limit' => 20]);
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 resend.ApiKeys.list({"limit": 20})
 ```
 
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::ApiKeys.list(limit: 20)
 ```
@@ -82,12 +83,13 @@ package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	limit := 20
 	client.ApiKeys.ListWithOptions(context.TODO(), &resend.ListOptions{Limit: &limit})

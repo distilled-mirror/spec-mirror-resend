@@ -40,7 +40,7 @@ const { data, error } = await resend.suppressions.batch.remove({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // Remove by suppression ids
 $resend->suppressions->batch->remove([
@@ -54,9 +54,10 @@ $resend->suppressions->batch->remove([
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # Remove by suppression ids
 ids_params: resend.Suppressions.Batch.RemoveParams = {
@@ -76,7 +77,7 @@ resend.Suppressions.Batch.remove(emails_params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Remove by suppression ids
 Resend::Suppressions::Batch.remove(
@@ -92,10 +93,14 @@ Resend::Suppressions::Batch.remove(
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	// Remove by suppression ids
 	client.Suppressions.Batch.Remove(&resend.BatchRemoveSuppressionsRequest{

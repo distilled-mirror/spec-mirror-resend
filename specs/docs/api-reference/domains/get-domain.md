@@ -40,15 +40,16 @@ const { data, error } = await resend.domains.get(
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->domains->get('d91cd9bd-1176-453e-8fc1-35364d380206');
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.Domains.get(domain_id="d91cd9bd-1176-453e-8fc1-35364d380206")
 ```
@@ -56,7 +57,7 @@ resend.Domains.get(domain_id="d91cd9bd-1176-453e-8fc1-35364d380206")
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Domains.get "d91cd9bd-1176-453e-8fc1-35364d380206"
 ```
@@ -64,10 +65,14 @@ Resend::Domains.get "d91cd9bd-1176-453e-8fc1-35364d380206"
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Domains.Get("d91cd9bd-1176-453e-8fc1-35364d380206")
 }

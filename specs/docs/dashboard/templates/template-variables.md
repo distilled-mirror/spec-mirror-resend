@@ -54,7 +54,7 @@ await resend.templates.create({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->templates->create([
   'name' => 'order-confirmation',
@@ -75,9 +75,10 @@ $resend->templates->create([
 ```
 
 ```py Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.Templates.create({
     "name": "order-confirmation",
@@ -100,7 +101,7 @@ resend.Templates.create({
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Templates.create(
   name: "order-confirmation",
@@ -125,12 +126,13 @@ package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Templates.CreateWithContext(context.TODO(), &resend.CreateTemplateRequest{
 		Name: "order-confirmation",
@@ -326,7 +328,7 @@ const { data, error } = await resend.emails.send({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->emails->send([
   'from' => 'Acme <onboarding@resend.dev>',
@@ -342,9 +344,10 @@ $resend->emails->send([
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Emails.SendParams = {
     "from": "Acme <onboarding@resend.dev>",
@@ -364,7 +367,7 @@ email = resend.Emails.send(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require 'resend'
 
-Resend.api_key = 're_xxxxxxxxx'
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   from: 'Acme <onboarding@resend.dev>',
@@ -386,12 +389,13 @@ package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.SendEmailRequest{
 		From:    "Acme <onboarding@resend.dev>",

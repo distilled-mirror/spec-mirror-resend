@@ -74,7 +74,7 @@ await resend.emails.send({
 ```
 
 ```php PHP {7-12} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->emails->send([
   'from' => 'Acme <onboarding@resend.dev>',
@@ -90,10 +90,11 @@ $resend->emails->send([
 ]);
 ```
 
-```python Python {8-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```python Python {9-15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.Emails.send({
   "from": "Acme <onboarding@resend.dev>",
@@ -111,7 +112,7 @@ resend.Emails.send({
 ```ruby Ruby {8-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Emails.send({
   from: "Acme <onboarding@resend.dev>",
@@ -126,24 +127,32 @@ Resend::Emails.send({
 })
 ```
 
-```go Go {8-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
-import "github.com/resend/resend-go/v4"
+```go Go {15-21} theme={"theme":{"light":"github-light","dark":"vesper"}}
+package main
 
-client := resend.NewClient("re_xxxxxxxxx")
+import (
+	"os"
 
-params := &resend.SendEmailRequest{
-  From: "Acme <onboarding@resend.dev>",
-  To: []string{"delivered@resend.dev"},
-  Template: &resend.EmailTemplate{
-    Id: "order-confirmation",
-    Variables: map[string]interface{}{
-      "PRODUCT": "Vintage Macintosh",
-      "PRICE": 499,
-    },
-  },
+	"github.com/resend/resend-go/v4"
+)
+
+func main() {
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
+
+	params := &resend.SendEmailRequest{
+		From: "Acme <onboarding@resend.dev>",
+		To:   []string{"delivered@resend.dev"},
+		Template: &resend.EmailTemplate{
+			Id: "order-confirmation",
+			Variables: map[string]interface{}{
+				"PRODUCT": "Vintage Macintosh",
+				"PRICE":   499,
+			},
+		},
+	}
+
+	client.Emails.Send(params)
 }
-
-client.Emails.Send(params)
 ```
 
 ```rust Rust {15-17,24} theme={"theme":{"light":"github-light","dark":"vesper"}}

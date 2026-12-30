@@ -50,7 +50,7 @@ When configuring your SMTP integration, you'll need to use the following credent
 * **Username**: `resend`
 * **Password**: `YOUR_API_KEY`
 
-Then use these credentials to create a transport:
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code), then use these credentials to create a transport:
 
 ```js index.ts theme={"theme":{"light":"github-light","dark":"vesper"}}
 import nodemailer from 'nodemailer';
@@ -62,7 +62,7 @@ async function main() {
     port: 465,
     auth: {
       user: 'resend',
-      pass: 're_xxxxxxxxx',
+      pass: process.env.RESEND_API_KEY,
     },
   });
 

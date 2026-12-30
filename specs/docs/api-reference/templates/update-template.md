@@ -112,7 +112,7 @@ const { data, error } = await resend.templates.update(
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->templates->update('34a080c9-b17d-4187-ad80-5af20266e535', [
   'name' => 'order-confirmation',
@@ -121,9 +121,10 @@ $resend->templates->update('34a080c9-b17d-4187-ad80-5af20266e535', [
 ```
 
 ```py Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.Templates.update({
     "id": "34a080c9-b17d-4187-ad80-5af20266e535",
@@ -135,7 +136,7 @@ resend.Templates.update({
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Templates.update("34a080c9-b17d-4187-ad80-5af20266e535", {
   name: "order-confirmation",
@@ -148,12 +149,13 @@ package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Templates.UpdateWithContext(context.TODO(), "34a080c9-b17d-4187-ad80-5af20266e535", &resend.UpdateTemplateRequest{
 		Name: "order-confirmation",

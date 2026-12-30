@@ -59,7 +59,7 @@ const { data, error } = await resend.emails.receiving.attachments.list({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->emails->receiving->attachments->list(
   emailId: '4ef9a417-02e9-4d39-ad75-9611e0fcc33c'
@@ -67,9 +67,10 @@ $resend->emails->receiving->attachments->list(
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 attachments = resend.Emails.Receiving.Attachments.list(
   email_id='4ef9a417-02e9-4d39-ad75-9611e0fcc33c'
@@ -79,7 +80,7 @@ attachments = resend.Emails.Receiving.Attachments.list(
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require 'resend'
 
-Resend.api_key = 're_xxxxxxxxx'
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 attachments = Resend::Emails::Receiving::Attachments.list(
   email_id: '4ef9a417-02e9-4d39-ad75-9611e0fcc33c'
@@ -91,12 +92,13 @@ package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Emails.Receiving.ListAttachmentsWithContext(
 		context.TODO(),

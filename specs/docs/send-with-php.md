@@ -35,7 +35,11 @@ Get the Resend PHP SDK.
 composer require resend/resend-php
 ```
 
-**2. Send email using HTML**
+**2. Set your API key**
+
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before running your app. The examples read it with `getenv('RESEND_API_KEY')`.
+
+**3. Send email using HTML**
 
 The easiest way to send an email is by using the `html` parameter.
 
@@ -44,7 +48,7 @@ The easiest way to send an email is by using the `html` parameter.
 
 require __DIR__ . '/vendor/autoload.php';
 
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->emails->send([
   'from' => 'Acme <onboarding@resend.dev>',

@@ -29,15 +29,16 @@ const { data, error } = await resend.contactProperties.remove(
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->contactProperties->remove('b6d24b8e-af0b-4c3c-be0c-359bbd97381');
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 contact_property = resend.ContactProperties.remove('b6d24b8e-af0b-4c3c-be0c-359bbd97381e')
 ```
@@ -45,7 +46,7 @@ contact_property = resend.ContactProperties.remove('b6d24b8e-af0b-4c3c-be0c-359b
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::ContactProperties.remove("b6d24b8e-af0b-4c3c-be0c-359bbd97381e")
 ```
@@ -56,13 +57,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
 	ctx := context.TODO()
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	property, err := client.ContactProperties.RemoveWithContext(ctx, "b6d24b8e-af0b-4c3c-be0c-359bbd97381e")
 	if err != nil {

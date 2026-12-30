@@ -31,7 +31,7 @@ const { data, error } = await resend.suppressions.add({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->suppressions->add([
   'email' => 'steve.wozniak@example.com',
@@ -39,9 +39,10 @@ $resend->suppressions->add([
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Suppressions.AddParams = {
   "email": "steve.wozniak@example.com",
@@ -53,7 +54,7 @@ resend.Suppressions.add(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Suppressions.add(email: "steve.wozniak@example.com")
 ```
@@ -61,10 +62,14 @@ Resend::Suppressions.add(email: "steve.wozniak@example.com")
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.AddSuppressionRequest{
 		Email: "steve.wozniak@example.com",

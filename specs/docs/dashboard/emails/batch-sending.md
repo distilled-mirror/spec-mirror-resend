@@ -57,7 +57,7 @@ console.log(data);
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->batch->send([
   [
@@ -76,10 +76,11 @@ $resend->batch->send([
 ```
 
 ```py Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 from typing import List
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: List[resend.Emails.SendParams] = [
   {
@@ -102,7 +103,7 @@ resend.Batch.send(params)
 ```rb Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = 're_xxxxxxxxx'
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = [
   {
@@ -128,13 +129,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
   ctx := context.TODO()
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   var batchEmails = []*resend.SendEmailRequest{
     {

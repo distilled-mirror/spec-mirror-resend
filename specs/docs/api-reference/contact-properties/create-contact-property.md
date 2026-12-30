@@ -38,7 +38,7 @@ const { data, error } = await resend.contactProperties.create({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->contactProperties->create([
   'key' => 'company_name',
@@ -48,9 +48,10 @@ $resend->contactProperties->create([
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.ContactProperties.CreateParams = {
     "key": "company_name",
@@ -64,7 +65,7 @@ contact_property = resend.ContactProperties.create(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 property = Resend::ContactProperties.create({
   key: "company_name",
@@ -79,13 +80,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
 	ctx := context.TODO()
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.CreateContactPropertyRequest{
 		Key:           "company_name",

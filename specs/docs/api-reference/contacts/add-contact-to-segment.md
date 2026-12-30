@@ -41,7 +41,7 @@ const { data, error } = await resend.contacts.segments.add({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // Add by contact id
 $resend->contacts->segments->add(
@@ -57,9 +57,10 @@ $resend->contacts->segments->add(
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # Add by contact id
 params: resend.Contacts.Segments.AddParams = {
@@ -73,7 +74,7 @@ response = resend.Contacts.Segments.add(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require 'resend'
 
-Resend.api_key = 're_xxxxxxxxx'
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Add by contact id
 result = Resend::Contacts::Segments.add(
@@ -94,13 +95,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
 	ctx := context.TODO()
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	// Add by contact id
 	addParams := &resend.AddContactSegmentRequest{

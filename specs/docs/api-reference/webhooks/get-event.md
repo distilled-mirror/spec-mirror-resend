@@ -64,7 +64,7 @@ const { data, error } = await resend.webhooks.events.get({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $event = $resend->webhooks->events->get(
     '4dd369bc-aa82-4ff3-97de-514ae3000ee0',
@@ -73,9 +73,10 @@ $event = $resend->webhooks->events->get(
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 event = resend.Webhooks.get_event(
     webhook_id='4dd369bc-aa82-4ff3-97de-514ae3000ee0',
@@ -86,7 +87,7 @@ event = resend.Webhooks.get_event(
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require 'resend'
 
-Resend.api_key = 're_xxxxxxxxx'
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 event = Resend::Webhooks.get_event(
   '4dd369bc-aa82-4ff3-97de-514ae3000ee0',
@@ -97,10 +98,14 @@ event = Resend::Webhooks.get_event(
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Webhooks.GetEvent(
 		"4dd369bc-aa82-4ff3-97de-514ae3000ee0",

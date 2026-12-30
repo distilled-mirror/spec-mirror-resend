@@ -64,7 +64,7 @@ await resend.emails.send(
 ```
 
 ```php PHP {9} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->emails->send([
   'from' => 'Acme <onboarding@resend.dev>',
@@ -76,10 +76,11 @@ $resend->emails->send([
 ]);
 ```
 
-```python Python {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```python Python {14} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Emails.SendParams = {
   "from": "Acme <onboarding@resend.dev>",
@@ -98,7 +99,7 @@ resend.Emails.send(params, options)
 ```rb Ruby {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   "from": "Acme <onboarding@resend.dev>",
@@ -112,18 +113,19 @@ Resend::Emails.send(
 )
 ```
 
-```go Go {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```go Go {14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
 import (
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
 	ctx := context.TODO()
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.SendEmailRequest{
 		From:    "onboarding@resend.dev",
@@ -272,7 +274,7 @@ await resend.batch.send(
 ```
 
 ```php PHP {19} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->batch->send(
   [
@@ -295,11 +297,12 @@ $resend->batch->send(
 );
 ```
 
-```py Python {22} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```py Python {23} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 from typing import List
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: List[resend.Emails.SendParams] = [
   {
@@ -326,7 +329,7 @@ resend.Batch.send(params, options)
 ```rb Ruby {22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = 're_xxxxxxxxx'
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = [
   {
@@ -349,12 +352,13 @@ Resend::Batch.send(
 )
 ```
 
-```go Go {32} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```go Go {33} theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
@@ -363,7 +367,7 @@ func main() {
 
   ctx := context.TODO()
 
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   var batchEmails = []*resend.SendEmailRequest{
     {

@@ -81,7 +81,7 @@ Common use cases:
 > ```
 >
 > ```php PHP {11-20} theme={"theme":{"light":"github-light","dark":"vesper"}}
-> $resend = Resend::client('re_xxxxxxxxx');
+> $resend = Resend::client(getenv('RESEND_API_KEY'));
 >
 > $resend->automations->create([
 >   'name' => 'Plan-based Welcome',
@@ -120,10 +120,11 @@ Common use cases:
 > ]);
 > ```
 >
-> ```python Python {13-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```python Python {14-23} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> import os
 > import resend
 >
-> resend.api_key = "re_xxxxxxxxx"
+> resend.api_key = os.environ["RESEND_API_KEY"]
 >
 > params: resend.Automations.CreateParams = {
 >   "name": "Plan-based Welcome",
@@ -167,7 +168,7 @@ Common use cases:
 > ```ruby Ruby {13-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > require "resend"
 >
-> Resend.api_key = "re_xxxxxxxxx"
+> Resend.api_key = ENV.fetch("RESEND_API_KEY")
 >
 > params = {
 >   name: "Plan-based Welcome",
@@ -208,13 +209,17 @@ Common use cases:
 > Resend::Automations.create(params)
 > ```
 >
-> ```go Go {18-27} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```go Go {22-31} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > package main
 >
-> import "github.com/resend/resend-go/v4"
+> import (
+> 	"os"
+>
+> 	"github.com/resend/resend-go/v4"
+> )
 >
 > func main() {
-> 	client := resend.NewClient("re_xxxxxxxxx")
+> 	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 >
 > 	params := &resend.CreateAutomationRequest{
 > 		Name: "Plan-based Welcome",
@@ -559,7 +564,7 @@ An array of nested condition config objects. Must contain at least one item.
 
 Single rule example:
 
-```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "check_plan",
   "type": "condition",
@@ -574,7 +579,7 @@ Single rule example:
 
 Use `and` or `or` to combine multiple rules into a single branch:
 
-```json {5-19} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json {5-19} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "check_plan_and_amount",
   "type": "condition",

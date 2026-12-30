@@ -25,7 +25,7 @@ Before you start, you'll need:
 
 **1. Setup your environment**
 
-Add these lines of code into your environment config file.
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code), then add these lines of code into your environment config file.
 
 ```rb config/environments/environment.rb theme={"theme":{"light":"github-light","dark":"vesper"}}
 config.action_mailer.delivery_method = :smtp

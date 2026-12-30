@@ -47,7 +47,7 @@ const { data, error } = await resend.automations.create({
 ```
 
 ```php PHP {8,13,20} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->automations->create([
   'name' => 'Welcome series',
@@ -70,10 +70,11 @@ $resend->automations->create([
 ]);
 ```
 
-```python Python {10, 15, 22} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```python Python {11, 16, 23} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Automations.CreateParams = {
   "name": "Welcome series",
@@ -101,7 +102,7 @@ resend.Automations.create(params)
 ```ruby Ruby {10, 15, 22} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   name: "Welcome series",
@@ -126,13 +127,17 @@ params = {
 Resend::Automations.create(params)
 ```
 
-```go Go {13, 20, 30} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```go Go {17, 24, 34} theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.CreateAutomationRequest{
 		Name:   "Welcome series",
@@ -366,7 +371,7 @@ Possible values:
 * `timeout`
 * `event_received`
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "from": "start",
   "to": "welcome",

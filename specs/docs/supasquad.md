@@ -138,7 +138,7 @@ Paste the following code into the `index.ts` file:
 ```js index.ts theme={"theme":{"light":"github-light","dark":"vesper"}}
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
-const RESEND_API_KEY = 're_xxxxxxxxx';
+const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
 
 const handler = async (_request: Request): Promise<Response> => {
     const res = await fetch('https://api.resend.com/emails', {
@@ -168,12 +168,26 @@ const handler = async (_request: Request): Promise<Response> => {
 serve(handler);
 ```
 
-**3. Deploy and send email**
+**3. Set your API key**
+
+Add `RESEND_API_KEY` to `supabase/functions/.env` for local development, and keep the file out of Git:
+
+```sh supabase/functions/.env theme={"theme":{"light":"github-light","dark":"vesper"}}
+RESEND_API_KEY=re_xxxxxxxxx
+```
+
+Before you deploy, add the key to your project's [secrets](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code):
+
+```bash theme={"theme":{"light":"github-light","dark":"vesper"}}
+supabase secrets set --env-file supabase/functions/.env
+```
+
+**4. Deploy and send email**
 
 Run function locally:
 
 ```bash theme={"theme":{"light":"github-light","dark":"vesper"}}
-supabase functions start
+supabase start
 supabase functions serve resend --no-verify-jwt
 ```
 

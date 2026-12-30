@@ -42,12 +42,16 @@ def deps do
 end
 ```
 
-**2. Send email using HTML**
+**2. Set your API key**
+
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before running your code.
+
+**3. Send email using HTML**
 
 The easiest way to send an email is by using the `html` parameter.
 
 ```elixir send.exs theme={"theme":{"light":"github-light","dark":"vesper"}}
-client = Resend.client(api_key: System.get_env("RESEND_API_KEY"))
+client = Resend.client(api_key: System.fetch_env!("RESEND_API_KEY"))
 
 Resend.Emails.send(client, %{
   from: "Acme <onboarding@resend.dev>",

@@ -36,22 +36,23 @@ const { data, error } = await resend.emails.get(
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->emails->get('37e4414c-5e25-4dbc-a071-43552a4bd53b');
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 resend.Emails.get(email_id="4ef9a417-02e9-4d39-ad75-9611e0fcc33c")
 ```
 
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 email = Resend::Emails.get("4ef9a417-02e9-4d39-ad75-9611e0fcc33c")
 puts email
@@ -60,10 +61,14 @@ puts email
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	client.Emails.Get("4ef9a417-02e9-4d39-ad75-9611e0fcc33c")
 }

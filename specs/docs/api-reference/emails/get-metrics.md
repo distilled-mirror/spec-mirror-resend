@@ -143,9 +143,10 @@ const { data } = await resend.emails.metrics({
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Emails.MetricsParams = {
   "start_date": "2026-07-01",
@@ -162,7 +163,7 @@ print(metrics)
 ```rb Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   start_date: "2026-07-01",
@@ -182,13 +183,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
   ctx := context.TODO()
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   startDate := "2026-07-01"
   endDate := "2026-07-08"

@@ -65,7 +65,7 @@ Common use cases:
 > ```
 >
 > ```php PHP {11-22} theme={"theme":{"light":"github-light","dark":"vesper"}}
-> $resend = Resend::client('re_xxxxxxxxx');
+> $resend = Resend::client(getenv('RESEND_API_KEY'));
 >
 > $resend->automations->create([
 >   'name' => 'Enrich contact on signup',
@@ -92,10 +92,11 @@ Common use cases:
 > ]);
 > ```
 >
-> ```python Python {13-24} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```python Python {14-25} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> import os
 > import resend
 >
-> resend.api_key = "re_xxxxxxxxx"
+> resend.api_key = os.environ["RESEND_API_KEY"]
 >
 > params: resend.Automations.CreateParams = {
 >   "name": "Enrich contact on signup",
@@ -127,7 +128,7 @@ Common use cases:
 > ```ruby Ruby {13-24} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > require "resend"
 >
-> Resend.api_key = "re_xxxxxxxxx"
+> Resend.api_key = ENV.fetch("RESEND_API_KEY")
 >
 > params = {
 >   name: "Enrich contact on signup",
@@ -156,13 +157,17 @@ Common use cases:
 > Resend::Automations.create(params)
 > ```
 >
-> ```go Go {18-29} theme={"theme":{"light":"github-light","dark":"vesper"}}
+> ```go Go {22-33} theme={"theme":{"light":"github-light","dark":"vesper"}}
 > package main
 >
-> import "github.com/resend/resend-go/v4"
+> import (
+> 	"os"
+>
+> 	"github.com/resend/resend-go/v4"
+> )
 >
 > func main() {
-> 	client := resend.NewClient("re_xxxxxxxxx")
+> 	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 >
 > 	params := &resend.CreateAutomationRequest{
 > 		Name: "Enrich contact on signup",
@@ -398,7 +403,7 @@ A map of custom contact properties to update. Keys correspond to your [Contact
 Custom Properties](https://resend.com/docs/dashboard/audiences/properties.md). Each value can be a
 hardcoded value (string, number, boolean) or a variable reference.
 
-```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```json Example theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}} theme={"theme":{"light":"github-light","dark":"vesper"}}
 {
   "key": "update_contact",
   "type": "contact_update",

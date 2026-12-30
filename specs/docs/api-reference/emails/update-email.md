@@ -39,7 +39,7 @@ const { data, error } = await resend.emails.update({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $oneMinuteFromNow = (new DateTime())->modify('+1 minute')->format(DateTime::ISO8601);
 
@@ -49,10 +49,11 @@ $resend->emails->update('49a3999c-0ce1-4ea6-ab68-afcd6dc2e794', [
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 from datetime import datetime, timedelta
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 one_minute_from_now = (datetime.now() + timedelta(minutes=1)).isoformat()
 
@@ -67,7 +68,7 @@ resend.Emails.update(params=update_params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 one_minute_from_now = (Time.now + 1 * 60).strftime("%Y-%m-%dT%H:%M:%S.%L%z")
 
@@ -83,13 +84,14 @@ Resend::Emails.update(update_params)
 package main
 
 import (
+	"os"
 	"time"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	oneMinuteFromNow := time.Now().Add(time.Minute * time.Duration(1))
 	oneMinuteFromNowIso := oneMinuteFromNow.Format("2006-01-02T15:04:05-0700")

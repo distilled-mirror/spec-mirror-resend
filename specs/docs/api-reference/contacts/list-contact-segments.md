@@ -65,7 +65,7 @@ const { data, error } = await resend.contacts.segments.list({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->contacts->segments->list(
   contactId: 'e169aa45-1ecf-4183-9955-b1499d5701d3'
@@ -73,9 +73,10 @@ $resend->contacts->segments->list(
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Contacts.Segments.ListParams = {
     "contact_id": 'e169aa45-1ecf-4183-9955-b1499d5701d3',
@@ -87,7 +88,7 @@ segments = resend.Contacts.Segments.list(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require 'resend'
 
-Resend.api_key = 're_xxxxxxxxx'
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 segments = Resend::Contacts::Segments.list(
   contact_id: 'e169aa45-1ecf-4183-9955-b1499d5701d3'
@@ -97,10 +98,14 @@ segments = Resend::Contacts::Segments.list(
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	listParams := &resend.ListContactSegmentsRequest{
 		ContactId: "479e3145-dd38-476b-932c-529ceb705947",

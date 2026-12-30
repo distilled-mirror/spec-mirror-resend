@@ -64,7 +64,7 @@ const { data, error } = await resend.contacts.topics.update({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // Update by contact id
 $resend->contacts->topics->update('e169aa45-1ecf-4183-9955-b1499d5701d3', [
@@ -92,9 +92,10 @@ $resend->contacts->topics->update('steve.wozniak@gmail.com', [
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # Update by contact id
 params: resend.Contacts.Topics.UpdateParams = {
@@ -122,7 +123,7 @@ response = resend.Contacts.Topics.update(params_by_email)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Update by contact id
 update_params = {
@@ -151,13 +152,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
 	ctx := context.TODO()
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	// Update by contact id
 	params := &resend.UpdateContactTopicsRequest{

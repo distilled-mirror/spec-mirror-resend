@@ -40,7 +40,7 @@ const { data, error } = await resend.contactProperties.update({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->contactProperties->update('b6d24b8e-af0b-4c3c-be0c-359bbd97381', [
   'fallback_value' => 'Example Company',
@@ -48,9 +48,10 @@ $resend->contactProperties->update('b6d24b8e-af0b-4c3c-be0c-359bbd97381', [
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.ContactProperties.UpdateParams = {
     "id": "b6d24b8e-af0b-4c3c-be0c-359bbd97381e",
@@ -63,7 +64,7 @@ contact_property = resend.ContactProperties.update(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 property = Resend::ContactProperties.update({
   id: "b6d24b8e-af0b-4c3c-be0c-359bbd97381e",
@@ -77,13 +78,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
 	ctx := context.TODO()
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.UpdateContactPropertyRequest{
 		Id:            "b6d24b8e-af0b-4c3c-be0c-359bbd97381e",

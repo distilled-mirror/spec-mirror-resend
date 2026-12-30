@@ -249,7 +249,7 @@ const chat = new Chat({
 
 > [!NOTE]
 >
-> Set `RESEND_API_KEY` and `RESEND_WEBHOOK_SECRET` as environment variables. You can also pass `apiKey` and `webhookSecret` directly in the config — explicit values take precedence over env vars.
+> Set `RESEND_API_KEY` and `RESEND_WEBHOOK_SECRET` as server-side environment variables. If you load secrets another way, such as from a secrets manager, pass them as `apiKey` and `webhookSecret` in the config. Explicit values take precedence over environment variables.
 
 **3. Handle inbound emails**
 

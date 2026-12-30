@@ -74,7 +74,7 @@ const { data, error } = await resend.templates
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // Create template
 $resend->templates->create([
@@ -101,9 +101,10 @@ $resend->templates->publish('template_id');
 ```
 
 ```py Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # Create template
 params: resend.Templates.CreateParams = {
@@ -134,7 +135,7 @@ resend.Templates.publish('template_id');
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Create template
 params = {
@@ -162,34 +163,42 @@ Resend::Templates.publish('template_id');
 ```
 
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
-import "github.com/resend/resend-go/v4"
+package main
 
-client := resend.NewClient("re_xxxxxxxxx")
+import (
+	"os"
 
-// Create template
-params := &resend.CreateTemplateRequest{
-  Name: "order-confirmation",
-  From: "Resend Store <store@resend.com>",
-  Subject: "Thanks for your order!",
-  Html: "<p>Name: {{{PRODUCT}}}</p><p>Total: {{{PRICE}}}</p>",
-  Variables: []*resend.TemplateVariable{
-    {
-      Key: "PRODUCT",
-      Type: "string",
-      FallbackValue: "item",
-    },
-    {
-      Key: "PRICE",
-      Type: "number",
-      FallbackValue: 20,
-    },
-  },
+	"github.com/resend/resend-go/v4"
+)
+
+func main() {
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
+
+	// Create template
+	params := &resend.CreateTemplateRequest{
+		Name:    "order-confirmation",
+		From:    "Resend Store <store@resend.com>",
+		Subject: "Thanks for your order!",
+		Html:    "<p>Name: {{{PRODUCT}}}</p><p>Total: {{{PRICE}}}</p>",
+		Variables: []*resend.TemplateVariable{
+			{
+				Key:           "PRODUCT",
+				Type:          "string",
+				FallbackValue: "item",
+			},
+			{
+				Key:           "PRICE",
+				Type:          "number",
+				FallbackValue: 20,
+			},
+		},
+	}
+
+	template, _ := client.Templates.Create(params)
+
+	// Publish template
+	client.Templates.Publish(template.Id)
 }
-
-template, _ := client.Templates.Create(params)
-
-// Publish template
-client.Templates.Publish(template.Id)
 ```
 
 ```rust Rust theme={"theme":{"light":"github-light","dark":"vesper"}}

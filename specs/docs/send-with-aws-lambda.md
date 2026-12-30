@@ -29,12 +29,16 @@ Go to [aws.amazon.com](https://aws.amazon.com) and create a new Lambda function 
 
 ![AWS Lambda - New Function](https://mintcdn.com/resend/ABWmVTZIHGIFNTFD/images/aws-lambda-new-function.png?fit=max\&auto=format\&n=ABWmVTZIHGIFNTFD\&q=85\&s=324a1181f685affebb1f50b18765538c)
 
-**2. Edit the handler function**
+**2. Set your API key**
+
+In your function, open **Configuration** > **Environment variables** and add `RESEND_API_KEY` with your [API key](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) as the value.
+
+**3. Edit the handler function**
 
 Paste the following code into the browser editor:
 
 ```js index.mjs theme={"theme":{"light":"github-light","dark":"vesper"}}
-const RESEND_API_KEY = 're_xxxxxxxxx';
+const RESEND_API_KEY = process.env.RESEND_API_KEY;
 
 export const handler = async (event) => {
   const res = await fetch('https://api.resend.com/emails', {
@@ -62,7 +66,7 @@ export const handler = async (event) => {
 };
 ```
 
-**3. Deploy and send email**
+**4. Deploy and send email**
 
 Click on `Deploy` and then `Test` at the top of the screen.
 

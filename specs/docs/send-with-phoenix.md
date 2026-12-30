@@ -42,7 +42,11 @@ def deps do
 end
 ```
 
-**2. Send email using Swoosh**
+**2. Set your API key**
+
+Set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code) before starting your app.
+
+**3. Send email using Swoosh**
 
 This library includes a Swoosh adapter to make using Resend with a new Phoenix project straightforward. Configure your Mailer:
 
@@ -59,7 +63,7 @@ config :my_app, MyApp.Mailer, adapter: Resend.Swoosh.Adapter
 ```
 
 ```elixir runtime.exs theme={"theme":{"light":"github-light","dark":"vesper"}}
-config :my_app, MyApp.Mailer, api_key: "re_xxxxxxxxx"
+config :my_app, MyApp.Mailer, api_key: System.fetch_env!("RESEND_API_KEY")
 ```
 
 ## Examples

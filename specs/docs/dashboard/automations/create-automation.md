@@ -82,11 +82,11 @@ Once you're done with the email, you can click on **Start** to enable the Automa
 
 > [!NOTE]
 >
-> While an Automation is enabled, its steps can't be edited. To make changes,
-> [duplicate the Automation](https://resend.com/docs/api-reference/automations/duplicate-automation.md)
-> and edit the copy. Then stop the original with **Stop new runs**, or with
-> [Stop Automation](https://resend.com/docs/api-reference/automations/stop-automation.md) and `drain`
-> set to `true`. Runs in progress finish with the original Automation's steps.
+> You can edit an enabled Automation. Your changes are saved as a draft,
+> and the Automation keeps running its published steps until you publish.
+> Click **Review** to see what changes, then slide to publish. New runs use
+> the new steps. Runs in progress finish with the steps they started with.
+> Click **Discard** to drop the draft.
 
 **5. Send an Event**
 
@@ -111,7 +111,7 @@ const { data, error } = await resend.events.send({
 ```
 
 ```php PHP {6,13} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // Trigger with a contact ID
 $resend->events->send([
@@ -128,10 +128,11 @@ $resend->events->send([
 ]);
 ```
 
-```python Python {8,19} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```python Python {9,20} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # Trigger with a contact ID
 params: resend.Events.SendParams = {
@@ -159,7 +160,7 @@ resend.Events.send(params)
 ```ruby Ruby {8,17} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Trigger with a contact ID
 params = {
@@ -184,13 +185,17 @@ params = {
 Resend::Events.send(params)
 ```
 
-```go Go {11,20} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```go Go {15,24} theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+  "os"
+
+  "github.com/resend/resend-go/v4"
+)
 
 func main() {
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   // Trigger with a contact ID
   client.Events.Send(&resend.SendEventRequest{
@@ -416,7 +421,7 @@ const { data, error } = await resend.automations.create({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->automations->create([
   'name' => 'Welcome series',
@@ -440,9 +445,10 @@ $resend->automations->create([
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Automations.CreateParams = {
   "name": "Welcome series",
@@ -470,7 +476,7 @@ resend.Automations.create(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   name: "Welcome series",
@@ -498,10 +504,14 @@ Resend::Automations.create(params)
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+  "os"
+
+  "github.com/resend/resend-go/v4"
+)
 
 func main() {
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   params := &resend.CreateAutomationRequest{
     Name:   "Welcome series",
@@ -694,7 +704,7 @@ const { data, error } = await resend.events.send({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 // Trigger with a contact ID
 $resend->events->send([
@@ -712,9 +722,10 @@ $resend->events->send([
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 # Trigger with a contact ID
 params: resend.Events.SendParams = {
@@ -742,7 +753,7 @@ resend.Events.send(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 # Trigger with a contact ID
 params = {
@@ -770,10 +781,14 @@ Resend::Events.send(params)
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+  "os"
+
+  "github.com/resend/resend-go/v4"
+)
 
 func main() {
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   // Trigger with a contact ID
   params := &resend.SendEventRequest{
@@ -938,15 +953,16 @@ const { data, error } = await resend.automations.runs.list({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->automations->runs->list('c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd');
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 resend.Automations.Runs.list("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 ```
@@ -954,7 +970,7 @@ resend.Automations.Runs.list("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Automations::Runs.list("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 ```
@@ -962,10 +978,14 @@ Resend::Automations::Runs.list("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+  "os"
+
+  "github.com/resend/resend-go/v4"
+)
 
 func main() {
-  client := resend.NewClient("re_xxxxxxxxx")
+  client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
   client.Automations.ListRuns("c9b16d4f-ba6c-4e2e-b044-6bf4404e57fd")
 }

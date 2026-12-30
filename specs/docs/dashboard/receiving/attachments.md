@@ -157,7 +157,7 @@ if (json_last_error() !== JSON_ERROR_NONE) {
 }
 
 if ($event['type'] === 'email.received') {
-    $resend = Resend::client('re_xxxxxxxxx');
+    $resend = Resend::client(getenv('RESEND_API_KEY'));
 
     $attachments = $resend->emails->receiving->attachments->list(
         emailId: $event['data']['email_id']

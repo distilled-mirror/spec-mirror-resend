@@ -38,7 +38,7 @@ const { data, error } = await resend.segments.update(
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->segments->update('78261eea-8f8b-4381-83c6-79fa7120f1cf', [
   'name' => 'Active Users',
@@ -46,9 +46,10 @@ $resend->segments->update('78261eea-8f8b-4381-83c6-79fa7120f1cf', [
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Segments.UpdateParams = {
     "name": "Active Users",
@@ -60,7 +61,7 @@ segment = resend.Segments.update('78261eea-8f8b-4381-83c6-79fa7120f1cf', params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   segment_id: "78261eea-8f8b-4381-83c6-79fa7120f1cf",
@@ -75,13 +76,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
 	ctx := context.TODO()
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.UpdateSegmentRequest{
 		Name: "Active Users",

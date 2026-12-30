@@ -87,7 +87,7 @@ const { data, error } = await resend.broadcasts.update(
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->broadcasts->update('49a3999c-0ce1-4ea6-ab68-afcd6dc2e794', [
   'html' => 'Hi {{{contact.first_name|there}}}, you can unsubscribe here: {{{RESEND_UNSUBSCRIBE_URL}}}',
@@ -95,9 +95,10 @@ $resend->broadcasts->update('49a3999c-0ce1-4ea6-ab68-afcd6dc2e794', [
 ```
 
 ```py Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 params: resend.Broadcasts.UpdateParams = {
   "broadcast_id": "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794",
@@ -110,7 +111,7 @@ resend.Broadcasts.update(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   "broadcast_id": "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794",
@@ -122,10 +123,14 @@ Resend::Broadcasts.update(params)
 ```go Go theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
-import "github.com/resend/resend-go/v4"
+import (
+	"os"
+
+	"github.com/resend/resend-go/v4"
+)
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	params := &resend.UpdateBroadcastRequest{
 		BroadcastId: "49a3999c-0ce1-4ea6-ab68-afcd6dc2e794",

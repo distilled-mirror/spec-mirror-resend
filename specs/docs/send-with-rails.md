@@ -39,10 +39,10 @@ gem 'resend'
 
 This gem can be used as an Action Mailer delivery method.
 
-First, let's update or create your mailer initializer file with your Resend API Key.
+First, set `RESEND_API_KEY` in your [server environment](https://resend.com/docs/create-an-api-key.md#use-the-api-key-in-your-code). Then update or create your mailer initializer file to read it.
 
 ```rb config/initializers/mailer.rb theme={"theme":{"light":"github-light","dark":"vesper"}}
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 ```
 
 Add these lines of code into your environment config file.

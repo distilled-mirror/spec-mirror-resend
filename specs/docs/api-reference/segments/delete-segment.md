@@ -29,15 +29,16 @@ const { data, error } = await resend.segments.remove(
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $resend->segments->remove('78261eea-8f8b-4381-83c6-79fa7120f1cf');
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = 're_xxxxxxxxx'
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 segment = resend.Segments.remove(id='78261eea-8f8b-4381-83c6-79fa7120f1cf')
 ```
@@ -45,7 +46,7 @@ segment = resend.Segments.remove(id='78261eea-8f8b-4381-83c6-79fa7120f1cf')
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 Resend::Segments.remove("78261eea-8f8b-4381-83c6-79fa7120f1cf")
 ```
@@ -56,13 +57,14 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
 	ctx := context.TODO()
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	segment, err := client.Segments.RemoveWithContext(ctx, "78261eea-8f8b-4381-83c6-79fa7120f1cf")
 	if err != nil {

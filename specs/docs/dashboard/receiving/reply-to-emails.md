@@ -62,7 +62,7 @@ export async function replyToEmail(event: EmailReceivedEvent) {
 ```
 
 ```php PHP {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $event = json_decode(file_get_contents('php://input'), true);
 
@@ -79,10 +79,11 @@ $data = $resend->emails->send([
 ]);
 ```
 
-```python Python {14} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```python Python {15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 def handle_email_received(event: resend.EmailReceivedEvent):
     message_id = event["data"]["message_id"]
@@ -103,7 +104,7 @@ def handle_email_received(event: resend.EmailReceivedEvent):
 ```rb Ruby {13} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 message_id = event["data"]["message_id"]
 
@@ -120,19 +121,20 @@ params = {
 sent = Resend::Emails.send(params)
 ```
 
-```go Go {29} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```go Go {30} theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
 import (
 	"fmt"
 	"context"
+	"os"
 
 	"github.com/resend/resend-go/v4"
 )
 
 func main() {
     ctx := context.TODO()
-    client := resend.NewClient("re_xxxxxxxxx")
+    client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
     var event struct {
         Data struct {
@@ -341,7 +343,7 @@ export async function replyInThread(event: EmailReceivedEvent) {
 ```
 
 ```php PHP {13-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $event = json_decode(file_get_contents('php://input'), true);
 
@@ -359,10 +361,11 @@ $data = $resend->emails->send([
 ]);
 ```
 
-```python Python {14-15} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```python Python {15-16} theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 def handle_email_received(event: resend.EmailReceivedEvent):
     previous_references = ["<msg_id1@domain.com>", "<msg_id2@domain.com>"]
@@ -384,7 +387,7 @@ def handle_email_received(event: resend.EmailReceivedEvent):
 ```rb Ruby {13-14} theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 previous_references = ["<msg_id1@domain.com>", "<msg_id2@domain.com>"]
 
@@ -402,12 +405,13 @@ params = {
 sent = Resend::Emails.send(params)
 ```
 
-```go Go {32-33} theme={"theme":{"light":"github-light","dark":"vesper"}}
+```go Go {33-34} theme={"theme":{"light":"github-light","dark":"vesper"}}
 package main
 
 import (
 	"context"
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/resend/resend-go/v4"
@@ -415,7 +419,7 @@ import (
 
 func main() {
     ctx := context.TODO()
-    client := resend.NewClient("re_xxxxxxxxx")
+    client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
     var event struct {
         Data struct {

@@ -130,7 +130,7 @@ const { data, error } = await resend.contacts.imports.create({
 ```
 
 ```php PHP theme={"theme":{"light":"github-light","dark":"vesper"}}
-$resend = Resend::client('re_xxxxxxxxx');
+$resend = Resend::client(getenv('RESEND_API_KEY'));
 
 $file = fopen('contacts.csv', 'r');
 
@@ -159,9 +159,10 @@ $resend->contacts->imports->create([
 ```
 
 ```python Python theme={"theme":{"light":"github-light","dark":"vesper"}}
+import os
 import resend
 
-resend.api_key = "re_xxxxxxxxx"
+resend.api_key = os.environ["RESEND_API_KEY"]
 
 with open("contacts.csv", "rb") as f:
     file_content = f.read()
@@ -195,7 +196,7 @@ resend.Contacts.Imports.create(params)
 ```ruby Ruby theme={"theme":{"light":"github-light","dark":"vesper"}}
 require "resend"
 
-Resend.api_key = "re_xxxxxxxxx"
+Resend.api_key = ENV.fetch("RESEND_API_KEY")
 
 params = {
   file: File.read("contacts.csv"),
@@ -230,7 +231,7 @@ import (
 )
 
 func main() {
-	client := resend.NewClient("re_xxxxxxxxx")
+	client := resend.NewClient(os.Getenv("RESEND_API_KEY"))
 
 	file, err := os.ReadFile("contacts.csv")
 	if err != nil {
