@@ -103,6 +103,16 @@ When enforcement is turned on, members without MFA get an email and a shared 7-d
 
 Admins can click **Stop enforcing MFA**, type `STOP ENFORCING MFA`, and confirm to turn the requirement off. Members no longer need MFA to access the team. Anyone who already uses MFA keeps it on their account.
 
+## Use a separate team for staging or another product
+
+A separate team keeps one environment, brand, or client apart from another. Teams don't share resources or billing: everything you create in a team, from API keys and domains to contacts and Broadcasts, stays in that team.
+
+A domain can be active on only one team at a time. To move one, see [Transfer a domain between teams](https://resend.com/docs/dashboard/domains/manage-domains.md#transfer-a-domain-between-teams). A subdomain, such as `staging.example.com`, counts as its own domain, so you can verify it on a different team.
+
+Every team you create after your first one needs a paid plan. See [Create a new team](#create-a-new-team).
+
+If you send email on behalf of your own customers, see [Multi-tenant setup](https://resend.com/docs/knowledge-base/setting-up-resend-for-multi-tenants.md) to choose between one account for every tenant and a separate account for each.
+
 ## Create a new team
 
 Creating a new team for your existing account is a paid feature.

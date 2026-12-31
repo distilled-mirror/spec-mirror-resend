@@ -150,7 +150,6 @@ var data = new WebhookData()
 {
     EndpointUrl = "https://example.com/handler",
     Events = [ WebhookEventType.EmailSent ],
-    Status = WebhookStatus.Disabled,
 };
 
 var resp = await resend.WebhookCreateAsync( data );

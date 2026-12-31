@@ -204,6 +204,12 @@ Resend uses standard HTTP response codes for success and failure notifications, 
 * **Message:** The requested return path cannot be used for Forge.
 * **Suggested action:** Choose a `return_path` label that has no DNS records yet and differs from the current SES return path.
 
+### `tracking_unavailable`
+
+* **Status:** 422
+* **Message:** Open and click tracking can't be turned on for this domain.
+* **Suggested action:** Send `tracking_subdomain` in the same request to turn tracking on. The message says when the domain cannot have a tracking subdomain.
+
 ### `daily_quota_exceeded`
 
 * **Status:** 429
